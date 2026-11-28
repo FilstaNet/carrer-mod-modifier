@@ -2,12 +2,12 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#3b1b21"/>
-  <rect x="0" y="72" width="120" height="50" fill="#711013" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="56" fill="none" stroke="#e77648" stroke-width="2.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#e77648" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="60" cy="60" r="56" fill="#192a4c"/>
+  <rect x="38" y="0" width="44" height="120" fill="#105ca3" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#e8b244" stroke-width="4"/>
   
-        <g transform="translate(24, 24) scale(3.0)" fill="none" stroke="#e77648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
-          <path d="M4 4h16v16H4z"/>
+        <g transform="translate(24, 24) scale(3.0)" fill="none" stroke="#e8b244" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+          <path d="M12 3l9 16H3L12 3z"/>
         </g>
         <text x="60" y="61" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1.5"

@@ -985,5 +985,446 @@
   "nation": "",
   "born": "",
   "id": ""
+ },
+ "Bread": {
+  "title": "Bread (South African Player)",
+  "found": true,
+  "nation": "South Africa",
+  "born": "",
+  "id": "Bread"
+ },
+ "JTW": {
+  "title": "JTW",
+  "found": true,
+  "nation": "South Africa",
+  "born": "",
+  "id": "JTW"
+ },
+ "h4mburger": {
+  "title": "H4mburger",
+  "found": true,
+  "nation": "South Africa",
+  "born": "2000-01-06",
+  "id": "h4mburger"
+ },
+ "SYRIIX": {
+  "title": "SYRIIX",
+  "found": true,
+  "nation": "Réunion",
+  "born": "2000-11-09",
+  "id": "SYRIIX"
+ },
+ "Karma": {
+  "title": "Karma (Réunionese Player)",
+  "found": true,
+  "nation": "Réunion",
+  "born": "",
+  "id": "Karma"
+ },
+ "Dillawave.": {
+  "title": "Dillawave",
+  "found": true,
+  "nation": "Réunion",
+  "born": "2003-12-31",
+  "id": "Dillawave."
+ },
+ "NeroxK92": {
+  "title": "NeroxK92",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "MeuuhFinn": {
+  "title": "MeuuhFinn",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Andhy": {
+  "title": "NDY",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Lamuk.": {
+  "title": "Lamuk.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "relizOr": {
+  "title": "RelizOr",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "BigmacMealz": {
+  "title": "BigmacMealz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Artz.": {
+  "title": "Artz.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Its ViruZz": {
+  "title": "Its ViruZz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "DogooSun": {
+  "title": "DogooSun",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "REZKKA": {
+  "title": "REZKKA",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Sayotowo": {
+  "title": "Sayotowo",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Zayfen": {
+  "title": "Zayfen",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mr.Low": {
+  "title": "Mr.Low",
+  "found": true,
+  "nation": "South Africa",
+  "born": "1999-11-12",
+  "id": "Mr.Low"
+ },
+ "PwnFlakes": {
+  "title": "PwnFlakes",
+  "found": true,
+  "nation": "South Africa",
+  "born": "",
+  "id": "PwnFlakes"
+ },
+ "li0n_za": {
+  "title": "Li0n za",
+  "found": true,
+  "nation": "South Africa",
+  "born": "",
+  "id": "li0n_za"
+ },
+ "SONIC-_1397": {
+  "title": "SONIC- 1397",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "lil moose": {
+  "title": "Lil moose",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Limitless": {
+  "title": "Limitless (South African Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Zero": {
+  "title": "Zero",
+  "found": true,
+  "nation": "South Africa",
+  "born": "",
+  "id": "Zero"
+ },
+ "Sweaty_Clarence": {
+  "title": "Sweaty",
+  "found": true,
+  "nation": "South Africa",
+  "born": "2005-08-07",
+  "id": "Sweaty"
+ },
+ "Ram": {
+  "title": "Ram",
+  "found": true,
+  "nation": "South Africa",
+  "born": "",
+  "id": "Ram"
+ },
+ "Owen_0546": {
+  "title": "Owen 0546",
+  "found": true,
+  "nation": "Netherlands",
+  "born": "2002-01-17",
+  "id": "Owen_0546"
+ },
+ "Jinxed": {
+  "title": "Jinxed",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Wesley ^-^": {
+  "title": "Wesley",
+  "found": true,
+  "nation": "Netherlands",
+  "born": "2001-01-22",
+  "id": "Wesley ^-^"
+ },
+ "Chrono": {
+  "title": "Chrono",
+  "found": true,
+  "nation": "Afghanistan",
+  "born": "2005-10-08",
+  "id": "Chrono"
+ },
+ "Glfty": {
+  "title": "Glfty",
+  "found": true,
+  "nation": "England",
+  "born": "2004-04-02",
+  "id": "Glfty"
+ },
+ "Lazybear": {
+  "title": "Lazybear",
+  "found": true,
+  "nation": "Portugal",
+  "born": "2004-06-20",
+  "id": "Lazybear"
+ },
+ "Biigmac.": {
+  "title": "Biigmac.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "CZ4R1C": {
+  "title": "CZ4R1C",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Casesleet DS": {
+  "title": "Casesleet DS",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "JUNNI0Rs": {
+  "title": "JUNNI0Rs",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Unlegit Ping": {
+  "title": "Unlegit Ping",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Lucifer Morningstar": {
+  "title": "Lucifer Morningstar",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "grape": {
+  "title": "Grape",
+  "found": true,
+  "nation": "South Africa",
+  "born": "2002-01-14",
+  "id": "grape"
+ },
+ "jerome in da bath": {
+  "title": "Jerome in da bath",
+  "found": true,
+  "nation": "South Africa",
+  "born": "2002-05-27",
+  "id": "Jerome in da bath"
+ },
+ "Ram Ranch": {
+  "title": "Ram",
+  "found": true,
+  "nation": "South Africa",
+  "born": "",
+  "id": "Ram"
+ },
+ "Jarno": {
+  "title": "Jarno",
+  "found": true,
+  "nation": "Netherlands",
+  "born": "2002-08-13",
+  "id": "Jarno"
+ },
+ "Gyzow": {
+  "title": "Gyzow",
+  "found": true,
+  "nation": "Netherlands",
+  "born": "2001-06-25",
+  "id": "Gyzow"
+ },
+ "lecraM!": {
+  "title": "LecraM!",
+  "found": true,
+  "nation": "Netherlands",
+  "born": "2000-11-14",
+  "id": "lecraM!"
+ },
+ "pnda": {
+  "title": "Pnda",
+  "found": true,
+  "nation": "Réunion",
+  "born": "2004-12-30",
+  "id": "pnda."
+ },
+ "wiiloo": {
+  "title": "Wiiilooo",
+  "found": true,
+  "nation": "Réunion",
+  "born": "2005-08-01",
+  "id": "Wiiilooo"
+ },
+ "boy974s": {
+  "title": "Boy974s",
+  "found": true,
+  "nation": "Réunion",
+  "born": "2001-11-25",
+  "id": "boy974s"
+ },
+ "Unclechubbs": {
+  "title": "Unclechubbs",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Fat Cavill": {
+  "title": "Fat Cavill",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mr MaRi ReCk": {
+  "title": "Mr MaRi ReCk",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Jude_ZA": {
+  "title": "Jude ZA",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Shiny.": {
+  "title": "Shiny.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Pyro_gamer31": {
+  "title": "Pyro gamer31",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "zenith.": {
+  "title": "Zenith.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Stellar.": {
+  "title": "Stellar.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Otto": {
+  "title": "Otto",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "TWOVOLT": {
+  "title": "TWOVOLT",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "FURY.0-0": {
+  "title": "FURY.0-0",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Ali Mutua": {
+  "title": "Ali Mutua",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Zeph": {
+  "title": "Zeph (South African Player)",
+  "found": true,
+  "nation": "South Africa",
+  "born": "2006-08-15",
+  "id": "Zeph."
+ },
+ "Maelstrom": {
+  "title": "Maelstrom (South African Player)",
+  "found": true,
+  "nation": "South Africa",
+  "born": "2004-10-21",
+  "id": "Maelstrom"
+ },
+ "Dcln": {
+  "title": "Declan",
+  "found": true,
+  "nation": "South Africa",
+  "born": "2007-05-08",
+  "id": "Declan"
  }
 }

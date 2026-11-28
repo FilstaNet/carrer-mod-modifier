@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#142d63"/>
-  <circle cx="60" cy="60" r="38" fill="#164a7b"/>
-  <circle cx="60" cy="60" r="56" fill="none" stroke="#9e4ae9" stroke-width="2.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#9e4ae9" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="60" cy="60" r="56" fill="#135734"/>
+  <circle cx="60" cy="60" r="38" fill="#158632"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#f8aad2" stroke-width="2" opacity="0.35"/>
   
-        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#9e4ae9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#f0439d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l9 16H3L12 3z"/>
         </g>
         <text x="60" y="79" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1.5"
-              fill="#F8FAFC" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
+              fill="#f8aad2" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
           CHI
         </text>
 </svg>

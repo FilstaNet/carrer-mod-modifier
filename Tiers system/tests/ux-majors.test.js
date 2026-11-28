@@ -55,6 +55,13 @@ function playSeason(st, rand) {
     assert.ok(seenNews.some((n) => n.headline === nm && n.category === 'result'), e.name + ' winner is in the News list');
     assert.ok(seenHead.some((h) => h.headline === nm), e.name + ' winner is a Home headline');
   }
+  // the EWC is played like an RLCS Open: two double-elimination groups of 8, top 4 of each into the double-elimination playoff
+  assert.deepStrictEqual(ewc.groups.map((g) => g.seeds.length), [8, 8]);
+  assert.strictEqual(ewc.slots.length, 10 + 10 + 9);
+  assert.strictEqual(new Set(ewc.standings.map((x) => x.teamId)).size, 16);
+  assert.deepStrictEqual([...ewc.playoffSeeds].sort(), ewc.standings.slice(0, 8).map((x) => x.teamId).sort(), 'places 1-8 are the playoff clubs');
+  assert.strictEqual(ewc.standings[0].teamId, ewc.slots.find((x) => x.id === 'E' + ewc.id + 'P-final').winner);
+  assert.deepStrictEqual(ko.groups.map((g) => g.seeds.length), [4, 4], 'Kick-Off unchanged');
   // Kick-Off field = the best Tier A teams (season 1: by strength), EWC = ranking
   const rankOrder = Object.entries(st.ranking || {}).sort((a, b) => b[1] - a[1]).map((x) => Number(x[0]));
   assert.ok(ewc.field.slice(0, 3).every((id) => rankOrder.indexOf(id) < 8), 'EWC field comes from the season ranking');

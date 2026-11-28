@@ -88,9 +88,9 @@ function syncHomes(state) {
 
 // Spec: Tier B players start at 55-68 OVR. The game's makeRealPlayer adds a random -3..+3 to the data value, so the three data
 // players of every Tier B club are set back to their exact baseStrength. (The game's own extra academy player is left alone.)
-function pinRatings(state, engine, real, file) {
-  const extra = L.loadExtraA(real);
-  const byName = new Map([...L.loadTeams(real, file).teams, ...extra].map((t) => [t.name, t])); // Tier B clubs and the extra Tier A clubs
+// data = every mod club of the career, extra = the extra Tier A clubs among them
+function pinRatings(state, engine, data, extra) {
+  const byName = new Map(data.map((t) => [t.name, t]));
   const extraPlayer = new Map(extra.flatMap((t) => t.players.map((p) => [p.name, t]))); // an extra club renamed in the World editor is found by its players
   for (const t of state.teams || []) {
     const d = byName.get(t.name) || (t.tier !== 'B' ? extraPlayer.get((engine.playerById(state, t.playerIds[0]) || {}).name) : null);
@@ -140,6 +140,14 @@ function applyBudgets(state, real, file) {
   }
 }
 
+// beta.34 gives every region its own 1v1 / 2v2 Open, so the Tier B regions got duplicates. Only a Tier B manager's own one stays.
+function trimDuels(state) {
+  const d = state && state.tierB && state.duels;
+  if (!d || !d.events) return;
+  const me = (state.teams || []).find((t) => t.id === state.userTeamId);
+  d.events = d.events.filter((e) => !(e.stage === 'pending' && isB(e.regionId) && !(me && e.regionId === me.region)));
+}
+
 function wrapEngine(engine, opts = {}) {
   const log = opts.log || (() => {});
   if (!engine || engine.__btier || typeof engine.generateLeague !== 'function') return engine;
@@ -148,9 +156,10 @@ function wrapEngine(engine, opts = {}) {
   const promo = season ? createPromotion(engine, opts.events, season, { log }) : null;
   const reserve = createReserve(engine, { log });
   const safe = (what, fn) => { try { fn(); } catch (e) { log('btier: ' + what + ' failed: ' + e.stack); } };
+  const game = { ...engine }; // the game's own functions, for Player Careers (end of this function)
 
   safe('facilities', () => require('./ux-facilities').install(engine, { log }));
-  safe('swiss stage', () => require('./ux-swiss').install(engine, { log })); // innermost wrapper: holds Opens and hides non-qualifiers around the game's own calls
+  safe('swiss stage', () => require('./ux-swiss').install(engine, { log, events: opts.events })); // innermost wrapper: holds Opens and hides non-qualifiers around the game's own calls
   if (opts.events) safe('club systems', () => require('./ux-club').install(engine, opts.events, { log })); // before advance is captured below
   if (opts.events) safe('scrims', () => require('./ux-scrims').install(engine, opts.events, { log })); // needs the club hooks (calendar, 2v2 / 1v1 lineups)
   safe('late core', () => require('./late-core').install(engine, { log })); // late game (Tier A only); after club + scrims, before advance is captured below
@@ -165,6 +174,7 @@ function wrapEngine(engine, opts = {}) {
   if (opts.events) safe('series length', () => require('./btier-series').install(engine, opts.events, { log })); // keeps cups and Swiss in step with the setting
   const original = engine.generateLeague;
   engine.generateLeague = function generateLeagueWithTierB(config, rand) {
+    if (config && config.real && config.real.__u64) return original.call(this, config, rand); // unified 64-team career (u64-pool.js)
     if (config && config.real) config = { ...config, real: withExtraA(config.real) };
     let cfg = config;
     let reserveTeams = [];
@@ -179,8 +189,9 @@ function wrapEngine(engine, opts = {}) {
     const state = original.call(this, cfg, rand);
     safe('tagging', () => { if (cfg !== config) tagState(state); });
     safe('homes', () => syncHomes(state));
+    safe('duels', () => trimDuels(state));
     safe('reserve', () => { if (cfg !== config) reserve.init(state, reserveTeams); });
-    safe('ratings', () => { if (cfg !== config) pinRatings(state, engine, config.real, opts.file); });
+    safe('ratings', () => { if (cfg !== config) { const extra = L.loadExtraA(config.real); pinRatings(state, engine, [...L.loadTeams(config.real, opts.file).teams, ...extra], extra); } });
     safe('budgets', () => { if (cfg !== config) applyBudgets(state, config.real, opts.file); });
     safe('staff', () => { if (cfg !== config && engine.uxClub) engine.uxClub.staff.fixStart(state); }); // Tier B start: 1 scout and a wage budget that fits
     if (season) safe('cup planning', () => season.initSeason(state));
@@ -203,6 +214,7 @@ function wrapEngine(engine, opts = {}) {
       let gate = 0;
       for (let i = 0; i < days; i++) {
         safe('homes', () => syncHomes(state));
+        safe('duels', () => trimDuels(state)); // saves made before this rule
         r = advance.call(this, state, rand, 'day');
         safe('cup step', () => season.step(state));
         safe('promotion group', () => promo.early(state));
@@ -231,6 +243,7 @@ function wrapEngine(engine, opts = {}) {
       const prev = state.season;
       const r = next.apply(this, arguments);
       safe('season roll', () => season.rollSeason(state));
+      safe('duels', () => trimDuels(state));
       // after the roll: the game's archive/ranking used the old divisions, the new season's events draw their fields later
       if (state.season !== prev) safe('promotion transition', () => promo.transition(state, prev));
       if (state.season !== prev) safe('reserve pool', () => reserve.seasonEnd(state));
@@ -242,6 +255,7 @@ function wrapEngine(engine, opts = {}) {
   if (typeof engine.clubPreview === 'function') {
     const preview = engine.clubPreview;
     engine.clubPreview = function clubPreviewWithTierB(real) {
+      if (real && real.__u64) return preview.call(this, real);
       real = withExtraA(real);
       const list = preview.call(this, real);
       const extraNames = new Set(L.loadExtraA(real).map((t) => t.name)); // the extra Tier A clubs have no game logo, but crests are looked up by name (btier:)
@@ -367,9 +381,46 @@ function wrapEngine(engine, opts = {}) {
   }
 
   if (season) safe('tier B board', () => require('./btier-board').install(engine, { log }));
+  // unified 64-team pool for new careers; off until the later phases of UNIFIED64_PLAN.md exist
+  if (opts.u64) safe('orgless + board', () => require('./u64-club').install(engine, { log })); // inside the pool's day-by-day advance
+  if (opts.u64) safe('unified pool', () => require('./u64-pool').install(engine, { withExtraA, pinRatings, tierBBudget, tierBWorth, gamePreview: game.clubPreview }, { log, reserve }));
   safe('academy', () => academy.wrap(engine, log));
   engine.__btier = true;
   if (opts.bets !== false) safe('betting markets', () => require('./ux-bets').wrap(engine, { log }));
+  const modBook = { placeBet: engine.placeBet, betBook: engine.betBook };
+  // A Normal Player Career plays the unmodified game (no tournaments of ours), a new one included: every function wrapped above
+  // steps aside, except the Y features below and the inbox's "mark only this message as read". An Extended one (64 clubs) and a
+  // save already made with Tier B or the unified pool keep the mod. The new-career list has no mode: the UI filters it.
+  const plain = (a) => !!a && a.mode === 'player' && !a.tierB && !a.u64;
+  for (const k of Object.keys(game)) {
+    const own = game[k], mod = engine[k];
+    if (typeof own !== 'function' || mod === own || k === 'clubPreview' || k === 'messageNeedsYou') continue;
+    engine[k] = function playerCareerPlain(a, kind) {
+      const inboxOnly = k === 'placeBet' && typeof kind === 'string' && kind.indexOf('uxc:{"a":"inboxonly"') === 0;
+      const extended = k === 'generateLeague' && !!a && (a.extended || engine.playerExtended);
+      return (plain(a) && !inboxOnly && !extended ? own : mod).apply(this, arguments);
+    };
+  }
+  // Player Career: betting and content creators, paid from the wallet. A career on the game's own engine gets the mod's book on
+  // a private copy of the game's functions; a modded player save keeps the book it already has.
+  if (opts.bets !== false) safe('player extras', () => {
+    const gameBook = require('./ux-bets').wrap({ ...game }, { log });
+    require('./player-extras').install(engine, (s) => (plain(s) ? gameBook : modBook), log);
+  });
+  safe('player talks', () => require('./player-talk').install(engine)); // outside the player extras: it answers its own command
+  safe('player bonds', () => require('./player-bonds').install(engine, log));
+  // Career story: the game keeps only the latest season review, so every one is kept in a player career's save
+  const nextSeason = engine.startNextSeason;
+  if (typeof nextSeason === 'function') engine.startNextSeason = function keepReviews(state) {
+    const keep = () => {
+      const r = state && state.mode === 'player' && state.seasonReview;
+      if (r && !(state.storyReviews || []).some((x) => x.season === r.season)) state.storyReviews = (state.storyReviews || []).concat([{ ...r }]);
+    };
+    keep();
+    const out = nextSeason.apply(this, arguments);
+    keep();
+    return out;
+  };
   if (opts.social !== false) safe('social (Y feed)', () => require('./ux-social').wrap(engine, { log, brandsFile: opts.brandsFile })); // outermost advance wrapper
   return engine;
 }

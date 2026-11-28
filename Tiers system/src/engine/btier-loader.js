@@ -133,4 +133,30 @@ function loadExtraA(realData, file = EXTRA_FILE) {
     .filter((t) => Array.isArray(t.players) && t.players.length === PLAYERS_PER_TEAM && !nameKeys(t.name).some((k) => tierA.has(k)));
 }
 
-module.exports = { EXTRA_FILE, loadExtraA, NAMES, REGIONS, TEAMS_PER_REGION, ACTIVE_PER_REGION, PLAYERS_PER_TEAM, OVR_MIN, OVR_MAX, nameKeys, tierANames, loadRaw, flatten, validate, loadTeams };
+// Unified 64-team system (new careers only): the game's own clubs plus mod clubs, best list first, fill 64 places per region;
+// everything after that is the reserve. A mod club that clashes with the chosen roster year (name, or one of its players) is skipped.
+const U64_FILE = path.join(__dirname, 'u64-teams.json');
+const U64_ACTIVE = 64;
+function loadU64(real, files = [EXTRA_FILE, DEFAULT_FILE, U64_FILE]) {
+  const key = (n) => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '') || String(n);
+  const names = tierANames(real);
+  const players = new Set();
+  for (const r of (real && real.regions) || []) for (const t of r.teams || []) for (const p of t.players || []) players.add(key(p.name));
+  const lists = files.map((f) => (typeof f === 'string' ? loadRaw(f) : f).regions); // an object = World-editor database
+  const active = [];
+  const reserve = [];
+  for (const id of REGIONS) {
+    let free = U64_ACTIVE - (((real && real.regions) || []).find((r) => r.id === id) || { teams: [] }).teams.length;
+    for (const regions of lists) {
+      for (const t of (regions.find((r) => r.id === id) || { teams: [] }).teams) {
+        if (nameKeys(t.name).some((k) => names.has(k)) || t.players.some((p) => players.has(key(p.name)))) continue;
+        nameKeys(t.name).forEach((k) => names.add(k));
+        t.players.forEach((p) => players.add(key(p.name)));
+        (free-- > 0 ? active : reserve).push({ ...t, homeRegion: id, region: id });
+      }
+    }
+  }
+  return { active, reserve };
+}
+
+module.exports = { DEFAULT_FILE, U64_FILE, U64_ACTIVE, loadU64, EXTRA_FILE,loadExtraA, NAMES, REGIONS, TEAMS_PER_REGION, ACTIVE_PER_REGION, PLAYERS_PER_TEAM, OVR_MIN, OVR_MAX, nameKeys, tierANames, loadRaw, flatten, validate, loadTeams };

@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#675914"/>
-  <rect x="60" y="-20" width="80" height="160" fill="#76420e" transform="rotate(25 60 60)" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="56" fill="none" stroke="#F8FAFC" stroke-width="2" opacity="0.35"/>
+  <circle cx="60" cy="60" r="56" fill="#e6d4e7"/>
+  <rect x="38" y="0" width="44" height="120" fill="#e5b6e6" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#d312da" stroke-width="3" stroke-dasharray="10 5"/>
   
-        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#f04545" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#d312da" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l9 16H3L12 3z"/>
         </g>
         <text x="60" y="79" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1.5"
-              fill="#F8FAFC" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
+              fill="#390c3a" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">
           RAS
         </text>
 </svg>

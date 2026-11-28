@@ -157,7 +157,7 @@
       '.ux-fh-score{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);align-items:center;margin:14px 0 4px;font-size:var(--f-screen);font-weight:800;line-height:1.15}.ux-fh-score .h{text-align:right;padding-right:6px}.ux-fh-score .a{text-align:left;padding-left:6px}.ux-fh-score .s{text-align:center;white-space:nowrap}.ux-fh-meta{text-align:center;color:var(--text-dim);font-weight:600;font-size:var(--f-small);margin-bottom:10px}' +
       '.ux-winners .tbl td:nth-child(4),.ux-winners .tbl th:nth-child(4){text-align:right!important}.ux-winners .tbl td:nth-child(5),.ux-winners .tbl th:nth-child(5){text-align:center!important;min-width:90px}.ux-winners .tbl td:nth-child(6),.ux-winners .tbl th:nth-child(6){text-align:left!important}' +
       '.ux-fh-big{display:flex;justify-content:center;align-items:center;gap:22px;font-size:var(--f-screen);font-weight:800;margin:10px 0 4px}.ux-fh-big small{display:block;font-size:var(--f-small);font-weight:600;color:var(--text-dim);text-align:center}.ux-fh-modal{max-width:860px;width:94vw}.ux-fh-body{max-height:64vh;overflow:auto;padding-right:6px}';
-    const KIND = { a: 'A-Tier', b: 'B-Tier', c: 'Custom' };
+    const KIND = { get a() { return C() && C().u64 ? 'Official' : 'A-Tier'; }, b: 'B-Tier', c: 'Custom' };
     const STAGE = { swiss: 'Swiss stage', group: 'Group stage', playoff: 'Playoffs', final: 'Final', semi: 'Semi-final', quarter: 'Quarter-final', r16: 'Round of 16' };
     async function loadWinners() {
       if (loadingW) return; loadingW = true;
@@ -295,7 +295,8 @@
       let html = origSH.apply(this, arguments);
       html = html.replace(/<button[^>]*data-view="stats"[^>]*>[^<]*<\/button>/, (m) => m + m.replace('data-view="stats"', 'data-view="winners"').replace(/class="tabstrip-tab( on)?"/, 'class="tabstrip-tab' + (historyView === 'winners' ? ' on' : '') + '"').replace(/>[^<]*</, '>' + esc(tl('Full History')) + '<'));
       if (historyView !== 'winners') return html;
-      const chk = (k, label) => '<label class="ux-wchk"><input type="checkbox" data-ux-wf="' + k + '"' + (wf[k] ? ' checked' : '') + '>' + esc(tl(label || KIND[k])) + '</label>';
+      // unified careers have one competition level: no A-Tier / B-Tier ticks, just the official events
+      const chk = (k, label) => (C().u64 && k === 'b' ? '' : '<label class="ux-wchk"><input type="checkbox" data-ux-wf="' + k + '"' + (wf[k] ? ' checked' : '') + '>' + esc(tl(label || KIND[k])) + '</label>');
       const seasons = '<select class="ux-fh-sel" data-ux-season aria-label="' + esc(tl('Season')) + '"><option value="all">' + esc(tl('All seasons')) + '</option>' + Array.from({ length: C().season }, (_, i) => C().season - i).map((n) => '<option value="' + n + '"' + (seasonSel === String(n) ? ' selected' : '') + '>' + esc(tl('Season {n}', { n })) + '</option>').join('') + '</select>';
       const rgName = (id) => { const r = (C().regions || []).find((x) => x.id === id) || ((C().tierB || {}).regions || []).find((x) => x.id === id); return r ? r.name : id; };
       const regs = [...new Set(Object.values(evs).map((x) => baseRg(x.rg)).filter(Boolean))].sort((a, b) => (a === baseRg(C().userRegion) ? -1 : b === baseRg(C().userRegion) ? 1 : rgName(a).localeCompare(rgName(b))));

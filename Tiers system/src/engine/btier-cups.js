@@ -52,6 +52,20 @@ function buildSingleElim16(ev, prefix, bestOf, finalBestOf, size = 32) {
   return out;
 }
 
+// The format of a real RLCS Open: two groups of eight, each double elimination (the game's buildGsl8, top 4 through), then the
+// game's own double-elimination playoff for 8. Slot ids start with 'E<id>' as in the game's events, so its bracket screens read them.
+const playoffId = (cup) => (cup.double ? 'E' : 'C') + cup.id + 'P';
+function buildDouble(ev, plan, field) {
+  if (field.length !== 16 || new Set(field).size !== 16) throw new Error(`Double elimination groups need 16 unique teams (got ${field.length})`);
+  const groups = [0, 1].map((g) => ({ prefix: `E${plan.id}${LETTERS[g]}`, letter: LETTERS[g], seeds: Array.from({ length: 8 }, (_, pos) => field[pos * 2 + (pos % 2 === 0 ? g : 1 - g)]) }));
+  const slots = [];
+  for (const g of groups) slots.push(...ev.buildGsl8(g.prefix, plan.groupBestOf));
+  const playoff = ev.buildPlayoff(`E${plan.id}P`, plan.playoffBestOf, 8);
+  if (plan.finalBestOf) playoff.find((s) => s.stage === 'final').bestOf = plan.finalBestOf;
+  slots.push(...playoff);
+  return { kind: 'bcup', stage: 'groups', ...plan, double: true, field: field.slice(), groups, slots, playoffSeeds: [], standings: [], championId: null };
+}
+
 // One cup. `plan` = {id, region, name, split, index, startDate, endDate, groupBestOf, playoffBestOf, finalBestOf}; field = 16 (or 32) team ids best->worst.
 function buildCup(ev, plan, field) {
   const groups = drawGroups(field).map((seeds, g) => ({ prefix: `C${plan.id}${LETTERS[g]}`, letter: LETTERS[g], seeds }));
@@ -79,7 +93,21 @@ function planSeasonCups(opens, regionIds, firstId = 5000) {
 const slotsOf = (cup, prefix) => cup.slots.filter((s) => s.id.startsWith(prefix + '-'));
 const loserOf = (s) => (s.winner === s.teamA ? s.teamB : s.teamA);
 
+function finishDouble(ev, cup) {
+  const P = playoffId(cup);
+  const pl = slotsOf(cup, P);
+  const by = (id) => ev.slotById(pl, `${P}-${id}`);
+  const seeded = (list) => (a, b) => list.indexOf(a) - list.indexOf(b);
+  const out = (ids) => ids.map((i) => loserOf(by(i))).sort(seeded(cup.playoffSeeds));
+  const groupOut = (keys) => cup.groups.flatMap((g) => keys.map((k) => loserOf(ev.slotById(slotsOf(cup, g.prefix), `${g.prefix}-${k}`)))).sort(seeded(cup.field));
+  const order = [by('final').winner, loserOf(by('final')), ...out(['sfa', 'sfb']), ...out(['qfa', 'qfb']), ...out(['lbr1a', 'lbr1b']), ...groupOut(['dec1', 'dec2']), ...groupOut(['elim1', 'elim2'])];
+  cup.standings = order.map((teamId, i) => ({ teamId, placement: i + 1, points: pointsFor(i + 1) }));
+  cup.championId = order[0];
+  cup.stage = 'done';
+}
+
 function finish(ev, cup) {
+  if (cup.double) { finishDouble(ev, cup); return; }
   const P = `C${cup.id}P`;
   const pl = slotsOf(cup, P);
   const by = (id) => ev.slotById(pl, `${P}-${id}`);
@@ -125,13 +153,13 @@ function stepCup(ev, cup, io) {
     for (const g of cup.groups) open(slotsOf(cup, g.prefix), g.seeds);
     if (cup.groups.every((g) => ev.bracketComplete(slotsOf(cup, g.prefix)))) {
       const q = cup.groups.map((g) => ev.groupQualifiers(slotsOf(cup, g.prefix), g.prefix));
-      cup.playoffSeeds = [...q.map((x) => x[0]), ...q.map((x) => x[1])];
+      cup.playoffSeeds = q[0].flatMap((_, place) => q.map((x) => x[place])); // winners first, then seconds, ...
       cup.stage = 'playoffs';
       changed = true;
     }
     return changed;
   }
-  const pl = slotsOf(cup, `C${cup.id}P`);
+  const pl = slotsOf(cup, playoffId(cup));
   open(pl, cup.playoffSeeds);
   if (ev.bracketComplete(pl)) { finish(ev, cup); changed = true; }
   return changed;
@@ -156,4 +184,4 @@ function prizeTable(ev, opts = {}) {
   return w.map((x) => { const v = x * scale; const st = step(v); return Math.max(st, Math.round(v / st) * st); });
 }
 
-module.exports = { FIELD, SIZES, BTIER_POINTS, PRIZE_SHARE, pointsFor, prizeTable, drawGroups, buildSingleElim16, buildCup, planSeasonCups, stepCup, runCup };
+module.exports = { FIELD, SIZES, BTIER_POINTS, PRIZE_SHARE, pointsFor, prizeTable, drawGroups, buildSingleElim16, buildCup, buildDouble, planSeasonCups, stepCup, runCup };

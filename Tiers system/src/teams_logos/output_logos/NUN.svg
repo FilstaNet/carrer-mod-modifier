@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#445823"/>
-  <rect x="0" y="72" width="120" height="50" fill="#677911" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="54" fill="none" stroke="#56eb40" stroke-width="3" stroke-dasharray="10 5"/>
+  <circle cx="60" cy="60" r="56" fill="#0f3a12"/>
+  <circle cx="60" cy="60" r="38" fill="#2b9715"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#c5f131" stroke-width="3" stroke-dasharray="10 5"/>
   
-        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#56eb40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l9 16H3L12 3z"/>
+        <g transform="translate(24, 24) scale(3.0)" fill="none" stroke="#c5f131" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+          <path d="M12 2L2 12l10 10 10-10L12 2z"/>
         </g>
-        <text x="60" y="79" dy=".35em" text-anchor="middle"
-              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1.5"
-              fill="#F8FAFC" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
+        <text x="60" y="61" dy=".35em" text-anchor="middle"
+              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1.5"
+              fill="#F8FAFC" stroke="#090D16" stroke-width="4" paint-order="stroke">
           NUN
         </text>
 </svg>

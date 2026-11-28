@@ -74,6 +74,7 @@ function buy(state) {
   if (a.paidSeason === state.season) return { ok: false, reason: 'already-bought' };
   const team = (state.teams || []).find((t) => t.id === state.userTeamId);
   if (!team) return { ok: false, reason: 'no-team' };
+  if (team.orgless) return { ok: false, reason: 'not-eligible' };
   const cost = price(state);
   if (team.budget < cost) return { ok: false, reason: 'funds', price: cost };
   team.budget -= cost;
@@ -159,7 +160,7 @@ function gainFor(days, slots, rating) {
 }
 
 // Ends the session once: gives the rating, frees the players, status -> open. Safe to call again (rewarded guard).
-function finish(state, held, boost) {
+function finish(state, held, boost, fade) {
   const a = ensure(state), s = a.session;
   if (!s || !s.active) return;
   const byId = new Map((state.players || []).map((p) => [p.id, p]));
@@ -172,9 +173,10 @@ function finish(state, held, boost) {
       const cur = p.ratingExact == null ? p.rating : p.ratingExact;
       if (held && held[id]) continue; // at his potential: the game's training rule
       const n = s.slots.filter((x) => x === id).length;
-      // boost: the club headquarters' training multiplier, at 35% strength for the Academy; the game's new cap: no further than potential + 1
-      const cap = Math.min(99, p.potential ? p.potential + 1 : 99);
-      const next = Math.max(40, Math.min(99, Math.max(cur, Math.min(cap, cur + gainFor(s.days, n, cur) * (boost || 1)))));
+      // boost: the club headquarters' training multiplier, at 35% strength for the Academy. Above potential: beta.34 slows training
+      // down (fade); an older game stops it at potential + 1
+      const cap = !fade && p.potential ? Math.min(99, p.potential + 1) : 99;
+      const next = Math.max(40, Math.min(99, Math.max(cur, Math.min(cap, cur + gainFor(s.days, n, cur) * (boost || 1) * (fade ? fade(p, cur) : 1)))));
       s.gains[id] = Math.round((next - cur) * 100) / 100;
       p.ratingExact = next; p.rating = Math.max(40, Math.min(99, Math.floor(next)));
     }
@@ -189,10 +191,10 @@ function finish(state, held, boost) {
 }
 
 // Called after every advance/season roll and safe to call any number of times (also after loading a save).
-function tick(state, held, boost) {
+function tick(state, held, boost, fade) {
   const s = ensure(state).session;
   if (!s || !s.active) return;
-  if (state.currentDate >= s.end) finish(state, held, boost); else setAway(state);
+  if (state.currentDate >= s.end) finish(state, held, boost, fade); else setAway(state);
 }
 
 function wrap(engine, log) {
@@ -200,12 +202,13 @@ function wrap(engine, log) {
   const lateBoost = (state) => { try { return engine.uxLate && engine.uxLate.effects ? engine.uxLate.effects.academyBoost(state) : 1; } catch (e) { return 1; } }; // late game: Academy Campus
   const facBoost = (state) => { try { return (typeof engine.facilityTrainMult === 'function' ? 1 + (engine.facilityTrainMult(state) - 1) * 0.35 : 1) * lateBoost(state); } catch (e) { return 1; } };
   const held = (state) => { try { return typeof engine.trainingHeld === 'function' ? engine.trainingHeld(state) : null; } catch (e) { return null; } };
+  const fadeOf = (state) => (typeof engine.trainingFade === 'function' ? (p, cur) => engine.trainingFade(state, p, cur) : null);
   const adv = engine.advance;
   if (typeof adv === 'function') {
     engine.advance = function advanceWithAcademy(state) {
       const r = adv.apply(this, arguments);
       safe('scan', () => scan(state));
-      safe('session', () => tick(state, held(state), facBoost(state)));
+      safe('session', () => tick(state, held(state), facBoost(state), fadeOf(state)));
       return r;
     };
   }
@@ -216,7 +219,7 @@ function wrap(engine, log) {
       const prev = state.season;
       const r = nxt.apply(this, arguments);
       if (state.season !== prev) safe('season roll', () => { scan(state); seasonRoll(state); });
-      safe('session', () => tick(state, held(state), facBoost(state)));
+      safe('session', () => tick(state, held(state), facBoost(state), fadeOf(state)));
       return r;
     };
   }

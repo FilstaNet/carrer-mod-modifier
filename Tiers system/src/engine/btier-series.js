@@ -22,7 +22,7 @@ function sync(state, ev) {
   const tb = state.tierB;
   for (const c of (tb && tb.cups) || []) if (c.stage !== 'done') syncCup(state, ev, c, 'open', fx);
   // Kick-Off Weekend plays like a Major, the Esports World Cup like Worlds (the kinds their prizes use)
-  for (const e of (state.uxMajors && state.uxMajors.events) || []) if (e.uxEv && !e.swiss && e.stage !== 'done' && e.stage !== 'pending') syncCup(state, ev, e, e.kind === 'ewc' ? 'worlds' : 'major', fx);
+  for (const e of (state.uxMajors && state.uxMajors.events) || []) if (e.uxEv && !e.swiss && e.stage !== 'done' && e.stage !== 'pending') syncCup(state, ev, e, e.kind === 'challenger' ? 'open' : e.kind === 'ewc' ? 'worlds' : 'major', fx);
   for (const e of (state.uxMajors && state.uxMajors.events) || []) {
     if (e.kind !== 'swiss' || e.stage === 'done') continue;
     e.bestOf = open('group');

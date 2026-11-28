@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#1d4c10"/>
-  <rect x="38" y="0" width="44" height="120" fill="#4f9312" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="56" fill="none" stroke="#F8FAFC" stroke-width="2" opacity="0.35"/>
+  <circle cx="60" cy="60" r="56" fill="#1d662d"/>
+  <circle cx="60" cy="60" r="38" fill="#0e8135"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#daf8aa" stroke-width="2" opacity="0.35"/>
   
-        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#c723f3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2L2 12l10 10 10-10L12 2z"/>
-        </g>
-        <text x="60" y="79" dy=".35em" text-anchor="middle"
-              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1.5"
-              fill="#F8FAFC" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
+        <text x="60" y="47" dy=".35em" text-anchor="middle"
+              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="1.5"
+              fill="#daf8aa" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
           EXC
         </text>
+        <g transform="translate(45, 69) scale(1.25)" fill="none" stroke="#a6eb37" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 11l5-5 5 5M7 17l5-5 5 5"/>
+        </g>
 </svg>

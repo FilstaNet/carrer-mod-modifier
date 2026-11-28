@@ -1006,5 +1006,341 @@
   "nation": "",
   "born": "",
   "id": ""
+ },
+ "Hopeless": {
+  "title": "Hopeless",
+  "found": true,
+  "nation": "Sweden",
+  "born": "2004-04-26",
+  "id": "Hopeless"
+ },
+ "Surf": {
+  "title": "Surf",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Tyr": {
+  "title": "Tyr",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mathy": {
+  "title": "Mathy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Blue Lightning": {
+  "title": "Blue Lightning",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Kamppu": {
+  "title": "Kamppu",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Boajupii": {
+  "title": "Boajupii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "miko_twd": {
+  "title": "Miko twd",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "bobina": {
+  "title": "Bobina",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Aspect": {
+  "title": "Aspect (Israeli Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Jarkuu": {
+  "title": "Jarkuu",
+  "found": true,
+  "nation": "Finland",
+  "born": "2006-07-05",
+  "id": "Jarkuu"
+ },
+ "kalos": {
+  "title": "Kalos (English Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Xelty": {
+  "title": "Xelty",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "sae": {
+  "title": "Sae",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "MD": {
+  "title": "MD",
+  "found": true,
+  "nation": "Germany",
+  "born": "2003-03-06",
+  "id": "MD"
+ },
+ "nickbeast": {
+  "title": "Nickbeast",
+  "found": true,
+  "nation": "Netherlands",
+  "born": "2008-02-28",
+  "id": "nickbeast"
+ },
+ "ray": {
+  "title": "Ray",
+  "found": true,
+  "nation": "Morocco",
+  "born": "2009-06-29",
+  "id": "ray"
+ },
+ "Tomio": {
+  "title": "Tomio",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Shice": {
+  "title": "Shice",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Phliip.": {
+  "title": "Phliip",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "madzinho": {
+  "title": "Madzinho",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Artyrus": {
+  "title": "Artyrus",
+  "found": true,
+  "nation": "Belgium",
+  "born": "1999-04-29",
+  "id": "Artyrus"
+ },
+ "Silenzz": {
+  "title": "Silenzz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "ezox": {
+  "title": "Ezox",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Neko": {
+  "title": "Neko",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Wlowns": {
+  "title": "Wlowns",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "mattien.": {
+  "title": "Mattien",
+  "found": true,
+  "nation": "Norway",
+  "born": "2006-05-07",
+  "id": "mattien"
+ },
+ "Zeddo": {
+  "title": "Zeddo",
+  "found": true,
+  "nation": "Germany",
+  "born": "2001-02-21",
+  "id": "Zeddo"
+ },
+ "Lorely": {
+  "title": "Lorely",
+  "found": true,
+  "nation": "Turkey",
+  "born": "2003-05-21",
+  "id": "Lorely"
+ },
+ "Kyuu": {
+  "title": "Kyuu",
+  "found": true,
+  "nation": "Germany",
+  "born": "1997-10-03",
+  "id": "Kyuu"
+ },
+ "AZztro.": {
+  "title": "AZztro",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "yubii": {
+  "title": "Yubii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mystic": {
+  "title": "Mystic (French Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Shade.": {
+  "title": "Shade",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Serve": {
+  "title": "Serve",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "OhJayy!": {
+  "title": "OhJayy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Oreos": {
+  "title": "Oreos",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "ImNobel": {
+  "title": "ImNobel",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Elso": {
+  "title": "Elso",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "zerii": {
+  "title": "Zerii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Pryyme": {
+  "title": "Pryyme",
+  "found": true,
+  "nation": "France",
+  "born": "2000-04-10",
+  "id": "pryyme"
+ },
+ "Sheizzy": {
+  "title": "Sheizzy",
+  "found": true,
+  "nation": "France",
+  "born": "2006-09-30",
+  "id": "sheizzy"
+ },
+ "Anthǿ.": {
+  "title": "Antho",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "ZeïKoo": {
+  "title": "ZeiKoo",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Shalkoo.": {
+  "title": "Shalkoo",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Jazz.": {
+  "title": "Jazz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Ty": {
+  "title": "Ty (English Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Barou": {
+  "title": "Barou",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
  }
 }

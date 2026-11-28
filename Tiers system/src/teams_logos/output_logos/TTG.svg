@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#e9ced2"/>
-  <circle cx="60" cy="60" r="38" fill="#dfb9bf"/>
-  <circle cx="60" cy="60" r="55" fill="none" stroke="#0daec6" stroke-width="4"/>
+  <circle cx="60" cy="60" r="56" fill="#e4f1f0"/>
+  <rect x="60" y="-20" width="80" height="160" fill="#add3cf" transform="rotate(-25 60 60)" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#0c3a36" stroke-width="2" opacity="0.35"/>
   
-        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#0daec6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l9 16H3L12 3z"/>
+        <g transform="translate(24, 24) scale(3.0)" fill="none" stroke="#08e2cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+          <path d="M12 2L2 12l10 10 10-10L12 2z"/>
         </g>
-        <text x="60" y="79" dy=".35em" text-anchor="middle"
-              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1.5"
-              fill="#3a0c14" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">
+        <text x="60" y="61" dy=".35em" text-anchor="middle"
+              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1.5"
+              fill="#0c3a36" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">
           TTG
         </text>
 </svg>

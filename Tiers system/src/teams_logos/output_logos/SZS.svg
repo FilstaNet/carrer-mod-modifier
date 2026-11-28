@@ -2,12 +2,12 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#4e222c"/>
-  <rect x="0" y="72" width="120" height="50" fill="#850c36" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="56" fill="none" stroke="#5ef748" stroke-width="2.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#5ef748" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="60" cy="60" r="56" fill="#5b4619"/>
+  <rect x="60" y="-20" width="80" height="160" fill="#794315" transform="rotate(35 60 60)" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#33edc4" stroke-width="4"/>
   
-        <g transform="translate(24, 24) scale(3.0)" fill="none" stroke="#5ef748" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
-          <path d="M7 11l5-5 5 5M7 17l5-5 5 5"/>
+        <g transform="translate(24, 24) scale(3.0)" fill="none" stroke="#33edc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+          <path d="M4 4h16v16H4z"/>
         </g>
         <text x="60" y="61" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1.5"

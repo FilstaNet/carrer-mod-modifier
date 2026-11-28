@@ -34,11 +34,16 @@ function buildReserve(teams, active) {
 function createReserve(engine, opts = {}) {
   const log = opts.log || (() => {});
 
+  // Which careers have a reserve: old Tier B ones (clubs in <region>_b) and unified ones (state.u64, clubs in the real region).
+  const home = (state) => state.u64 || state.tierB;
+  const regionsOf = (state) => (state.u64 ? state.regions : state.tierB.regions);
+  const inPool = (state, t) => (state.u64 ? !t.nation : t.tier === 'B');
+
   function init(state, reserveTeams) {
-    const tb = state.tierB;
-    if (!tb || tb.reserve) return;
-    const active = (state.teams || []).filter((t) => t.tier === 'B').map((t) => t.name);
-    tb.reserve = buildReserve(reserveTeams || [], active);
+    const h = home(state);
+    if (!h || h.reserve) return;
+    const active = (state.teams || []).filter((t) => inPool(state, t)).map((t) => t.name);
+    h.reserve = buildReserve(reserveTeams || [], active);
   }
 
   const news = (state, headline, body, extra) => {
@@ -86,11 +91,16 @@ function createReserve(engine, opts = {}) {
     team.lineup = team.playerIds.slice(0, 3);
     team.followers = Math.round((team.followers || 1000) * 0.6);
     const avg = Math.round(org.players.reduce((a, d) => a + d.baseStrength, 0) / org.players.length);
-    const refs = state.teams.filter((t) => t.tier !== 'B' && t.region === regionId).map((t) => t.budget);
+    const refs = state.teams.filter((t) => (state.u64 ? !t.orgless && t !== team : t.tier !== 'B') && t.region === regionId).map((t) => t.budget);
     team.budget = require('./btier-state').tierBBudget(org.name, avg, Math.max(20000, Math.min(...refs, Infinity) || 20000));
-    const tb = state.tierB; const rid = regionId + '_b';
-    if (tb.lastRanking && tb.lastRanking[rid]) delete tb.lastRanking[rid][team.id];
-    if (tb.ranking && tb.ranking[rid]) delete tb.ranking[rid][team.id];
+    if (state.u64) { // the newcomer keeps the slot, not the points
+      team.u64Start = team.budget; delete team.u64Top32;
+      for (const k of ['ranking', 'splitRanking', 'lastRanking']) if (state[k]) delete state[k][team.id];
+    } else {
+      const tb = state.tierB; const rid = regionId + '_b';
+      if (tb.lastRanking && tb.lastRanking[rid]) delete tb.lastRanking[rid][team.id];
+      if (tb.ranking && tb.ranking[rid]) delete tb.ranking[rid][team.id];
+    }
     return old;
   }
 
@@ -107,38 +117,38 @@ function createReserve(engine, opts = {}) {
     if (taken.length) R_of(state).events.push({ season: state.season, region: r.id, prospects: taken.map((d) => d.name), ...(tag ? { window: tag } : {}) });
     else log(`btier: ${id}: youth pool is empty`);
   }
-  const R_of = (state) => state.tierB.reserve;
+  const R_of = (state) => home(state).reserve;
 
   // Mid-season transfer window: 4-5 more prospects per region, once per season, on the first day the window is open.
   function midSeason(state) {
-    const tb = state.tierB; const R = tb && tb.reserve;
+    const R = home(state) && home(state).reserve;
     if (!R || R.lastMid === state.season || typeof engine.transferWindow !== 'function') return;
     const w = engine.transferWindow(state);
     if (!w || !w.open || w.kind !== 'mid-season') return;
     R.lastMid = state.season;
     const names = new Set(state.players.map((p) => nameOk(p.name)));
-    for (const r of tb.regions) {
+    for (const r of regionsOf(state)) {
       const id = r.id.replace(/_b$/, '');
       intake(state, r, id, rng(hash(`${state.startDate || ''}|${state.season}|${id}|mid`)), 4 + (hash(`${state.season}|${id}|n`) % 2), names, 'mid');
     }
   }
 
   function seasonEnd(state) {
-    const tb = state.tierB; const R = tb && tb.reserve;
+    const h = home(state); const R = h && h.reserve;
     if (!R || R.lastSeason === state.season) return;
     R.lastSeason = state.season; // first: never run twice for a season, even if something below throws
     const moved = new Set(); // clubs that just changed division keep their place this season
-    for (const m of (tb.moves || []).filter((x) => x.season === state.season - 1)) [...m.promoted, ...m.relegated].forEach((id) => moved.add(id));
+    for (const m of (h.moves || []).filter((x) => x.season === state.season - 1)) [...m.promoted, ...m.relegated].forEach((id) => moved.add(id));
     const busy = new Set([...(state.offersOut || []).filter((o) => LIVE_OFFER.has(o.status)).map((o) => o.playerId), ...(state.pendingDeals || []).map((d) => d.playerId)]);
     const names = new Set(state.players.map((p) => nameOk(p.name)));
     const clubs = new Set(state.teams.map((t) => keyOf(t.name)));
 
-    for (const r of tb.regions) {
+    for (const r of regionsOf(state)) {
       const id = r.id.replace(/_b$/, '');
       const rand = rng(hash(`${state.startDate || ''}|${state.season}|${id}`));
       // 1. a team may cease operations
       const orgs = (R.orgs[id] || []).filter((o) => o.players.length === L.PLAYERS_PER_TEAM && !R.introduced.includes(keyOf(o.name)) && !clubs.has(keyOf(o.name)));
-      const folding = state.teams.filter((t) => t.region === r.id && t.id !== state.userTeamId && !moved.has(t.id) && !t.playerIds.some((p) => busy.has(p)));
+      const folding = state.teams.filter((t) => t.region === r.id && (!state.u64 || t.orgless) && t.id !== state.userTeamId && !moved.has(t.id) && !t.playerIds.some((p) => busy.has(p)));
       if (orgs.length && folding.length && rand() < FOLD_CHANCE) {
         const team = folding[Math.floor(rand() * folding.length)];
         const org = orgs[Math.floor(rand() * orgs.length)];
@@ -146,8 +156,8 @@ function createReserve(engine, opts = {}) {
         R.introduced.push(keyOf(org.name)); clubs.add(keyOf(org.name));
         const old = replace(state, team, org, id);
         R.events.push({ season: state.season, region: r.id, teamId: team.id, left: old, joined: org.name });
-        news(state, `${old} cease operations`, `${old} have withdrawn from ${r.name} competition and left the Tier B scene. ${org.name} have been admitted to take their place for the new season; the former ${old} players are free agents.`, { teamId: team.id });
-        log(`btier: ${r.id}: ${old} folded, replaced by ${org.name}`);
+        news(state, `${old} cease operations`, `${old} have withdrawn from ${r.name} competition${state.u64 ? '' : ' and left the Tier B scene'}. ${org.name} have been admitted to take their place for the new season; the former ${old} players are free agents.`, { teamId: team.id });
+        log(`reserve: ${r.id}: ${old} folded, replaced by ${org.name}`);
       }
       // 2. 3-5 prospects arrive on the free-agent market (aged from now on, not before)
       intake(state, r, id, rand, 3 + Math.floor(rand() * 3), names, null);

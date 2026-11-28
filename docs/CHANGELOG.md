@@ -7,7 +7,37 @@ Scroll to bottom for features list
 
 Note for v0.11.4:
 Couple bug fixed caused by build version issues
-# Latest changelog v0.11.6
+# Latest changelog v0.12.0
+Requires game beta.35 (older game versions were not tested).
+
+## Added
+- 64 clubs per region for new Manager Careers and Extended Player Careers, with logos and tags.
+- Play-In before each Open, Challenger Cup a week after it, and the December Winter Cup.
+- Orgless clubs (ranked 41-64) with sponsor offers, and board targets that follow your rank.
+- Player Career: choose Normal (16 clubs) or Extended (64 clubs).
+- Player Career: coach, agent, teammates and other players in the game's Chat, with continuing conversations.
+- Player Career: relationships with friend and rival labels, personalities, and perks from good relationships.
+- Player Career: players message you first, including ranked invites, trash talk, worried messages and offers to mention you to their club.
+- Player Career: ranked duo sessions that build synergy.
+- Player Career: friends follow you, reply to your posts and mention you on Y.
+- Player Career: moving to another region through off-season offers.
+- Player Career: betting with your own money, content creators, Career story tab and ready-made Y posts.
+- Champion pictures for the Kick-Off Weekend, Challenger Cups, Winter Cup, Esports World Cup, Last Chance Qualifier and the 1v1 / 2v2 events.
+
+## Changed
+- Groups of eight are drawn as upper and lower brackets.
+- The Esports World Cup uses the RLCS Open format: two double-elimination groups of eight and a double-elimination playoff.
+- Home shows the champion card for 1v1 and 2v2 winners.
+- Player Career Home has a Betting tile under Notifications, and new messages switch it to Chats.
+- Challenger Cups appear only once you are in one.
+
+## Fixed
+- The launcher exits when the game is closed early, so it no longer reports that it is already running.
+- A successful start is no longer reported as failed.
+- The launcher finds the installed game without a path.
+- The Open bracket no longer shows twice on the event page.
+
+# Changelog v0.11.6
 * **Board targets**: top 22 for the 8 weakest clubs of a 32-club region, top 16 for ranks 17-24, shown from day one.
 * **Residency**: free agents from your own region are no longer counted as imports; the player search by region lists them.
 * **Fixes**: result screen after a fast-simulated showmatch/scrim, club logo beside the name, Tier B event view opens 2 days before.

@@ -51,6 +51,8 @@ function create(engine, ev, opts = {}) {
     const iv = [];
     // third item = kind: 'official' (game events, Tier B cups, Kick-Off / EWC, promotion playoffs), 'hosted' (the user's own events), 'small' (streams / showdowns)
     for (const e of state.events || []) if (e.startDate && e.endDate) iv.push([e.startDate, e.endDate, 'official']);
+    const home = ((state.teams || []).find((t) => t.id === state.userTeamId) || {}).region; // the game's own 1v1 / 2v2 Opens
+    for (const e of (state.duels && state.duels.events) || []) if (e.regionId === home && e.startDate && e.endDate) iv.push([e.startDate, e.endDate, 'official']);
     for (const c of (state.tierB && state.tierB.cups) || []) if (c.startDate && c.endDate) iv.push([c.startDate, c.endDate, 'official']);
     for (const c of (state.uxMajors && state.uxMajors.events) || []) if (!c.skipped && c.startDate && c.endDate) iv.push([c.startDate, c.endDate, 'official']);
     const ends = (state.events || []).map((e) => e.endDate).filter(Boolean).sort();
@@ -87,7 +89,7 @@ function create(engine, ev, opts = {}) {
   const notFree = (state, start, len) => { const sc = scrimClash(state, start, len); return sc ? 'A scrim is booked on ' + sc.date + ': cancel it first.' : 'That date is not free: events, your matches or the promotion playoffs are in the way, and hosted events need ' + MARGIN_HOST + ' free days around other events.'; };
 
   // ========================= invitationals =========================
-  const canHost = (state) => { const t = user(state); return !!t && tierOf(t) === 'A' && (t.followers || 0) >= HOST_MIN_FOLLOWERS && t.budget >= HOST_MIN_BUDGET; };
+  const canHost = (state) => { const t = user(state); return !!t && tierOf(t) === 'A' && !t.orgless && (t.followers || 0) >= HOST_MIN_FOLLOWERS && t.budget >= HOST_MIN_BUDGET; };
   // scope 'region' = the user's own region (Tier A and its Tier B clubs); anything else = global
   const baseRegion = (t) => String(t.region || '').replace(/_b$/, '');
   const inScope = (state, t, scope) => scope !== 'region' || baseRegion(t) === baseRegion(user(state));

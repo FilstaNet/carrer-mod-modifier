@@ -50,6 +50,7 @@
     const open = (m.offers || []).filter((o) => o.status === 'open' && C().currentDate <= o.expires);
     const rep = '<div class="ux-cm">' + esc(f(T.repLine, { r: m.rep || 0, n: m.need || 0 })) + '</div>';
     if (isTierB()) return cm(T.offerTierB);
+    if ((teamById(C().userTeamId) || {}).orgless) return cm('No job offers while your club has no organisation.');
     if (!open.length) return rep + cm(T.offersEmpty);
     return rep + open.map((o) => { const t = teamById(o.teamId); return '<div class="late-q" style="padding:8px 0"><b>' + (t ? crest(t, 'small') + ' ' : '') + esc(o.name) + '</b> <span class="late-tag">' + esc((T.types || {})[o.type] || o.type) + '</span><div class="ux-cm">' + esc(o.why) + ' ' + esc(f(T.until, { d: o.expires })) + '</div><div style="margin-top:6px;display:flex;gap:8px"><button type="button" class="btn" data-action="lmg-accept" data-id="' + o.id + '" data-name="' + esc(o.name) + '">' + esc(T.accept) + '</button><button type="button" class="btn" data-action="lmg-decline" data-id="' + o.id + '">' + esc(T.decline) + '</button></div></div>'; }).join('');
   }

@@ -65,11 +65,14 @@ function create(engine, h, log = () => {}) {
   // Tier B clubs: a wage budget that fits the staff, checked daily because the game recomputes the budget each season
   function floor(s) { const t = user(s); const f = scale(s, B_FLOOR); if (t && isB(s) && (t.wageBudget || 0) < f) t.wageBudget = f; }
   // a new Tier B career: 1 scout instead of 3 (only the untouched seeded ones, only while nothing is scouted yet)
+  // A weak club's opening wage budget can be far below the three-scout bill the game seeds: it starts with one scout and a budget that covers its wages.
   function fixStart(s) {
-    if (!isB(s)) return;
+    const t = user(s), bill = () => engine.wageBill(s).total;
+    const tight = !!(s.u64 && t && !t.orgless && bill() > (t.wageBudget || 0) * 1.1);
+    if (s.mode === 'player' || (!isB(s) && !tight)) return;
     const sc = scouts(s);
     if (sc.length === MAX_SCOUTS && sc.every((x) => x.skill == null) && !jobs(s).length) s.staff = engine.staffList(s).filter((x) => x.role !== 'scout' || x.id === sc[0].id);
-    floor(s);
+    if (tight) t.wageBudget = Math.max(t.wageBudget || 0, bill()); else floor(s);
   }
   const tick = (s) => safe('wage floor', () => floor(s));
 

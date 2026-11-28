@@ -7,7 +7,7 @@ const TIER_B_PRICE = 0.15;
 function install(engine, opts = {}) {
   const log = opts.log || (() => {});
   if (!engine.FACILITIES) return; // older game
-  const k = (s) => { const t = s && s.userTeamId != null ? engine.teamById(s, s.userTeamId) : null; return t && t.tier === 'B' ? TIER_B_PRICE : 1; };
+  const k = (s) => { const t = s && s.userTeamId != null ? engine.teamById(s, s.userTeamId) : null; return t && (t.tier === 'B' || t.u64Rank > 40) ? TIER_B_PRICE : 1; }; // unified careers: the clubs that started Orgless
   const scaled = (s, tier) => { const f = engine.FACILITIES[tier - 1]; return f ? Math.round(f.price * k(s) * (s.economy === 'real' ? 1 : 35)) : 0; };
   const ownCost = (s, tier) => Math.max(0, scaled(s, tier) - ((s.facility && s.facility.paid) || 0));
 

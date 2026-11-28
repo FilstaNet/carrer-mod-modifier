@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#240d4b"/>
-  <rect x="38" y="0" width="44" height="120" fill="#311d6b" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="55" fill="none" stroke="#f417c7" stroke-width="4"/>
+  <circle cx="60" cy="60" r="56" fill="#ddd9e8"/>
+  <rect x="0" y="72" width="120" height="50" fill="#b1a3e2" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#67bf14" stroke-width="3" stroke-dasharray="10 5"/>
   
-        <g transform="translate(24, 24) scale(3.0)" fill="none" stroke="#f417c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
-          <path d="M12 3l9 16H3L12 3z"/>
-        </g>
-        <text x="60" y="61" dy=".35em" text-anchor="middle"
-              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="1.5"
-              fill="#f8aae8" stroke="#090D16" stroke-width="4" paint-order="stroke">
+        <text x="60" y="47" dy=".35em" text-anchor="middle"
+              font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="1.5"
+              fill="#160c3a" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">
           NIG
         </text>
+        <g transform="translate(45, 69) scale(1.25)" fill="none" stroke="#67bf14" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16v16H4z"/>
+        </g>
 </svg>

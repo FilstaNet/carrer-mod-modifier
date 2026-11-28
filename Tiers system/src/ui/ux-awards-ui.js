@@ -8,7 +8,7 @@
 
   const st = document.createElement('style');
   st.textContent =
-    '.cal-cell.ev-kickoff{background:color-mix(in srgb,#e6a817 24%,transparent)}.cal-cell.ev-ewc{background:color-mix(in srgb,#9b6dff 24%,transparent)}.ux-evtag{font-size:var(--f-micro);font-weight:800;letter-spacing:.08em}' +
+    '.cal-cell.ev-challenger{background:color-mix(in srgb,#e0702f 22%,transparent)}.cal-cell.ev-kickoff{background:color-mix(in srgb,#e6a817 24%,transparent)}.cal-cell.ev-ewc{background:color-mix(in srgb,#9b6dff 24%,transparent)}.ux-evtag{font-size:var(--f-micro);font-weight:800;letter-spacing:.08em}' +
     '.ux-tt-btn{font:inherit;font-weight:800;font-size:var(--f-small);letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid var(--accent,var(--red));background:transparent;color:inherit;cursor:pointer;white-space:nowrap}' +
     '.ux-aw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.ux-aw .chip{min-width:96px}' +
     '.ux-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--f-micro);font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--text) 10%,transparent)}';
@@ -16,8 +16,12 @@
 
   const isB = () => /_b$/.test(C().userRegion || '');
   // The Swiss stage is not an event of its own: it is shown inside the Open it belongs to (its groups panel, its matches, its calendar days)
-  const mjAll = () => ((C().uxMajors && C().uxMajors.events) || []).filter((e) => !e.skipped && !e.swiss);
-  const swissOf = (open) => open && open.kind === 'open' ? ((C().uxMajors && C().uxMajors.events) || []).find((e) => e.swiss && e.openId === open.id && e.region === C().userRegion) || null : null;
+  // a Challenger Cup shows only once you are in it: knocked out in its Play-In (33rd-64th) or already in its field
+  const inCup = (e) => (e.field || []).includes(C().userTeamId) || ((C().uxMajors && C().uxMajors.events) || []).some((p) => p.playin && p.openId === e.openId && p.region === e.region && p.stage === 'done' && (p.standings || []).some((x) => x.teamId === C().userTeamId && !x.through));
+  const mjAll = () => ((C().uxMajors && C().uxMajors.events) || []).filter((e) => !e.skipped && !e.swiss && !(e.kind === 'challenger' && (e.region !== C().userRegion || (!e.winter && !inCup(e))))); // only your region's Challenger Cup
+  // the stages before an Open in this region, in order (unified careers: Play-In, then Swiss); swissOf = the one that is on, else the last
+  const partsOf = (open, region) => (open && open.kind === 'open' ? ((C().uxMajors && C().uxMajors.events) || []).filter((e) => e.swiss && e.openId === open.id && e.region === (region || C().userRegion)) : []);
+  const swissOf = (open) => { const p = partsOf(open); return p.find((e) => e.stage !== 'done') || p[p.length - 1] || null; };
   const mjEvents = () => (isB() ? [] : mjAll().filter((e) => e.season == null || e.season === C().season)); // a Tier B manager's calendar is the B-Tier Cups; only this season (older Kick-Offs / EWCs stay in the history, not on the calendar)
   const addD = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
   const isMj = (e) => !!(e && e.uxEv);
@@ -47,41 +51,49 @@
     return live && !picked && !(C().events || []).some(evLive) ? live.id : r;
   };
   const oColour = eventColour;
-  const MJ_COL = { kickoff: '#e6a817', ewc: '#9b6dff', swiss: '#2fb5a0' };
-  const TAG = { kickoff: 'KO', ewc: 'EWC', swiss: 'SW' }; // fixed: the theme's --gold can be a grey
+  const MJ_COL = { kickoff: '#e6a817', ewc: '#9b6dff', swiss: '#2fb5a0', challenger: '#e0702f' };
+  const TAG = { kickoff: 'KO', ewc: 'EWC', swiss: 'SW', challenger: 'CC' }; // fixed: the theme's --gold can be a grey
+  const tagOf = (e) => (e.winter ? 'WC' : TAG[e.kind] || 'EWC');
   eventColour = function (e) { return isMj(e) ? MJ_COL[e.kind] : oColour.apply(this, arguments); }; // eslint-disable-line no-global-assign
   if (typeof calBigGridHtml === 'function') {
     const oGrid = calBigGridHtml; // big calendar cells carry no event name: add KO / EWC to the cell
     calBigGridHtml = function () { // eslint-disable-line no-global-assign
       return oGrid.apply(this, arguments).replace(/(data-eid="(\d+)"[^>]*>[\s\S]*?<span class="cb-marks">)/g, (m, a, id) => {
         const e = mjEvents().find((x) => String(x.id) === id);
-        return e ? a.replace('<span class="cb-marks">', '<span class="cb-marks"><b class="ux-evtag">' + (TAG[e.kind] || 'EWC') + '</b>') : m;
+        return e ? a.replace('<span class="cb-marks">', '<span class="cb-marks"><b class="ux-evtag">' + tagOf(e) + '</b>') : m;
       });
     };
   }
   const oShort = shortEventName;
-  shortEventName = function (e) { return isMj(e) ? (TAG[e.kind] || 'EWC') : oShort.apply(this, arguments); }; // eslint-disable-line no-global-assign
+  shortEventName = function (e) { return isMj(e) ? tagOf(e) : oShort.apply(this, arguments); }; // eslint-disable-line no-global-assign
   const oMeaning = eventMeaningHtml;
   eventMeaningHtml = function (e) { // eslint-disable-line no-global-assign
     if (!isMj(e)) return oMeaning.apply(this, arguments);
+    if (e.kind === 'challenger') {
+      const me = (e.standings || []).find((x) => x.teamId === C().userTeamId);
+      return '<div class="ev-meaning"><div class="ev-meaning-l"><div class="ev-where">' + esc(tl(e.winter ? 'The top 32 clubs of last season' : '32 clubs knocked out in the Play-In')) + '</div><div class="ev-feeds">' + esc(tl(e.winter ? '8 groups of 4, then a Top 16 knockout. Prize money only: no ranking points.' : '8 groups of 4, then a Top 16 knockout. Prize money, followers and morale: no ranking points.')) + '</div></div><div class="ev-meaning-r">' +
+        (me ? '<span class="ev-you ' + (me.placement <= 3 ? 'good' : '') + '">' + esc(tl('You finished {place} · {prize}', { place: ordinal(me.placement), prize: money(me.prize || 0) })) + '</span>' : (e.field || []).includes(C().userTeamId) ? '<span class="ev-you">' + esc(tl('Your club is in the field')) + '</span>' : '') + '</div></div>';
+    }
     const k = e.kind === 'kickoff';
     const mine = (e.standings || []).find((x) => x.teamId === C().userTeamId);
     const you = mine ? '<span class="ev-you ' + (mine.placement <= 3 ? 'good' : '') + '">' + esc(tl('You finished {place} · {prize}', { place: ordinal(mine.placement), prize: money(mine.prize || 0) })) + '</span>'
       : (e.field || []).includes(C().userTeamId) ? '<span class="ev-you">' + esc(tl('Your club is in the field')) + '</span>' : '';
     const pool = (e.standings || []).reduce((a, x) => a + (x.prize || 0), 0);
-    return '<div class="ev-meaning"><div class="ev-meaning-l"><div class="ev-where">' + esc((k ? tl('8 clubs · Tier A only') : tl('16 clubs · Tier A only')) + (pool ? ' · ' + tl('prize pool') + ' ' + money(pool) : '')) + '</div><div class="ev-feeds">' +
-      esc(k ? tl('The 8 best Tier A clubs of last season open the year. Bo5 groups, Bo7 playoffs. Prize money only: no ranking points.') : tl("The top 16 Tier A clubs of this season's ranking. Bo5 groups, Bo7 playoffs. Prize money only: no ranking points.")) + '</div></div><div class="ev-meaning-r">' + you + '</div></div>';
+    return '<div class="ev-meaning"><div class="ev-meaning-l"><div class="ev-where">' + esc((C().u64 ? (k ? tl('8 clubs') : tl('16 clubs')) : k ? tl('8 clubs · Tier A only') : tl('16 clubs · Tier A only')) + (pool ? ' · ' + tl('prize pool') + ' ' + money(pool) : '')) + '</div><div class="ev-feeds">' +
+      esc(C().u64 ? (k ? tl('The 8 best clubs open the year. Prize money only: no ranking points.') : tl("The top 16 clubs of this season's ranking. Prize money only: no ranking points.")) : k ? tl('The 8 best Tier A clubs of last season open the year. Bo5 groups, Bo7 playoffs. Prize money only: no ranking points.') : tl("The top 16 Tier A clubs of this season's ranking. Bo5 groups, Bo7 playoffs. Prize money only: no ranking points.")) + '</div></div><div class="ev-meaning-r">' + you + '</div></div>';
   };
   // The Swiss stage is the first stage of its Open: until the Open has drawn its own groups, the Open's view shows it (same graphic as the group stage)
   const swissShown = (e) => e && e.kind === 'open' && !(e.groups || []).length && (e.stage === 'held' || e.stage === 'pending');
-  const swDated = (e) => { const sw = e && e.kind === 'open' ? swissOf(e) : null; return sw && sw.startDate < e.startDate ? { ...e, startDate: sw.startDate } : e; };
+  const swDated = (e) => { const sw = partsOf(e)[0] || null; return sw && sw.startDate < e.startDate ? { ...e, startDate: sw.startDate } : e; };
   const swissOpen = () => (C().events || []).find((e) => swissShown(e) && swissOf(e) && (swissOf(e).sw || []).length) || null;
   const swissGfx = (open, sw) => {
+    const need = sw.playin ? 2 : 3; // wins to go through, losses to go out
+    const groups = sw.playin ? sw.sw.flatMap((g) => { const all = g.sw.seeds.slice().sort((a, b) => (g.sw.rec[b].w - g.sw.rec[a].w) || (g.sw.rec[a].l - g.sw.rec[b].l) || g.sw.seeds.indexOf(a) - g.sw.seeds.indexOf(b)); return [0, 32].map((k) => ({ key: (k + 1) + '–' + (k + 32), sw: g.sw, only: new Set(all.slice(k, k + 32)) })); }) : sw.sw;
     const me = C().userTeamId, rows = (g) => { const rec = g.sw.rec, seeds = g.sw.seeds, rank = seeds.slice().sort((a, b) => (rec[b].w - rec[a].w) || (rec[a].l - rec[b].l) || seeds.indexOf(a) - seeds.indexOf(b));
-      return rank.map((id) => { const t = teamById(id), r = rec[id], idx = (sw.field || []).indexOf(id) + 1, st = r.w >= 3 ? 'q-up' : '';
-        return '<div class="gfx-row ' + (id === me ? 'mine ' : '') + st + (r.l >= 3 ? ' out' : '') + '"><span class="gfx-tick">▸</span><span class="gfx-badge">' + (t ? crest(t, 'small') : '') + '</span><span class="gfx-name">' + esc(t ? t.name : '?') + '</span><span class="gfx-rec">' + r.w + '-' + r.l + '</span><span class="gfx-diff">' + (r.w >= 3 ? 'IN' : r.l >= 3 ? 'OUT' : '&mdash;') + '</span><span class="gfx-seed">' + esc(String(sw.region || '').toUpperCase() + (idx || '')) + '</span></div>'; }).join(''); };
-    return '<div class="gfx gfx-groups" style="width:100%;max-width:100%;box-sizing:border-box"><div class="gfx-title">' + esc(tl('SWISS STAGE')) + '</div><div class="gfx-event">' + esc(open.name) + ' · ' + esc(tl('the top 8 of each group go through')) + '</div><div class="gfx-grid">' +
-      sw.sw.map((g) => '<div class="gfx-group"><div class="gfx-grouphead"><span>' + esc(tl('GROUP')) + ' ' + g.key + '</span><span class="gfx-cols"><i>' + esc(tl('RECORD')) + '</i><i>' + esc(tl('STATUS')) + '</i><i>' + esc(tl('SEED')) + '</i></span></div>' + rows(g) + '</div>').join('') + '</div></div>';
+      return rank.filter((id) => !g.only || g.only.has(id)).map((id) => { const t = teamById(id), r = rec[id], idx = (sw.field || []).indexOf(id) + 1, st = r.w >= need ? 'q-up' : '';
+        return '<div class="gfx-row ' + (id === me ? 'mine ' : '') + st + (r.l >= need ? ' out' : '') + '"><span class="gfx-tick">▸</span><span class="gfx-badge">' + (t ? crest(t, 'small') : '') + '</span><span class="gfx-name">' + esc(t ? t.name : '?') + '</span><span class="gfx-rec">' + r.w + '-' + r.l + '</span><span class="gfx-diff">' + (r.w >= need ? 'IN' : r.l >= need ? 'OUT' : '&mdash;') + '</span><span class="gfx-seed">' + esc(String(sw.region || '').toUpperCase() + (idx || '')) + '</span></div>'; }).join(''); };
+    return '<div class="gfx gfx-groups" style="width:100%;max-width:100%;box-sizing:border-box"><div class="gfx-title">' + esc(tl(sw.playin ? 'PLAY-IN' : 'SWISS STAGE')) + '</div><div class="gfx-event">' + esc(open.name) + ' · ' + esc(tl(sw.playin ? 'double elimination: 32 of 64 go through' : 'the top 8 of each group go through')) + '</div><div class="gfx-grid">' +
+      groups.map((g) => '<div class="gfx-group"><div class="gfx-grouphead"><span>' + (sw.playin ? esc(tl('RANKS')) : esc(tl('GROUP'))) + ' ' + g.key + '</span><span class="gfx-cols"><i>' + esc(tl('RECORD')) + '</i><i>' + esc(tl('STATUS')) + '</i><i>' + esc(tl('SEED')) + '</i></span></div>' + rows(g) + '</div>').join('') + '</div></div>';
   };
   // the full Standings window: same Swiss graphic instead of "the draw is not made yet", and the Swiss matches in Next fixtures
   // (.gfx fills its positioned parent, hence the sized wrapper in the window)
@@ -108,7 +120,8 @@
     bracketArtHtml = function (e, a2) { // eslint-disable-line no-global-assign
       if (!isMj(e)) return oBr.apply(this, arguments);
       if (!(e.slots || []).length) return '<div class="btier-empty">' + esc(tl('The bracket is drawn two days before the start.')) + '</div>';
-      if (e.kind === 'ewc') return oBr({ ...e, kind: 'bcup' }, a2); // top 8 single elimination, like a B-Tier Cup
+      if (e.double) return oBr({ ...e, kind: 'major' }, a2); // the game's own double-elimination bracket
+      if (e.kind === 'ewc' || e.kind === 'challenger') return oBr({ ...e, kind: 'bcup' }, a2); // top 8 single elimination, like a B-Tier Cup
       // Kick-Off Weekend: two semi-finals and a final
       const nm = (id) => { const t = id != null ? teamById(id) : null; return t ? '<span class="sf-team">' + crest(t, 'small') + '<span>' + esc(t.name) + '</span></span>' : '<span class="sf-team tbd"><span>?</span></span>'; };
       const row = (s, label) => {
@@ -137,15 +150,16 @@
     return swDated(b && (!a || b.startDate < a.startDate) ? b : a);
   };
   // An Open with a Swiss stage (32 clubs) starts with the Swiss: its dates, its club count and its stage say so everywhere the Open is shown
-  window.__uxOpenSwiss = { swissOf, swissShown, dated: (e) => swDated(e) };
+  window.__uxOpenSwiss = { swissOf, swissShown, dated: (e) => swDated(e), gfx: swissGfx };
   const oMeanOpen = eventMeaningHtml;
   eventMeaningHtml = function (e) { // eslint-disable-line no-global-assign
     const h = oMeanOpen.apply(this, arguments), sw = e && e.kind === 'open' ? swissOf(e) : null;
     if (!sw) return h;
-    return h.replace(/16 clubs/, esc(tl('32 clubs'))).replace(/(<\/div>\s*<\/div>\s*<div class="ev-meaning-r">)/, ' ' + esc(tl('It starts with a Swiss stage: the 16 clubs that win 3 matches go through to the group stage.')) + '$1');
+    const big = !!C().u64;
+    return h.replace(/16 clubs/, esc(tl(big ? '64 clubs' : '32 clubs'))).replace(/(<\/div>\s*<\/div>\s*<div class="ev-meaning-r">)/, ' ' + esc(tl(big ? 'It starts with a Play-In (64 to 32) and a Swiss stage (32 to 16), then groups and playoffs.' : 'It starts with a Swiss stage: the 16 clubs that win 3 matches go through to the group stage.')) + '$1');
   };
   // the Swiss of any region's Open (the Season history shows other regions too), once it has run
-  const swissFor = (openId, region) => ((C().uxMajors && C().uxMajors.events) || []).find((x) => x.swiss && x.openId === openId && x.region === region && (x.sw || []).length) || null;
+  const swissFor = (openId, region) => ((C().uxMajors && C().uxMajors.events) || []).find((x) => x.swiss && !x.playin && x.openId === openId && x.region === region && (x.sw || []).length) || null;
   const swName = (id) => { const t = teamById(id); return esc(t ? t.name : tl('Unknown club')); };
   const swTables = (sw) => sw.sw.map((g) => { const rec = g.sw.rec, seeds = g.sw.seeds, rank = seeds.slice().sort((a, b) => (rec[b].w - rec[a].w) || (rec[a].l - rec[b].l) || seeds.indexOf(a) - seeds.indexOf(b));
     return '<section class="history-group"><h3>' + esc(tl('Swiss stage')) + ' · ' + esc(tl('Group {letter}', { letter: g.key })) + '</h3><table class="tbl"><thead><tr><th>' + esc(tl('Club')) + '</th><th>' + esc(tl('W')) + '</th><th>' + esc(tl('L')) + '</th><th>' + esc(tl('Status')) + '</th></tr></thead><tbody>' +
@@ -174,7 +188,7 @@
   eventPanelHtml = function (e) { inPanel = true; try { return oPanelS.call(this, swDated(e)); } finally { inPanel = false; } }; // eslint-disable-line no-global-assign
   const oGroupsS = groupsArtHtml;
   groupsArtHtml = function (e) { // eslint-disable-line no-global-assign
-    const h = oGroupsS.apply(this, arguments), sw = inPanel && e && e.kind === 'open' && !swissShown(e) ? swissOf(e) : null;
+    const h = oGroupsS.apply(this, arguments), sw = !C().u64 && inPanel && e && e.kind === 'open' && !swissShown(e) ? swissOf(e) : null; // unified careers switch stages with tabs (u64-ui.js)
     return sw && sw.stage === 'done' ? '<div style="position:relative;width:100%;height:720px;margin-bottom:14px">' + swissGfx(e, sw) + '</div>' + h : h;
   };
   const oResS = eventResultsHtml;

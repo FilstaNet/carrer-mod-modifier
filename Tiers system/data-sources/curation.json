@@ -1,20 +1,40 @@
 {
-  "_readme": "Manual curation per region. exclude: {teamName: reason}. Edit freely; re-run tools/select-region.js.",
-  "eu": {
-    "exclude": {
-      "Manchester City Esports": "alias of Tier A 'Man City Esports'",
-      "x": "placeholder-style team name, not an organisation",
-      "j'ai mi": "pickup-style team name, not a clear organisation",
-      "whatever.": "pickup-style team name, not a clear organisation",
-      "Tak bojuj ne": "pickup-style name; same roster as ABS Esports",
-      "Thumbs up": "pickup-style team name",
-      "3 kebab lovers": "pickup-style team name",
-      "Vietnamese vipers": "pickup-style team name",
-      "The Last Last Dance": "pickup-style team name",
-      "WWLC (Winners Win Losers Complain)": "joke-style name, unclear organisation",
-      "Pepepitos Canyons": "pickup-style team name",
-      "Chippy Chips": "pickup-style team name",
-      "GhostWhite": "unclear organisation"
-    }
+ "_readme": "Manual curation per region. exclude: {teamName: reason}. Edit freely; re-run tools/select-region.js.",
+ "eu": {
+  "exclude": {
+   "Manchester City Esports": "alias of Tier A 'Man City Esports'",
+   "x": "placeholder-style team name, not an organisation",
+   "j'ai mi": "pickup-style team name, not a clear organisation",
+   "whatever.": "pickup-style team name, not a clear organisation",
+   "Tak bojuj ne": "pickup-style name; same roster as ABS Esports",
+   "Thumbs up": "pickup-style team name",
+   "3 kebab lovers": "pickup-style team name",
+   "Vietnamese vipers": "pickup-style team name",
+   "The Last Last Dance": "pickup-style team name",
+   "WWLC (Winners Win Losers Complain)": "joke-style name, unclear organisation",
+   "Pepepitos Canyons": "pickup-style team name",
+   "Chippy Chips": "pickup-style team name",
+   "GhostWhite": "unclear organisation",
+   "2 baguettes 1 fish and chip": "pickup-style team name, not a clear organisation",
+   "NO DAY2 NO TALK": "pickup-style team name, not a clear organisation",
+   "3 Danes 0 Bruv": "pickup-style team name, not a clear organisation"
   }
+ },
+ "na": {
+  "exclude": {
+   "Gaming": "pickup-style team name, not a clear organisation",
+   "No Miss Just Fake": "pickup-style team name, not a clear organisation"
+  }
+ },
+ "oce": {
+  "exclude": {
+   "Team name": "pickup-style team name, not a clear organisation",
+   "The Holy Spiritual Spankish Boomers": "joke-style team name"
+  }
+ },
+ "ssa": {
+  "exclude": {
+   "Aufbau": "crude player handle"
+  }
+ }
 }

@@ -2,12 +2,12 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#0d4a1b"/>
-  <rect x="0" y="72" width="120" height="50" fill="#107224" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="54" fill="none" stroke="#e333ba" stroke-width="3" stroke-dasharray="10 5"/>
+  <circle cx="60" cy="60" r="56" fill="#291934"/>
+  <rect x="0" y="72" width="120" height="50" fill="#67247c" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#F8FAFC" stroke-width="2" opacity="0.35"/>
   
-        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#e333ba" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2L2 12l10 10 10-10L12 2z"/>
+        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#f423e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l9 16H3L12 3z"/>
         </g>
         <text x="60" y="79" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1.5"

@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#1d472f"/>
-  <rect x="0" y="72" width="120" height="50" fill="#22853a" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="54" fill="none" stroke="#8c18fb" stroke-width="3" stroke-dasharray="10 5"/>
+  <circle cx="60" cy="60" r="56" fill="#393d17"/>
+  <circle cx="60" cy="60" r="38" fill="#5d7127"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#91ea53" stroke-width="2.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#91ea53" stroke-width="1.5" opacity="0.7"/>
   
         <text x="60" y="47" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="1.5"
               fill="#F8FAFC" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
           SE-
         </text>
-        <g transform="translate(45, 69) scale(1.25)" fill="none" stroke="#8c18fb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 11l5-5 5 5M7 17l5-5 5 5"/>
+        <g transform="translate(45, 69) scale(1.25)" fill="none" stroke="#91ea53" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l9 16H3L12 3z"/>
         </g>
 </svg>
