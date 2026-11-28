@@ -1090,5 +1090,341 @@
   "nation": "",
   "born": "",
   "id": ""
+ },
+ "lee": {
+  "title": "Lee",
+  "found": true,
+  "nation": "Singapore",
+  "born": "",
+  "id": "lee"
+ },
+ "Radyo": {
+  "title": "Radyo",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "OddFlexx": {
+  "title": "OddFlexx",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Khai": {
+  "title": "Khai",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "muya": {
+  "title": "Muya",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "swesxi": {
+  "title": "Swesxi",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "niko2": {
+  "title": "Niko2",
+  "found": true,
+  "nation": "Japan",
+  "born": "2000-02-09",
+  "id": "niko2"
+ },
+ "AKKINN": {
+  "title": "AKKINN",
+  "found": true,
+  "nation": "Japan",
+  "born": "",
+  "id": "AKKINN"
+ },
+ "Retra": {
+  "title": "Retra",
+  "found": true,
+  "nation": "Japan",
+  "born": "2000-07-27",
+  "id": "Retra"
+ },
+ "cypso": {
+  "title": "Cypso",
+  "found": true,
+  "nation": "Philippines",
+  "born": "",
+  "id": "Cypso"
+ },
+ "Derk": {
+  "title": "Derk",
+  "found": true,
+  "nation": "Philippines",
+  "born": "",
+  "id": "Derk"
+ },
+ "tomatodot": {
+  "title": "Tomatodot",
+  "found": true,
+  "nation": "Philippines",
+  "born": "2006-07-05",
+  "id": "tomatodot"
+ },
+ "tenon": {
+  "title": "Tenon",
+  "found": true,
+  "nation": "Japan",
+  "born": "1994-11-22",
+  "id": "tenon"
+ },
+ "grkn": {
+  "title": "Grkn",
+  "found": true,
+  "nation": "Japan",
+  "born": "",
+  "id": "grkn"
+ },
+ "Remoter": {
+  "title": "Remoter",
+  "found": true,
+  "nation": "Japan",
+  "born": "2005-02-17",
+  "id": "Remoter"
+ },
+ "sanyo": {
+  "title": "Sanyo",
+  "found": true,
+  "nation": "Malaysia",
+  "born": "2005-09-08",
+  "id": "sanyo"
+ },
+ "lott.": {
+  "title": "Lott",
+  "found": true,
+  "nation": "Singapore",
+  "born": "",
+  "id": "lott."
+ },
+ "vapour": {
+  "title": "Vapour",
+  "found": true,
+  "nation": "Malaysia",
+  "born": "2005-04-08",
+  "id": "vapour"
+ },
+ "tetu": {
+  "title": "Tetu",
+  "found": true,
+  "nation": "Japan",
+  "born": "2001-09-18",
+  "id": "tetu"
+ },
+ "Arinko": {
+  "title": "Arinko",
+  "found": true,
+  "nation": "Japan",
+  "born": "2005-01-25",
+  "id": "Arinko"
+ },
+ "Naoinko": {
+  "title": "Naoinko",
+  "found": true,
+  "nation": "Japan",
+  "born": "2005-11-16",
+  "id": "Naoinko"
+ },
+ "Reg": {
+  "title": "Reg",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Hosino": {
+  "title": "Hosino",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Rarara": {
+  "title": "Rarara",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "naoki": {
+  "title": "Naoki",
+  "found": true,
+  "nation": "Japan",
+  "born": "2003-10-21",
+  "id": "naoki."
+ },
+ "Xeno": {
+  "title": "THUXYA",
+  "found": true,
+  "nation": "Japan",
+  "born": "2005-01-22",
+  "id": "THUXYA"
+ },
+ "arutako.": {
+  "title": "Arutako",
+  "found": true,
+  "nation": "Japan",
+  "born": "<!--200?-02-19-->",
+  "id": "arutako"
+ },
+ "temma": {
+  "title": "Temma",
+  "found": true,
+  "nation": "Japan",
+  "born": "2001-10-01",
+  "id": "temma"
+ },
+ "King": {
+  "title": "KING",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Amore": {
+  "title": "Amore",
+  "found": true,
+  "nation": "Japan",
+  "born": "1995-11-12",
+  "id": "Amore"
+ },
+ "Onrush": {
+  "title": "Mao",
+  "found": true,
+  "nation": "Japan",
+  "born": "1993-10-14",
+  "id": "Mao"
+ },
+ "Ayun": {
+  "title": "Ayun",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Gaias": {
+  "title": "Gaias",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Asphyx": {
+  "title": "Asphyx",
+  "found": true,
+  "nation": "India",
+  "born": "2003-06-20",
+  "id": "Asphyx"
+ },
+ "Poofy": {
+  "title": "Poofy",
+  "found": true,
+  "nation": "Singapore",
+  "born": "2003-06-09",
+  "id": "Poofy"
+ },
+ "Hireo": {
+  "title": "Hireo",
+  "found": true,
+  "nation": "Philippines",
+  "born": "",
+  "id": "Hireo"
+ },
+ "Jamerch": {
+  "title": "Jamerch",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "ALeon": {
+  "title": "ALeon",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "takoyaki": {
+  "title": "Takoyaki",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Fsan": {
+  "title": "Fsan",
+  "found": true,
+  "nation": "Japan",
+  "born": "",
+  "id": "Fsan"
+ },
+ "maakaan": {
+  "title": "Maakaan",
+  "found": true,
+  "nation": "Japan",
+  "born": "",
+  "id": "maakaan"
+ },
+ "mappi": {
+  "title": "Mappi",
+  "found": true,
+  "nation": "Japan",
+  "born": "<!--????-05-02-->",
+  "id": "mappi"
+ },
+ "Logic": {
+  "title": "Logic (Filipino Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "MordrogX": {
+  "title": "MordrogX",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "pizzaa": {
+  "title": "Pizzaa",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "flare63": {
+  "title": "Flare63",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "panJ": {
+  "title": "PanJ",
+  "found": true,
+  "nation": "Malaysia",
+  "born": "2005-04-27",
+  "id": "panJ"
+ },
+ "vinnc": {
+  "title": "Vinnc",
+  "found": true,
+  "nation": "Philippines",
+  "born": "",
+  "id": "vinnc"
  }
 }

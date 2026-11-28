@@ -120,7 +120,7 @@ function install(engine, opts = {}) {
     const d = data(state);
     for (const o of d.offers || []) if (o.status === 'open' && state.currentDate > o.expires) o.status = 'expired';
     const me = engine.teamById(state, state.userTeamId);
-    if (!me || me.tier === 'B' || state.sacked || d.offerSeason === state.season || d.lastMove === state.season) return; // Tier B gets no offers; one move per season
+    if (!me || me.tier === 'B' || me.orgless || state.sacked || d.offerSeason === state.season || d.lastMove === state.season) return; // Tier B gets no offers; one move per season
     d.offerSeason = state.season;
     if (reputation(state) < OFFER_REP) return;
     const exp = new Date(Date.parse(state.currentDate + 'T12:00:00Z') + OFFER_DAYS * 864e5).toISOString().slice(0, 10);
@@ -175,7 +175,7 @@ function install(engine, opts = {}) {
   function withWorstView(state, fn, fix) {
     if (careerOk(state)) ensureFair(state);
     const d = state && state.uxManager, goal = d && d.openTarget || GAME_TARGET;
-    if (!d || goal <= GAME_TARGET || !careerOk(state)) return fn();
+    if (!d || state.u64 || goal <= GAME_TARGET || !careerOk(state)) return fn();
     try { if (engine.uxSwiss && engine.uxSwiss.markOut) engine.uxSwiss.markOut(state); } catch (e) { /* the places below are then the game's own */ }
     const saved = [];
     for (const o of state.events || []) {
@@ -217,6 +217,8 @@ function install(engine, opts = {}) {
     let a; try { a = JSON.parse(json); } catch (e) { return { ok: false, error: 'Bad request.' }; }
     if (!careerOk(state)) return { ok: false, error: 'Only manager careers get job offers.' };
     const d = data(state);
+    const own = engine.teamById(state, state.userTeamId);
+    if (own && own.orgless && a.a !== 'status') return { ok: false, error: 'No job offers while your club has no organisation.' };
     if (a.a === 'status') return { ok: false, readOnly: true, reputation: reputation(state), need: OFFER_REP, offers: d.offers || [] };
     const o = (d.offers || []).find((x) => x.id === a.id);
     if (!o || o.status !== 'open') return { ok: false, error: 'That offer is no longer open.' };

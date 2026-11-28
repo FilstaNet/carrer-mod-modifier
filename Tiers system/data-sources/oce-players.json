@@ -1013,5 +1013,362 @@
   "nation": "New Zealand",
   "born": "",
   "id": "Cornet"
+ },
+ "aquaduk": {
+  "title": "Aquaduk",
+  "found": true,
+  "nation": "Australia",
+  "born": "2008-08-17",
+  "id": "aquaduk"
+ },
+ "pank grank tank": {
+  "title": "Pank grank tank",
+  "found": true,
+  "nation": "Australia",
+  "born": "",
+  "id": "Pank grank tank"
+ },
+ "akew777": {
+  "title": "Akew777",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "MyCatsFire": {
+  "title": "MyCatsFire",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Viictus": {
+  "title": "Viictus",
+  "found": true,
+  "nation": "New Zealand",
+  "born": "2003-03-06",
+  "id": "Viictus"
+ },
+ "RoToR": {
+  "title": "Row",
+  "found": true,
+  "nation": "Australia",
+  "born": "",
+  "id": "Row"
+ },
+ "Voltxre": {
+  "title": "Voltxre",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Xertile": {
+  "title": "Xertile",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Xtnqy.": {
+  "title": "Xtnqy.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Exiled": {
+  "title": "Exiled",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Jenko.": {
+  "title": "Jenko.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "scythe": {
+  "title": "Scythe (Australian Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Cloudzy": {
+  "title": "Cloudzy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "ZeroRll": {
+  "title": "ZeroRll",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "kash.yah": {
+  "title": "Kash.yah",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "vortex": {
+  "title": "Vortex",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Dob12": {
+  "title": "Dob12",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "FEAR": {
+  "title": "FEAR",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Woody": {
+  "title": "Woody",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Ultraus": {
+  "title": "Ultraus",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Flux": {
+  "title": "Flux (Australian Player)",
+  "found": true,
+  "nation": "Australia",
+  "born": "2002-10-11",
+  "id": "Flux"
+ },
+ "Blvrrsz": {
+  "title": "Blvrrsz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "sosa897": {
+  "title": "Sosa897",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "fraqtured": {
+  "title": "Fraqtured",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Sħxyd": {
+  "title": "Sħxyd",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "ZYX.-.": {
+  "title": "ZYX.-.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "skoval": {
+  "title": "Skoval",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Smooth": {
+  "title": "Smooth",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Aphid Qrina": {
+  "title": "Aphid Qrina",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Granta": {
+  "title": "Granta",
+  "found": true,
+  "nation": "New Zealand",
+  "born": "",
+  "id": "Granta"
+ },
+ "plegue": {
+  "title": "Plegue",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Flikza": {
+  "title": "Flikza",
+  "found": true,
+  "nation": "Australia",
+  "born": "2005-12-10",
+  "id": "Flikza"
+ },
+ "MULLKING": {
+  "title": "MULLKING",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Lausiie": {
+  "title": "Lausiie",
+  "found": true,
+  "nation": "Australia",
+  "born": "1998-07-23",
+  "id": "Lausiie"
+ },
+ "Sharkbait": {
+  "title": "Sharkbait",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Parzival": {
+  "title": "Parzival",
+  "found": true,
+  "nation": "Australia",
+  "born": "",
+  "id": "Parzival"
+ },
+ "Lacker": {
+  "title": "Lacker",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "desty": {
+  "title": "Desty",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "nbbaaan": {
+  "title": "Nbbaaan",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "failing": {
+  "title": "Failing",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Dxvines_": {
+  "title": "Dxvines",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "AngryAdam40": {
+  "title": "AngryAdam40",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "smokyy": {
+  "title": "Smokyy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "dylpeicedyou": {
+  "title": "Dylpeicedyou",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "FishyKami": {
+  "title": "FishyKami",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Phobia": {
+  "title": "Phobia",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Banana": {
+  "title": "Banana (New Zealand Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "SkorpioTheGreat": {
+  "title": "Skorpio",
+  "found": true,
+  "nation": "Australia",
+  "born": "",
+  "id": "Skorpio"
+ },
+ "Polarize": {
+  "title": "Polarize",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "survvv": {
+  "title": "Survvv",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "trobi": {
+  "title": "Trobi",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
  }
 }

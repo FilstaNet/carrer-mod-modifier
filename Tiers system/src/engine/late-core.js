@@ -25,7 +25,7 @@ function create(engine, opts = {}) {
   // Tests set late.REQ.major = late.REQ.open = 0 to skip the grind.
   const REQ = { major: 2, open: 5 };
   // manager career (a player career has state.mode === 'player'), Tier A club, not sacked
-  const eligible = (state) => { const t = state && state.teams && state.userTeamId != null ? user(state) : null; return !!t && state.mode !== 'player' && t.tier !== 'B' && !state.sacked; };
+  const eligible = (state) => { const t = state && state.teams && state.userTeamId != null ? user(state) : null; return !!t && state.mode !== 'player' && t.tier !== 'B' && !t.orgless && !state.sacked; };
   const active = (state) => eligible(state) && !!(state.late && state.late.unlocked);
   const SEEN_KINDS = { major: 1, open: 1 };
   function countWins(state) {

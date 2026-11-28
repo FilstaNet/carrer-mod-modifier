@@ -1,6 +1,6 @@
 # Career Mode Modifier
 
-Open-source mod for the Rocket League **Career Mode** (RL Career Hub, Electron app by Nixus STA). Adds a Tier B league, Swiss stages and majors, scrims, the Y social feed, Academy, facilities, hosting, legacy and more. Features and history: [docs/CHANGELOG.md](docs/CHANGELOG.md), release notes: [docs](docs/).
+Open-source mod for the Rocket League **Career Mode** (RL Career Hub, Electron app by Nixus STA). Adds 64 clubs per region with Play-In, Swiss, Challenger Cup and Winter Cup, a much deeper Player Career (chats, relationships, betting, Career story), scrims, the Y social feed, Academy, facilities, hosting, legacy and more. Version 0.12.0 is made for game beta.35. Features and history: [docs/CHANGELOG.md](docs/CHANGELOG.md), release notes: [docs](docs/).
 
 # How to install and start the Modifier
 
@@ -24,7 +24,9 @@ You do not need a GitHub account.
 2. Double-click **RL Career Hub - Modifier.exe** (not the normal game icon).
    Tip: right-click it, **Send to**, **Desktop (create shortcut)**, to start it from the desktop.
 3. The game opens as usual. Pass the beta screen. The Modifier attaches by itself; there is nothing to click.
-4. Start a **new Manager Career**. On the club-select screen use the **TIER A / TIER B** buttons at the top left.
+4. Start a **new career** to get the new systems:
+   - **Manager Career:** 64 clubs per region. Pick from the **Top 32** or **Top 33–64** tabs.
+   - **Player Career:** choose **Normal** (the game's 16 clubs) or **Extended** (64 clubs) at the top left. Chats, relationships, betting and the Career story are in both.
 
 Every time you want the Modifier features, start the game with the Modifier file. The normal game icon gives you the normal game.
 
@@ -40,13 +42,13 @@ If the update fails (this can happen when the game is in `C:\Program Files`, whe
 | "Put this file in the same folder as RL Career Hub.exe" | The Modifier is not in the game folder. See step 2. |
 | "The mod could not attach to the game" | Another copy of the game is open. Close every copy and try again. |
 | "The Tiers Mod launcher is already running" | Close the Modifier and the game, wait a few seconds, start again. If it still shows, restart the PC. |
-| No TIER A / TIER B buttons | The career is old. Start a **new** career. |
+| No Top 32 tabs or Normal / Extended buttons | Check that you started the game with the Modifier, and start a **new** career. |
 | Something looks wrong | Close everything and start the game with the normal icon. The original game is untouched. |
 
 ## Good to know
-- Old saves still open but have no Tier B. Saves made with the Modifier should be played with the Modifier.
-- To remove the Modifier: delete the **.exe**, and the folder `%LOCALAPPDATA%\RLCareerHubTiersMod` (about 90 MB; paste that into the File Explorer address bar).
-- Player Career is not available; Tier B is played as Manager Career.
+- Older saves keep the league system they were made with; keep a copy. Saves made with the Modifier should be played with the Modifier.
+- All messages and social posts are invented for the game. Players named in them never said or wrote any of it.
+- To remove the Modifier: delete the **.exe**, and the folder `%LOCALAPPDATA%\RLCareerHubTiersMod` (about 100 MB; paste that into the File Explorer address bar).
 
 
 

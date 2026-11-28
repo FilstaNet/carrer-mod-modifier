@@ -122,19 +122,21 @@ for (const mode of ['3v3', '2v2']) {
 }
 // bonuses: a near-certain win is a clean sweep (+$1K) and not an upset; a near-hopeless one that still wins is both (+$2K)
 for (const [p, sweep, upset] of [[0.97, true, false], [0.03, null, true]]) {
-  const simcal = require('../src/engine/ux-simcal'), gw = simcal.gameWin, rand = mkRand(53), probe = engine.generateLeague({ teamName: 'Team Vitality', real, startDate: engine.careerStartFor(2027), calendar: 'rlcs', economy: 'real' }, mkRand(53));
+  const simcal = require('../src/engine/ux-simcal'), gw = simcal.gameWin, rf = simcal.ratesFor, rand = mkRand(53), probe = engine.generateLeague({ teamName: 'Team Vitality', real, startDate: engine.careerStartFor(2027), calendar: 'rlcs', economy: 'real' }, mkRand(53));
   const st = engine.generateLeague({ teamName: probe.teams.find((t) => t.region === 'eu_b').name, real, startDate: engine.careerStartFor(2027), calendar: 'rlcs', economy: 'real' }, rand);
   const day = () => { const r = engine.advance(st, rand, 'day'); if (r.stopped === 'matchday') { const fx = engine.fixtureById(st, r.fixtureId); if (fx && !fx.played) { engine.simulateFixture(st, fx, rand); engine.nextUserSeries(st, rand, fx.id); } } };
   try {
     for (let i = 0; i < 150 && !(st.uxClub.smInv || []).some((v) => v.status === 'open'); i++) day();
     const v = st.uxClub.smInv.find((x) => x.status === 'open'); assert(v && rpc(st, { a: 'smaccept', id: v.id }).ok);
     const sm = st.uxClub.smatch.find((x) => x.invite);
-    for (let i = 0; i < 40 && !sm.done; i++) { simcal.gameWin = () => p; day(); }
+    // gameWin sets the chance the invitation is judged on; ratesFor decides the match itself, forced here so the user wins
+    const mine = (ids) => ids.some((id) => engine.teamById(st, st.userTeamId).playerIds.includes(id));
+    for (let i = 0; i < 40 && !sm.done; i++) { simcal.gameWin = () => p; simcal.ratesFor = (e, s2, h) => ({ home: mine(h) ? 9 : 0.01, away: mine(h) ? 0.01 : 9, share: mine(h) ? 1 : 0 }); day(); }
     assert(sm.done, 'played'); const m = sm.result.matches[0], got = m.bonuses.map((b) => b.label);
     if (sweep) assert(sm.result.myWins === 1 && got.includes('Clean sweep') && !got.includes('Upset') && sm.result.myPrize === v.fee + 1000, 'sweep: ' + JSON.stringify(sm.result));
     else if (sm.result.myWins) assert(got.includes('Upset') && sm.result.myPrize === v.fee + 1000 * got.length, 'upset: ' + JSON.stringify(sm.result));
     else assert(!got.length && sm.result.myPrize === v.part && st.ledger.some((l) => /appearance fee/.test(l.text || l.note || l.desc || '')), 'a loss pays the appearance fee: ' + JSON.stringify(sm.result));
-  } finally { simcal.gameWin = gw; }
+  } finally { simcal.gameWin = gw; simcal.ratesFor = rf; }
 }
 // an invitation lapses when it is not answered
 {

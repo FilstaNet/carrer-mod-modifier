@@ -136,7 +136,7 @@
       fl('Gate and streaming', 'Paid to you **when the event ends**: ticket and stream income, about a quarter of the prize pool, more with big-name clubs.', gate) +
       '<div class="ux-fl tot"><div><b>' + esc(tl('Net, before any prize money you win')) + '</b><small>' + esc(tl('Your club also gains followers after the event.')) + '</small></div><strong class="' + (spon + gate - prize - ops < 0 ? 'neg' : 'pos') + '">' + (spon + gate - prize - ops < 0 ? '−' : '+') + money(Math.abs(spon + gate - prize - ops)) + '</strong></div></div>' : '';
 
-    const hostBox = !isA() ? '<div class="ux-cm">' + esc(tl('Only Tier A clubs can host an Invitational.')) + '</div>'
+    const hostBox = !isA() || (me() || {}).orgless ? '<div class="ux-cm">' + esc(tl((me() || {}).orgless ? 'Your club needs an organisation to host events.' : 'Only Tier A clubs can host an Invitational.')) + '</div>'
       : !can ? '<div class="ux-cm">' + esc(tl('Hosting unlocks at 60,000 followers and a $600K budget.')) + '</div>'
       : running.map((run) => '<div class="ux-cr"><span><b>' + esc(run.name) + '</b><small>' + esc(run.size + ' clubs · ' + money(run.prize) + ' prize pool · ' + run.start + ' · ' + run.stage) + '</small></span>' + '<span><button class="ux-cb ghost" data-action="ux-club-inv-view" data-id="' + run.id + '">' + esc(tl('View')) + '</button> ' + (run.stage === 'scheduled' ? '<button class="ux-cb ghost" data-action="ux-club-cancel" data-id="' + run.id + '">' + esc(tl('Cancel')) + '</button>' : '') + '</span></div>').join('') + (running.length >= 2 ? '<div class="ux-cm">' + esc(tl('Two Invitationals are running: the limit.')) + '</div>' :
         (running.length ? '<div class="ux-cm" style="margin-top:8px">' + esc(tl('You can host a second one on another date.')) + '</div>' : '') +
@@ -165,7 +165,7 @@
     const shows = u.shows.slice().reverse().map((x) => '<div class="ux-cr"><span><b>' + esc(x.name) + '</b><small>' + esc(x.start + ' · ' + money(x.prize) + ' prize pool') + (x.done && x.result ? esc(' · ' + x.result.champion + ' won') : '') + '</small></span><small>' + (x.done ? esc(tl('Done')) : esc(tl('Scheduled'))) + '</small></div>').join('');
     // Tier A clubs get two tabs here: the showdown form and the showmatch form
     const head = isA() ? '<div class="ptabs ux-cp-tabs">' + [['show', 'Off-season showdowns'], ['smatch', 'Showmatches']].map(([k, t]) => '<button type="button" class="ptab' + (evTab === k ? ' active' : '') + '" data-action="ux-club-evtab" data-t="' + k + '">' + esc(tl(t)) + '</button>').join('') + '</div>' : '<h4>' + esc(tl('Off-season showdowns')) + '</h4>';
-    const right = isA() && evTab === 'smatch' ? smatchHtml() : showForm + (shows ? '<div style="margin-top:12px">' + shows + '</div>' : '');
+    const right = (me() || {}).orgless ? '<div class="ux-cm">' + esc(tl('Your club needs an organisation to host events. Showmatch invitations still reach you.')) + '</div>' : isA() && evTab === 'smatch' ? smatchHtml() : showForm + (shows ? '<div style="margin-top:12px">' + shows + '</div>' : '');
     return [['<div class="ux-cs"><h4>' + esc(tl('Club-hosted Invitational')) + '</h4>' + hostBox + '</div>'],
       ['<div class="ux-cs">' + head + right + '</div>',
         past ? '<div class="ux-cs"><h4>' + esc(tl('Past Invitationals')) + '</h4>' + past + '</div>' : '', isA() ? '' : invitesHtml()]];
@@ -215,7 +215,7 @@
       '<label>' + esc(tl('Matches')) + '<select data-club="smn">' + [1, 2, 3, 4].map((n) => o(n, n === 1 ? tl('Single showmatch') : tl('{n} matches', { n }), smf.n)).join('') + '</select></label>' +
       '<label>' + esc(tl('Date')) + dateBtn('sm', smf.start) + '</label>' +
       '<label>' + esc(tl('Prize pool per match')) + '<input data-club="smprize" inputmode="numeric" value="' + smf.prize + '"></label></div>' +
-      '<div class="ux-cm">' + esc(smf.mode === '1v1' ? tl('1v1: pick players from the Tier A clubs of your region.') : tl('Pick clubs from your tier and region.')) + ' ' + esc(tl('Your club or player can take one slot.')) + ' ' + esc(tl('A showmatch can not share a day with another tournament or event, but can be the day before or after.')) + '</div>' +
+      '<div class="ux-cm">' + esc(C().u64 ? tl('Pick from the clubs of your region.') : smf.mode === '1v1' ? tl('1v1: pick players from the Tier A clubs of your region.') : tl('Pick clubs from your tier and region.')) + ' ' + esc(tl('Your club or player can take one slot.')) + ' ' + esc(tl('A showmatch can not share a day with another tournament or event, but can be the day before or after.')) + '</div>' +
       pairs + '<div class="ux-cm" style="margin-top:12px">' + esc(tl('Sponsors')) + '</div>' + sponsors + fin +
       '<div style="margin-top:12px"><button class="ux-cb big" data-action="ux-club-sm"' + (smf.start ? '' : ' disabled') + '>' + esc(tl('Schedule showmatches')) + '</button></div>' + (mine ? '<div style="margin-top:12px">' + mine + '</div>' : '');
   }
@@ -594,6 +594,7 @@
           const items = [...opts.matchAll(/<option value="([^"]*)"( selected)?>([\s\S]*?)<\/option>/g)];
           const grp = { A: [], B: [] }, head = [];
           for (const it of items) { const t = it[1] === 'any' ? null : teamById(Number(it[1])); if (!t) head.push(it[0]); else grp[/_b$/.test(t.region || '') ? 'B' : 'A'].push(it[0]); }
+          if (C().u64) return a + head.join('') + grp.A.join('') + z; // one pool: no tier groups
           return a + head.join('') + '<optgroup label="' + esc(tl('Tier A clubs')) + '">' + grp.A.join('') + '</optgroup><optgroup label="' + esc(tl('Tier B clubs')) + '">' + grp.B.join('') + '</optgroup>' + z;
         });
       } catch (e) { /* keep the game's form */ }

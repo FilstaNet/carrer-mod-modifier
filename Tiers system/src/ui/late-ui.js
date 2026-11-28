@@ -95,6 +95,7 @@
     const t = me();
     if (!t) return locked(T.tab, T.noCareerLines);
     if (isTierB()) return locked(T.tierBTitle, T.tierBLines);
+    if (t.orgless) return locked('Facilities need an organisation', ['Your club has no organisation yet.', 'Reach the Top 32 of an Open twice in one season to get sponsor offers.']);
     if (C().sacked) return locked(T.tab, T.sackedLines);
     if (!late() || !late().unlocked) {
       const w = (late() && late().wins) || { major: 0, open: 0 }, rq = (late() && late().req) || { major: 2, open: 5 };

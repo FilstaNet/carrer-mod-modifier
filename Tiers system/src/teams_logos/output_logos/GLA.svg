@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#eee5ea"/>
-  <rect x="0" y="72" width="120" height="50" fill="#e3b1cf" clip-path="url(#circle-clip)"/>
-  <circle cx="60" cy="60" r="56" fill="none" stroke="#3a0c28" stroke-width="2" opacity="0.35"/>
+  <circle cx="60" cy="60" r="56" fill="#dfecda"/>
+  <rect x="60" y="-20" width="80" height="160" fill="#b6e0a8" transform="rotate(35 60 60)" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#bd17b5" stroke-width="2.5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#bd17b5" stroke-width="1.5" opacity="0.7"/>
   
-        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#b0096f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <g transform="translate(42, 18) scale(1.5)" fill="none" stroke="#bd17b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l9 16H3L12 3z"/>
         </g>
         <text x="60" y="79" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1.5"
-              fill="#3a0c28" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">
+              fill="#183a0c" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">
           GLA
         </text>
 </svg>

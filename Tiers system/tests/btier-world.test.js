@@ -55,7 +55,7 @@ assert.ok(list.some((r) => r.id === 'eu_b' && r.clubs.some((c) => c.name === 'Ed
 // editor base shape
 const eb = W.editorRegions(undefined, engine.clubStars);
 assert.strictEqual(eb.length, 7);
-assert.ok(eb[0].teams.length === 32 && eb[0].teams[0].players[0].ref.startsWith('r:' + eb[0].teams[0].name + '|'));
+assert.ok(eb[0].teams.length === 48 /* 32 Tier B + 16 unified-system clubs */ && eb[0].teams[0].players[0].ref.startsWith('r:' + eb[0].teams[0].name + '|'));
 // the 16 extra Tier A clubs per region are editable too (a region has 32); edits reach the career once, never duplicated
 {
   const { withExtraA } = require('../src/engine/btier-state');

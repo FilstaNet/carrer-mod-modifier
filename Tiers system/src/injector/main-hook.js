@@ -22,7 +22,7 @@ try {
       if (/(^|[\\/])league(\.js)?$/.test(request) && exp && typeof exp.generateLeague === 'function' && !exp.__btier) {
         let events = null;
         try { events = require(path.join(path.dirname(Module._resolveFilename(request, parent)), 'events.js')); } catch (e) { log('events module not found: ' + e.message); }
-        wrapEngine(exp, { log, events });
+        wrapEngine(exp, { log, events, u64: true });
         log('hooked engine.generateLeague via require("' + request + '")');
       }
     } catch (e) { log('hook error: ' + e.stack); }

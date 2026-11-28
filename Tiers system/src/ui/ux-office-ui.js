@@ -124,7 +124,8 @@
   };
 
   // ---- Inbox tabs ----
-  const KEY = () => 'uxInbox:' + C().userTeamId + ':' + C().startDate;
+  // a player changes clubs, so their stars follow them, not the club
+  const KEY = () => 'uxInbox:' + (isPlayerMode() ? 'p' + C().userPlayerId : C().userTeamId) + ':' + C().startDate;
   let store = null, storeKey = '';
   const load = () => {
     if (store && storeKey === KEY()) return store;
@@ -133,7 +134,7 @@
     return store;
   };
   const save = () => { try { localStorage.setItem(storeKey, JSON.stringify(store)); } catch (e) { /* no storage */ } };
-  const IMPORTANT = new Set(['board', 'objectives', 'review', 'offer_in', 'fee_accepted', 'contract_expiring', 'contract_rejected', 'morale_angry', 'morale_wantsout', 'intl_offer', 'promise_broken']);
+  const IMPORTANT = new Set(['board', 'objectives', 'review', 'offer_in', 'fee_accepted', 'contract_expiring', 'contract_rejected', 'morale_angry', 'morale_wantsout', 'intl_offer', 'promise_broken', 'career_offer']);
   const isImportant = (m) => { try { if (msgNeedsYou(m, C())) return true; } catch (e) { /* ignore */ } return IMPORTANT.has(m.type); };
   const TABS = [['all', 'All'], ['important', 'Important'], ['starred', 'Starred'], ['archive', 'Archive']];
   let ibTab = 'all';

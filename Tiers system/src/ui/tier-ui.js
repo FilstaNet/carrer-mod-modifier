@@ -341,7 +341,10 @@
       if (e && e.kind === 'bcup' && !(e.groups || []).length) return '<div class="btier-empty">' + tl('The draw is made a week before the cup starts.') + '</div>';
       if (!e || e.kind !== 'bcup' || (e.groups || []).length <= 4) return oGroups(e);
       const second = oGroups({ ...e, groups: e.groups.slice(4) }).replace(/GROUP ([A-D])/g, (m, l) => 'GROUP ' + 'EFGH'['ABCD'.indexOf(l)]).replace(/<div class="gfx-title">.*?<\/div>/, '').replace(/<div class="gfx-event">.*?<\/div>/, ''); // the game labels 4 groups A-D
-      return oGroups({ ...e, groups: e.groups.slice(0, 4) }) + second;
+      // one panel with all 8 groups: the graphic fills its parent, so two of them would lie on top of each other
+      const grid = '<div class="gfx-grid">', end = /<\/div>\s*<\/div>\s*$/, from = second.indexOf(grid);
+      const more = from < 0 ? '' : second.slice(from + grid.length).replace(end, '');
+      return oGroups({ ...e, groups: e.groups.slice(0, 4) }).replace(end, (z) => more + z);
     };
 
     // Season -> Events tab for a Tier B manager: exactly the game's own layout (how-it-works line, one tab per event,
@@ -386,7 +389,7 @@
       return h.replace('<div class="pick-left">', '<div class="pick-left">' + sw);
     };
     const st2 = document.createElement('style');
-    st2.textContent = '.pick-club-name{min-height:2.1em;display:flex;align-items:center;justify-content:center}.pick-club.btier-long .pick-club-name{font-size:calc(var(--f-screen) * .7);min-height:calc(var(--f-screen) * 2.1)}.pick-club.btier-nologo{padding-top:calc(26px + var(--f-screen) * 2.1 + 18px)}.pick-club.btier-nologo .pick-crest{visibility:hidden}.pick-club.btier-nologo .pick-club-name{position:absolute;top:50%;left:64px;right:64px;transform:translateY(-50%);min-height:0}.btier-pick{display:flex;gap:6px;margin:0 0 10px}.btier-pick .ptab{cursor:pointer;color:#cfd6dd}.btier-pick .ptab.active{color:#fff}';
+    st2.textContent = '.pick-club-name{min-height:2.1em;display:flex;align-items:center;justify-content:center}.pick-club.btier-long .pick-club-name{font-size:calc(var(--f-screen) * .7);min-height:calc(var(--f-screen) * 2.1)}.pick-club.btier-nologo{padding-top:calc(26px + var(--f-screen) * 2.1 + 18px)}.pick-club.btier-nologo .pick-crest{visibility:hidden}.pick-club.btier-nologo .pick-club-name{position:absolute;top:50%;left:64px;right:64px;transform:translateY(-50%);min-height:0}.btier-pick{display:flex;gap:6px;margin:0 0 10px}.btier-pick .ptab{cursor:pointer;color:var(--pre-ink,#14171a);opacity:.6}.btier-pick .ptab.active{opacity:1}';
     document.head.appendChild(st2);
     document.addEventListener('click', (e) => {
       const el = e.target.closest && e.target.closest('[data-action="btier-pre-div"],[data-action="pre-region"]');

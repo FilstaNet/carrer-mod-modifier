@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="circle-clip"><circle cx="60" cy="60" r="56"/></clipPath>
   </defs>
-  <circle cx="60" cy="60" r="56" fill="#621244"/>
-  <circle cx="60" cy="60" r="38" fill="#8c183f"/>
-  <circle cx="60" cy="60" r="54" fill="none" stroke="#e67455" stroke-width="3" stroke-dasharray="10 5"/>
+  <circle cx="60" cy="60" r="56" fill="#eaeee6"/>
+  <rect x="38" y="0" width="44" height="120" fill="#bed3aa" clip-path="url(#circle-clip)"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#8414a0" stroke-width="4"/>
   
         <text x="60" y="47" dy=".35em" text-anchor="middle"
               font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="1.5"
-              fill="#F8FAFC" stroke="#090D16" stroke-width="3.5" paint-order="stroke">
+              fill="#233a0c" stroke="#FFFFFF" stroke-width="3.5" paint-order="stroke">
           WD'
         </text>
-        <g transform="translate(45, 69) scale(1.25)" fill="none" stroke="#e67455" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <g transform="translate(45, 69) scale(1.25)" fill="none" stroke="#8414a0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 12l10 10 10-10L12 2z"/>
         </g>
 </svg>

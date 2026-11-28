@@ -1,0 +1,4404 @@
+{
+  "version": 1,
+  "_readme": "Unified 64-team system: extra clubs per region on top of the game data, atier-extra-teams.json and btier-teams.json. Same team schema.",
+  "regions": [
+    {
+      "id": "eu",
+      "teams": [
+        {
+          "name": "Max passion",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_5)",
+          "players": [
+            {
+              "name": "Hopeless",
+              "baseStrength": 57,
+              "nation": "Sweden",
+              "born": "2004-04-26",
+              "age": 22
+            },
+            {
+              "name": "Surf",
+              "baseStrength": 57,
+              "nation": "England",
+              "born": "2005-06-23",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Tyr",
+              "baseStrength": 59,
+              "nation": "England",
+              "born": "2003-03-18",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "The Duckmen",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_6)",
+          "players": [
+            {
+              "name": "Mathy",
+              "baseStrength": 57,
+              "nation": "Netherlands",
+              "born": "2006-02-13",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Blue Lightning",
+              "baseStrength": 57,
+              "nation": "Netherlands",
+              "born": "2007-05-10",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Kamppu",
+              "baseStrength": 58,
+              "nation": "Spain",
+              "born": "2003-07-16",
+              "age": 23,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "MoonLab Deimos",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_4)",
+          "players": [
+            {
+              "name": "Boajupii",
+              "baseStrength": 58,
+              "nation": "Spain",
+              "born": "2003-11-10",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "miko_twd",
+              "baseStrength": 58,
+              "nation": "Spain",
+              "born": "2003-08-07",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "bobina",
+              "baseStrength": 57,
+              "nation": "Spain",
+              "born": "2007-01-12",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Cosmic Esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_5)",
+          "players": [
+            {
+              "name": "Aspect",
+              "baseStrength": 58,
+              "nation": "Finland",
+              "born": "2003-11-02",
+              "age": 23,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Jarkuu",
+              "baseStrength": 58,
+              "nation": "Finland",
+              "born": "2006-07-05",
+              "age": 20
+            },
+            {
+              "name": "kalos",
+              "baseStrength": 58,
+              "nation": "England",
+              "born": "2005-09-22",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TRKF Esport",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_6)",
+          "players": [
+            {
+              "name": "Xelty",
+              "baseStrength": 57,
+              "nation": "France",
+              "born": "2002-09-08",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "sae",
+              "baseStrength": 58,
+              "nation": "Algeria",
+              "born": "2007-08-03",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MD",
+              "baseStrength": 58,
+              "nation": "Germany",
+              "born": "2003-03-06",
+              "age": 23
+            }
+          ]
+        },
+        {
+          "name": "Luminary Esport",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Europe_Open_3)",
+          "players": [
+            {
+              "name": "nickbeast",
+              "baseStrength": 56,
+              "nation": "Netherlands",
+              "born": "2008-02-28",
+              "age": 18
+            },
+            {
+              "name": "ray",
+              "baseStrength": 56,
+              "nation": "Morocco",
+              "born": "2009-06-29",
+              "age": 17
+            },
+            {
+              "name": "Tomio",
+              "baseStrength": 58,
+              "nation": "France",
+              "born": "2003-11-14",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Batra Mandem",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Europe_Open_2)",
+          "players": [
+            {
+              "name": "Shice",
+              "baseStrength": 57,
+              "nation": "Netherlands",
+              "born": "2003-07-08",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Phliip.",
+              "baseStrength": 58,
+              "nation": "Germany",
+              "born": "2005-07-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "madzinho",
+              "baseStrength": 57,
+              "nation": "Spain",
+              "born": "2008-07-14",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Rauzan Esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_6)",
+          "players": [
+            {
+              "name": "Artyrus",
+              "baseStrength": 58,
+              "nation": "Belgium",
+              "born": "1999-04-29",
+              "age": 27
+            },
+            {
+              "name": "Silenzz",
+              "baseStrength": 56,
+              "nation": "France",
+              "born": "2003-07-08",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ezox",
+              "baseStrength": 58,
+              "nation": "France",
+              "born": "2007-08-11",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "MAJOR",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Europe_Open_2)",
+          "players": [
+            {
+              "name": "Neko",
+              "baseStrength": 57,
+              "nation": "Norway",
+              "born": "2002-01-14",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Wlowns",
+              "baseStrength": 56,
+              "nation": "Norway",
+              "born": "2006-04-09",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "mattien.",
+              "baseStrength": 55,
+              "nation": "Norway",
+              "born": "2006-05-07",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "törken grr",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_6)",
+          "players": [
+            {
+              "name": "Zeddo",
+              "baseStrength": 57,
+              "nation": "Germany",
+              "born": "2001-02-21",
+              "age": 25
+            },
+            {
+              "name": "Lorely",
+              "baseStrength": 56,
+              "nation": "Turkey",
+              "born": "2003-05-21",
+              "age": 23
+            },
+            {
+              "name": "Kyuu",
+              "baseStrength": 57,
+              "nation": "Germany",
+              "born": "1997-10-03",
+              "age": 29
+            }
+          ]
+        },
+        {
+          "name": "Team b+",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_5)",
+          "players": [
+            {
+              "name": "AZztro.",
+              "baseStrength": 56,
+              "nation": "Belgium",
+              "born": "2002-09-28",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "yubii",
+              "baseStrength": 56,
+              "nation": "France",
+              "born": "2005-09-08",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mystic",
+              "baseStrength": 55,
+              "nation": "France",
+              "born": "2005-02-19",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Doom and Despair",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_6)",
+          "players": [
+            {
+              "name": "Shade.",
+              "baseStrength": 57,
+              "nation": "England",
+              "born": "2003-12-11",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Serve",
+              "baseStrength": 57,
+              "nation": "England",
+              "born": "2006-10-07",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "OhJayy!",
+              "baseStrength": 57,
+              "nation": "England",
+              "born": "2006-08-01",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "WeDemBroyz",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_6)",
+          "players": [
+            {
+              "name": "Oreos",
+              "baseStrength": 57,
+              "nation": "Spain",
+              "born": "2008-03-12",
+              "age": 18,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ImNobel",
+              "baseStrength": 56,
+              "nation": "Germany",
+              "born": "2002-05-14",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Elso",
+              "baseStrength": 57,
+              "nation": "Sweden",
+              "born": "2004-04-23",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "ZSP",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_5)",
+          "players": [
+            {
+              "name": "zerii",
+              "baseStrength": 56,
+              "nation": "France",
+              "born": "2007-01-20",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Pryyme",
+              "baseStrength": 55,
+              "nation": "France",
+              "born": "2000-04-10",
+              "age": 26
+            },
+            {
+              "name": "Sheizzy",
+              "baseStrength": 55,
+              "nation": "France",
+              "born": "2006-09-30",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "Fennex officiel",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Europe_Open_6)",
+          "players": [
+            {
+              "name": "Anthǿ.",
+              "baseStrength": 55,
+              "nation": "France",
+              "born": "2005-02-11",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ZeïKoo",
+              "baseStrength": 55,
+              "nation": "France",
+              "born": "2002-05-02",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Shalkoo.",
+              "baseStrength": 55,
+              "nation": "France",
+              "born": "2004-05-26",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Gewaen",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Europe_Open_2)",
+          "players": [
+            {
+              "name": "Jazz.",
+              "baseStrength": 55,
+              "nation": "England",
+              "born": "2008-11-20",
+              "age": 17,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Ty",
+              "baseStrength": 56,
+              "nation": "England",
+              "born": "2003-03-26",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Barou",
+              "baseStrength": 56,
+              "nation": "Germany",
+              "born": "2007-01-10",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "na",
+      "teams": [
+        {
+          "name": "Monster 3",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_6)",
+          "players": [
+            {
+              "name": "Bax.",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2006-11-08",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Sniz",
+              "baseStrength": 58,
+              "nation": "United States",
+              "born": "2004-06-27",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Lionxnz.",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2006-12-05",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "NuTorious",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_6)",
+          "players": [
+            {
+              "name": "GAVALANCHE",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2006-03-08",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Av",
+              "baseStrength": 58,
+              "nation": "United States",
+              "born": "2003-12-21",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "thatmfdylan",
+              "baseStrength": 59,
+              "nation": "United States",
+              "born": "2003-11-14",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Certified",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_6)",
+          "players": [
+            {
+              "name": "Rockiers",
+              "baseStrength": 58,
+              "nation": "United States",
+              "born": "2005-06-19",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": ".pyyros",
+              "baseStrength": 59,
+              "nation": "United States",
+              "born": "2004-04-09",
+              "age": 22
+            },
+            {
+              "name": "/DANK",
+              "baseStrength": 58,
+              "nation": "Canada",
+              "born": "2005-09-15",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "No Hesitation",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_North_America_Open_2)",
+          "players": [
+            {
+              "name": "durtho",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2004-02-29",
+              "age": 22
+            },
+            {
+              "name": "KnightYuh",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2005-01-14",
+              "age": 21
+            },
+            {
+              "name": "Polar",
+              "baseStrength": 57,
+              "nation": "England",
+              "born": "2002-03-13",
+              "age": 24
+            }
+          ]
+        },
+        {
+          "name": "ChudNite",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_North_America_Open_3)",
+          "players": [
+            {
+              "name": "Crispp.",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2005-01-15",
+              "age": 21
+            },
+            {
+              "name": "Soarz",
+              "baseStrength": 56,
+              "nation": "Canada",
+              "born": "2006-05-07",
+              "age": 20
+            },
+            {
+              "name": "Migs",
+              "baseStrength": 58,
+              "nation": "United States",
+              "born": "2003-09-23",
+              "age": 23
+            }
+          ]
+        },
+        {
+          "name": "2AM Esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_North_America_Open_3)",
+          "players": [
+            {
+              "name": "suwufy",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2003-08-17",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Sith",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2006-11-16",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dvltas",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2005-05-26",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Picante",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_North_America_Open_3)",
+          "players": [
+            {
+              "name": "Falss",
+              "baseStrength": 58,
+              "nation": "Mexico",
+              "born": "2003-08-27",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "nessCoff",
+              "baseStrength": 57,
+              "nation": "Mexico",
+              "born": "2001-01-27",
+              "age": 25
+            },
+            {
+              "name": "diego",
+              "baseStrength": 58,
+              "nation": "Venezuela",
+              "born": "2009-04-30",
+              "age": 17
+            }
+          ]
+        },
+        {
+          "name": "THE DEMUNZ",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_4)",
+          "players": [
+            {
+              "name": "Fast",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2008-08-20",
+              "age": 18
+            },
+            {
+              "name": "Kronovi",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "1997-08-30",
+              "age": 29
+            },
+            {
+              "name": "lucadop",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2004-09-02",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Turtles in Jeans",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_4)",
+          "players": [
+            {
+              "name": "AMXsadie",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2006-04-15",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "DerpyASF",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2004-08-19",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "y0and0",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2001-06-05",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "codename",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_5)",
+          "players": [
+            {
+              "name": "mrtn",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2007-10-13",
+              "age": 19
+            },
+            {
+              "name": "swazz",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2006-11-07",
+              "age": 20
+            },
+            {
+              "name": "Hexic.",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2005-08-13",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "Team Nytrix",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_4)",
+          "players": [
+            {
+              "name": "Ruin5ter",
+              "baseStrength": 57,
+              "nation": "Canada",
+              "born": "2006-04-05",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "NeoFlixx",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2003-03-12",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "loknho.",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2008-03-26",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Zxch the Klueless Yeti",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_4)",
+          "players": [
+            {
+              "name": "Klue",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2002-09-24",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Yeti",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2002-01-04",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "zxchvii!",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2004-02-21",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "ATTEMPT 3",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_4)",
+          "players": [
+            {
+              "name": "happy",
+              "baseStrength": 56,
+              "nation": "Mexico",
+              "born": "2006-07-06",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dave.",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2005-05-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Lock.",
+              "baseStrength": 57,
+              "nation": "United States",
+              "born": "2005-02-09",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "KYE",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_6)",
+          "players": [
+            {
+              "name": "Kageinator",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2006-03-24",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Shockz",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2003-12-17",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "cat",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2007-04-27",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "washed uncs",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_4)",
+          "players": [
+            {
+              "name": "Sadly",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2007-05-08",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "whyjunior",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2008-07-22",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "earl",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2005-06-27",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "progression",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_North_America_Open_4)",
+          "players": [
+            {
+              "name": "Dripinho",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2003-05-14",
+              "age": 23
+            },
+            {
+              "name": "kristian",
+              "baseStrength": 55,
+              "nation": "Canada",
+              "born": "2003-09-26",
+              "age": 23
+            },
+            {
+              "name": "aug",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2004-03-04",
+              "age": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sam",
+      "teams": [
+        {
+          "name": "beasts",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_5)",
+          "players": [
+            {
+              "name": "G6Guilast",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2002-09-22",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Alpha",
+              "baseStrength": 58,
+              "nation": "Brazil",
+              "born": "2004-09-26",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Fakezinnnn",
+              "baseStrength": 59,
+              "nation": "Brazil",
+              "born": "2005-03-22",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Tamo Choclillo",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_1)",
+          "players": [
+            {
+              "name": "Yis",
+              "baseStrength": 58,
+              "nation": "Chile",
+              "born": "2006-10-03",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "suprass.",
+              "baseStrength": 58,
+              "nation": "Chile",
+              "born": "2004-06-29",
+              "age": 22
+            },
+            {
+              "name": "nahuz",
+              "baseStrength": 59,
+              "nation": "Argentina",
+              "born": "2004-01-22",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TimeBomb",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_4)",
+          "players": [
+            {
+              "name": "Reaper",
+              "baseStrength": 57,
+              "nation": "Argentina",
+              "born": "2005-11-02",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "nikko",
+              "baseStrength": 58,
+              "nation": "Argentina",
+              "born": "2005-01-17",
+              "age": 21
+            },
+            {
+              "name": "nicks",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2005-10-27",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "The Last Dance",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_5)",
+          "players": [
+            {
+              "name": "saant",
+              "baseStrength": 58,
+              "nation": "Brazil",
+              "born": "2004-08-09",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "lucasct",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2003-12-09",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "zephyr",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2003-11-18",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "capixas",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_6)",
+          "players": [
+            {
+              "name": "ø alekz",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2005-11-02",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "sjuxy",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2005-09-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "JgXzMode",
+              "baseStrength": 58,
+              "nation": "Brazil",
+              "born": "2004-06-15",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Wifu",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_3)",
+          "players": [
+            {
+              "name": "Ninja23509",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2001-12-20",
+              "age": 24
+            },
+            {
+              "name": "artiS",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2005-09-14",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Stormiity",
+              "baseStrength": 58,
+              "nation": "Brazil",
+              "born": "2004-12-23",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "67areio",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_2)",
+          "players": [
+            {
+              "name": "bong89^^",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2004-01-22",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "9134",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2003-03-04",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "demonnn",
+              "baseStrength": 58,
+              "nation": "Brazil",
+              "born": "2005-07-26",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "El Rejunte",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_1)",
+          "players": [
+            {
+              "name": "ForasteroGG",
+              "baseStrength": 57,
+              "nation": "Argentina",
+              "born": "2004-08-01",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Lukychill",
+              "baseStrength": 57,
+              "nation": "Argentina",
+              "born": "2003-04-01",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Tio galletita",
+              "baseStrength": 58,
+              "nation": "Brazil",
+              "born": "2005-10-19",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Tropa Sem Liro",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_5)",
+          "players": [
+            {
+              "name": "ferreira",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2003-12-07",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "acerolaas",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2008-10-09",
+              "age": 18
+            },
+            {
+              "name": "merobeast",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2001-10-27",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "SEMTEMPO",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_1)",
+          "players": [
+            {
+              "name": "z",
+              "baseStrength": 55,
+              "nation": "Brazil",
+              "born": "2007-05-10",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MSR",
+              "baseStrength": 55,
+              "nation": "Brazil",
+              "born": "2006-07-28",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Faxu.",
+              "baseStrength": 56,
+              "nation": "Argentina",
+              "born": "2002-05-22",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "tiktik",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_6)",
+          "players": [
+            {
+              "name": "LuG",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2005-05-02",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Slyne",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2001-02-27",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "drewt",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2003-11-28",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Extraordinários FC",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_2)",
+          "players": [
+            {
+              "name": "AndreBalada",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2004-01-06",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Munuxu",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2003-08-19",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "fate",
+              "baseStrength": 55,
+              "nation": "Argentina",
+              "born": "2003-04-07",
+              "age": 23,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Furia Nocturna",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_5)",
+          "players": [
+            {
+              "name": "xmatheus.-.x",
+              "baseStrength": 57,
+              "nation": "Argentina",
+              "born": "2003-08-03",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "enzokeznit",
+              "baseStrength": 55,
+              "nation": "Uruguay",
+              "born": "2005-03-14",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Stark",
+              "baseStrength": 57,
+              "nation": "Brazil",
+              "born": "2005-03-20",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "latinos",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_South_America_Open_6)",
+          "players": [
+            {
+              "name": "dazzrl",
+              "baseStrength": 56,
+              "nation": "Brazil",
+              "born": "2004-02-11",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "agu5",
+              "baseStrength": 56,
+              "nation": "Argentina",
+              "born": "2004-09-26",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Kate.",
+              "baseStrength": 55,
+              "nation": "Argentina",
+              "born": "2006-06-21",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Extintor",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_1)",
+          "players": [
+            {
+              "name": "M4twp",
+              "baseStrength": 55,
+              "nation": "Argentina",
+              "born": "2001-06-07",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Reca",
+              "baseStrength": 56,
+              "nation": "Argentina",
+              "born": "2005-03-22",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "iHaze",
+              "baseStrength": 55,
+              "nation": "Argentina",
+              "born": "2005-05-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Anti Planes",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_South_America_Open_3)",
+          "players": [
+            {
+              "name": "Shynax",
+              "baseStrength": 55,
+              "nation": "Argentina",
+              "born": "2005-07-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Chopper",
+              "baseStrength": 55,
+              "nation": "Argentina",
+              "born": "2003-07-28",
+              "age": 23
+            },
+            {
+              "name": "Jair.",
+              "baseStrength": 56,
+              "nation": "Argentina",
+              "born": "2005-02-17",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oce",
+      "teams": [
+        {
+          "name": "Mr. Miners Men",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_6)",
+          "players": [
+            {
+              "name": "aquaduk",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2008-08-17",
+              "age": 18
+            },
+            {
+              "name": "pank grank tank",
+              "baseStrength": 58,
+              "nation": "Australia",
+              "born": "2007-09-18",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "akew777",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2006-11-16",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "lost a bet",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_4)",
+          "players": [
+            {
+              "name": "MyCatsFire",
+              "baseStrength": 58,
+              "nation": "New Zealand",
+              "born": "2007-08-23",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Viictus",
+              "baseStrength": 57,
+              "nation": "New Zealand",
+              "born": "2003-03-06",
+              "age": 23
+            },
+            {
+              "name": "RoToR",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2005-07-20",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Need Fuel Money",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_6)",
+          "players": [
+            {
+              "name": "Voltxre",
+              "baseStrength": 58,
+              "nation": "Australia",
+              "born": "2002-09-16",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Xertile",
+              "baseStrength": 59,
+              "nation": "Australia",
+              "born": "2005-10-17",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Xtnqy.",
+              "baseStrength": 59,
+              "nation": "Australia",
+              "born": "2008-03-28",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "NA Shooting",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Oceania_Open_2)",
+          "players": [
+            {
+              "name": "Exiled",
+              "baseStrength": 56,
+              "nation": "United States",
+              "born": "2007-08-21",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Jenko.",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2006-02-23",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "scythe",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2006-07-16",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "greedyhippos",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_5)",
+          "players": [
+            {
+              "name": "Cloudzy",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2007-08-21",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ZeroRll",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2005-10-07",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "kash.yah",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2008-11-18",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "The Iron Titans",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_4)",
+          "players": [
+            {
+              "name": "vortex",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2004-09-10",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dob12",
+              "baseStrength": 58,
+              "nation": "Australia",
+              "born": "2003-07-14",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "FEAR",
+              "baseStrength": 58,
+              "nation": "Australia",
+              "born": "2003-03-08",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Washed",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_6)",
+          "players": [
+            {
+              "name": "Woody",
+              "baseStrength": 56,
+              "nation": "New Zealand",
+              "born": "2007-01-14",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Ultraus",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2008-11-28",
+              "age": 17,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Flux",
+              "baseStrength": 58,
+              "nation": "Australia",
+              "born": "2002-10-11",
+              "age": 24
+            }
+          ]
+        },
+        {
+          "name": "King Vamp Shakers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Oceania_Open_3)",
+          "players": [
+            {
+              "name": "Blvrrsz",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2006-04-15",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "sosa897",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2002-05-16",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "fraqtured",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2005-09-20",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "bailey",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_5)",
+          "players": [
+            {
+              "name": "Sħxyd",
+              "baseStrength": 55,
+              "nation": "New Zealand",
+              "born": "2003-08-09",
+              "age": 23,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ZYX.-.",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2005-03-18",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "skoval",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2003-03-18",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Financiers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Oceania_Open_2)",
+          "players": [
+            {
+              "name": "Smooth",
+              "baseStrength": 55,
+              "nation": "New Zealand",
+              "born": "2002-05-08",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Aphid Qrina",
+              "baseStrength": 55,
+              "nation": "New Zealand",
+              "born": "2001-10-23",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Granta",
+              "baseStrength": 57,
+              "nation": "New Zealand",
+              "born": "2006-12-15",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "piggos piglets",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Oceania_Open_2)",
+          "players": [
+            {
+              "name": "plegue",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2006-06-09",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Flikza",
+              "baseStrength": 55,
+              "nation": "Australia",
+              "born": "2005-12-10",
+              "age": 20
+            },
+            {
+              "name": "MULLKING",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2006-07-10",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Original Gangsters",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_5)",
+          "players": [
+            {
+              "name": "Lausiie",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "1998-07-23",
+              "age": 28
+            },
+            {
+              "name": "Sharkbait",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2004-01-10",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Parzival",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2005-05-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "last second",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_6)",
+          "players": [
+            {
+              "name": "Lacker",
+              "baseStrength": 55,
+              "nation": "Australia",
+              "born": "2005-11-16",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "desty",
+              "baseStrength": 57,
+              "nation": "Australia",
+              "born": "2004-12-07",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "nbbaaan",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2003-08-27",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "City Boy Sus",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Oceania_Open_5)",
+          "players": [
+            {
+              "name": "failing",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2006-03-08",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dxvines_",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2004-05-12",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "AngryAdam40",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2003-03-20",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Arvex esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Oceania_Open_3)",
+          "players": [
+            {
+              "name": "smokyy",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2005-05-02",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "dylpeicedyou",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2004-09-02",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "FishyKami",
+              "baseStrength": 55,
+              "nation": "Australia",
+              "born": "2006-10-09",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "private island",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Oceania_Open_2)",
+          "players": [
+            {
+              "name": "Polarize",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2003-03-14",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "survvv",
+              "baseStrength": 55,
+              "nation": "Australia",
+              "born": "2003-07-22",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "trobi",
+              "baseStrength": 56,
+              "nation": "Australia",
+              "born": "2007-01-10",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mena",
+      "teams": [
+        {
+          "name": "BTI",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_2)",
+          "players": [
+            {
+              "name": "Texx",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2005-05-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "BxRw",
+              "baseStrength": 58,
+              "nation": "Kuwait",
+              "born": "2006-11-16",
+              "age": 20
+            },
+            {
+              "name": "inav",
+              "baseStrength": 59,
+              "nation": "Kuwait",
+              "born": "2001-10-27",
+              "age": 25,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "S-01",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_6)",
+          "players": [
+            {
+              "name": "dell",
+              "baseStrength": 58,
+              "nation": "Saudi Arabia",
+              "born": "2002-01-16",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Fai.e",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2005-11-20",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Raddad",
+              "baseStrength": 59,
+              "nation": "Saudi Arabia",
+              "born": "2001-06-17",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "AST16",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_2)",
+          "players": [
+            {
+              "name": "jo4ker",
+              "baseStrength": 59,
+              "nation": "Saudi Arabia",
+              "born": "2002-09-26",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "sulimanRL",
+              "baseStrength": 58,
+              "nation": "Saudi Arabia",
+              "born": "2008-11-22",
+              "age": 17,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "NR8J",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2004-02-03",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "NVR",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_6)",
+          "players": [
+            {
+              "name": "sultan",
+              "baseStrength": 58,
+              "nation": "Saudi Arabia",
+              "born": "2004-08-05",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "N x 7 d",
+              "baseStrength": 58,
+              "nation": "Saudi Arabia",
+              "born": "2001-02-21",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mjk",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2003-03-06",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Karasuno",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_2)",
+          "players": [
+            {
+              "name": "Notlaw",
+              "baseStrength": 58,
+              "nation": "Saudi Arabia",
+              "born": "2001-06-13",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Spoty",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2005-06-11",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "m5lh",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2006-03-10",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "22",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_6)",
+          "players": [
+            {
+              "name": "saad123m",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2006-11-02",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Xhamza-2009",
+              "baseStrength": 58,
+              "nation": "South Africa",
+              "born": "2004-04-09",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Glad-Rocketer",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2002-01-18",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "AURA-1",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_3)",
+          "players": [
+            {
+              "name": "Mitsu",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2004-04-21",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Skoyz",
+              "baseStrength": 58,
+              "nation": "Saudi Arabia",
+              "born": "2005-06-07",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "nxsl",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2006-11-06",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "OG's",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_6)",
+          "players": [
+            {
+              "name": "Mu3",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2005-06-27",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "LuXyy911",
+              "baseStrength": 58,
+              "nation": "Kuwait",
+              "born": "2002-01-16",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ix",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2006-09-10",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "scare",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_2)",
+          "players": [
+            {
+              "name": "7sen",
+              "baseStrength": 56,
+              "nation": "Kuwait",
+              "born": "2003-12-21",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Abo3jim",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2007-04-03",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "iQoF",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2005-10-19",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "MMA",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_4)",
+          "players": [
+            {
+              "name": "MN",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2003-07-16",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "M3A4",
+              "baseStrength": 55,
+              "nation": "Oman",
+              "born": "2006-07-24",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Zehs_1",
+              "baseStrength": 56,
+              "nation": "Oman",
+              "born": "2006-10-27",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Assassin's",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_3)",
+          "players": [
+            {
+              "name": "FIRAS-FOX",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2003-11-04",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "7s",
+              "baseStrength": 55,
+              "nation": "Egypt",
+              "born": "2006-06-05",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "WoLFareno2",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2005-05-20",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TEAM GBNH",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_4)",
+          "players": [
+            {
+              "name": "aboodzy",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2002-09-16",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "r6ssl",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2006-07-10",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "alwahbi",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2005-01-28",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TEAM RULE",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_2)",
+          "players": [
+            {
+              "name": "AJJRL",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2002-05-20",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Muculli",
+              "baseStrength": 57,
+              "nation": "Saudi Arabia",
+              "born": "2007-09-12",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "unicooll",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2008-03-28",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "CS5",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_4)",
+          "players": [
+            {
+              "name": "Necrosis",
+              "baseStrength": 56,
+              "nation": "Saudi Arabia",
+              "born": "2004-10-19",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ProsCold",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2007-08-09",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "dream",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2003-07-18",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "pooor",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Middle_East_and_North_Africa_Open_6)",
+          "players": [
+            {
+              "name": "First3ZZO.",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2004-06-23",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Just Moha",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2005-01-12",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "D7om top",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2001-02-19",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Mndel1",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Middle_East_and_North_Africa_Open_2)",
+          "players": [
+            {
+              "name": "mtonx8",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2005-10-01",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "rl7rby",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2003-04-15",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "tsk911",
+              "baseStrength": 55,
+              "nation": "Saudi Arabia",
+              "born": "2002-01-04",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apac",
+      "teams": [
+        {
+          "name": "NAMELESS",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Paris_Major_Asia-Pacific_Open_6)",
+          "players": [
+            {
+              "name": "lee",
+              "baseStrength": 59,
+              "nation": "Singapore",
+              "born": "2005-07-12",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Radyo",
+              "baseStrength": 59,
+              "nation": "Singapore",
+              "born": "2005-06-11",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "OddFlexx",
+              "baseStrength": 58,
+              "nation": "Singapore",
+              "born": "2006-07-22",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "pencinta dua roda",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2026_Boston_Major_Asia-Pacific_Open_1)",
+          "players": [
+            {
+              "name": "Khai",
+              "baseStrength": 58,
+              "nation": "Singapore",
+              "born": "2006-02-11",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "muya",
+              "baseStrength": 58,
+              "nation": "Singapore",
+              "born": "2002-05-18",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "swesxi",
+              "baseStrength": 59,
+              "nation": "Singapore",
+              "born": "2007-08-05",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Team GanDerS",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Asia-Pacific_Open_Closed_Qualifier)",
+          "players": [
+            {
+              "name": "niko2",
+              "baseStrength": 58,
+              "nation": "Japan",
+              "born": "2000-02-09",
+              "age": 26
+            },
+            {
+              "name": "AKKINN",
+              "baseStrength": 57,
+              "nation": "Japan",
+              "born": "2003-04-11",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Retra",
+              "baseStrength": 58,
+              "nation": "Japan",
+              "born": "2000-07-27",
+              "age": 26
+            }
+          ]
+        },
+        {
+          "name": "AtlasGaming",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Asia-Pacific_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "cypso",
+              "baseStrength": 57,
+              "nation": "Philippines",
+              "born": "2006-11-18",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Derk",
+              "baseStrength": 57,
+              "nation": "Philippines",
+              "born": "2003-03-20",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "tomatodot",
+              "baseStrength": 57,
+              "nation": "Philippines",
+              "born": "2006-07-05",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "Sagetta",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Asia-Pacific_Open_Closed_Qualifier)",
+          "players": [
+            {
+              "name": "tenon",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "1994-11-22",
+              "age": 31
+            },
+            {
+              "name": "grkn",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2006-12-21",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Remoter",
+              "baseStrength": 57,
+              "nation": "Japan",
+              "born": "2005-02-17",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "Shoguns",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2021-22_Winter_Asia-Pacific_South_3)",
+          "players": [
+            {
+              "name": "sanyo",
+              "baseStrength": 56,
+              "nation": "Malaysia",
+              "born": "2005-09-08",
+              "age": 21
+            },
+            {
+              "name": "lott.",
+              "baseStrength": 56,
+              "nation": "Singapore",
+              "born": "2003-07-18",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "vapour",
+              "baseStrength": 58,
+              "nation": "Malaysia",
+              "born": "2005-04-08",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "True Parrots",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2021-22_Winter_Asia-Pacific_North_3)",
+          "players": [
+            {
+              "name": "tetu",
+              "baseStrength": 57,
+              "nation": "Japan",
+              "born": "2001-09-18",
+              "age": 25
+            },
+            {
+              "name": "Arinko",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2005-01-25",
+              "age": 21
+            },
+            {
+              "name": "Naoinko",
+              "baseStrength": 58,
+              "nation": "Japan",
+              "born": "2005-11-16",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "HYPERION",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Asia-Pacific_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Reg",
+              "baseStrength": 58,
+              "nation": "Japan",
+              "born": "2005-03-16",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Hosino",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2004-05-04",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Rarara",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2004-12-23",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "MelonPan Esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Asia-Pacific_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "naoki",
+              "baseStrength": 55,
+              "nation": "Japan",
+              "born": "2003-10-21",
+              "age": 23
+            },
+            {
+              "name": "Xeno",
+              "baseStrength": 55,
+              "nation": "Japan",
+              "born": "2005-01-22",
+              "age": 21
+            },
+            {
+              "name": "arutako.",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2006-10-13",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "ATK",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2024_Major_2_Asia-Pacific_Open_Qualifier_6)",
+          "players": [
+            {
+              "name": "temma",
+              "baseStrength": 57,
+              "nation": "Japan",
+              "born": "2001-10-01",
+              "age": 25
+            },
+            {
+              "name": "King",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2004-02-11",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Amore",
+              "baseStrength": 55,
+              "nation": "Japan",
+              "born": "1995-11-12",
+              "age": 31
+            }
+          ]
+        },
+        {
+          "name": "Team Armada",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Asia-Pacific_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Onrush",
+              "baseStrength": 55,
+              "nation": "Japan",
+              "born": "1993-10-14",
+              "age": 33
+            },
+            {
+              "name": "Ayun",
+              "baseStrength": 55,
+              "nation": "Japan",
+              "born": "2005-03-16",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Gaias",
+              "baseStrength": 55,
+              "nation": "Japan",
+              "born": "2004-01-24",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Cobweb City",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Asia-Pacific_Open_Closed_Qualifier)",
+          "players": [
+            {
+              "name": "Asphyx",
+              "baseStrength": 56,
+              "nation": "India",
+              "born": "2003-06-20",
+              "age": 23
+            },
+            {
+              "name": "Poofy",
+              "baseStrength": 56,
+              "nation": "Singapore",
+              "born": "2003-06-09",
+              "age": 23
+            },
+            {
+              "name": "Hireo",
+              "baseStrength": 55,
+              "nation": "Philippines",
+              "born": "2003-07-10",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TK Esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Asia-Pacific_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Jamerch",
+              "baseStrength": 55,
+              "nation": "Singapore",
+              "born": "2004-02-07",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ALeon",
+              "baseStrength": 57,
+              "nation": "Singapore",
+              "born": "2003-11-20",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "takoyaki",
+              "baseStrength": 57,
+              "nation": "Singapore",
+              "born": "2006-11-18",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "MOTIMOTI GAMING",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2021-22_Winter_Asia-Pacific_North_3)",
+          "players": [
+            {
+              "name": "Fsan",
+              "baseStrength": 55,
+              "nation": "Japan",
+              "born": "2006-08-05",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "maakaan",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2006-04-23",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "mappi",
+              "baseStrength": 56,
+              "nation": "Japan",
+              "born": "2004-01-24",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Leftovers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Asia-Pacific_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Logic",
+              "baseStrength": 55,
+              "nation": "Indonesia",
+              "born": "2004-01-28",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MordrogX",
+              "baseStrength": 55,
+              "nation": "India",
+              "born": "2005-05-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "pizzaa",
+              "baseStrength": 55,
+              "nation": "India",
+              "born": "2003-12-13",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Bloop Bloop Cars",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Spring_Asia-Pacific_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "flare63",
+              "baseStrength": 55,
+              "nation": "Malaysia",
+              "born": "2005-09-06",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "panJ",
+              "baseStrength": 55,
+              "nation": "Malaysia",
+              "born": "2005-04-27",
+              "age": 21
+            },
+            {
+              "name": "vinnc",
+              "baseStrength": 55,
+              "nation": "Philippines",
+              "born": "2004-10-27",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssa",
+      "teams": [
+        {
+          "name": "ICE Esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Sub-Saharan_Africa_Open_Closed_Qualifier)",
+          "players": [
+            {
+              "name": "Bread",
+              "baseStrength": 59,
+              "nation": "South Africa",
+              "born": "2004-02-17",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "JTW",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2008-03-26",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "h4mburger",
+              "baseStrength": 59,
+              "nation": "South Africa",
+              "born": "2000-01-06",
+              "age": 26
+            }
+          ]
+        },
+        {
+          "name": "Lupo Rosso",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Sub-Saharan_Africa_Open_Closed_Qualifier)",
+          "players": [
+            {
+              "name": "SYRIIX",
+              "baseStrength": 58,
+              "nation": "Réunion",
+              "born": "2000-11-09",
+              "age": 26
+            },
+            {
+              "name": "Karma",
+              "baseStrength": 58,
+              "nation": "Réunion",
+              "born": "2007-01-06",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dillawave.",
+              "baseStrength": 59,
+              "nation": "Réunion",
+              "born": "2003-12-31",
+              "age": 22
+            }
+          ]
+        },
+        {
+          "name": "MILS ESPORT",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Spring_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "NeroxK92",
+              "baseStrength": 59,
+              "nation": "South Africa",
+              "born": "2008-07-12",
+              "age": 18,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MeuuhFinn",
+              "baseStrength": 58,
+              "nation": "Nigeria",
+              "born": "2006-02-17",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Andhy",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2005-11-14",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Cardinals eSports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Lamuk.",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2006-08-17",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "relizOr",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2005-07-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "BigmacMealz",
+              "baseStrength": 59,
+              "nation": "South Africa",
+              "born": "2006-10-21",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Islanderz",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Artz.",
+              "baseStrength": 58,
+              "nation": "South Africa",
+              "born": "2006-02-17",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Its ViruZz",
+              "baseStrength": 56,
+              "nation": "Kenya",
+              "born": "2007-09-22",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "DogooSun",
+              "baseStrength": 57,
+              "nation": "Kenya",
+              "born": "2006-03-28",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "No Fear",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "REZKKA",
+              "baseStrength": 58,
+              "nation": "South Africa",
+              "born": "2005-02-19",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Sayotowo",
+              "baseStrength": 58,
+              "nation": "Kenya",
+              "born": "2006-11-20",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Zayfen",
+              "baseStrength": 58,
+              "nation": "Kenya",
+              "born": "2004-05-26",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Out of Retirement",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2021-22_Winter_Sub-Saharan_Africa_1)",
+          "players": [
+            {
+              "name": "Mr.Low",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "1999-11-12",
+              "age": 27
+            },
+            {
+              "name": "PwnFlakes",
+              "baseStrength": 58,
+              "nation": "South Africa",
+              "born": "2004-12-15",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "li0n_za",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2001-02-09",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "ProjectX",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Sub-Saharan_Africa_Cup_Open_Qualifier)",
+          "players": [
+            {
+              "name": "SONIC-_1397",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2006-08-25",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "lil moose",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2006-08-21",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Limitless",
+              "baseStrength": 58,
+              "nation": "South Africa",
+              "born": "2004-10-07",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Millennial Times Gaming",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Sub-Saharan_Africa_Open)",
+          "players": [
+            {
+              "name": "Zero",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2005-09-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Sweaty_Clarence",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2005-08-07",
+              "age": 21
+            },
+            {
+              "name": "Ram",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2008-07-10",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Team Tizaky",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2024_Major_2_Sub-Saharan_Africa_Open_Qualifier_6)",
+          "players": [
+            {
+              "name": "Owen_0546",
+              "baseStrength": 56,
+              "nation": "Netherlands",
+              "born": "2002-01-17",
+              "age": 24
+            },
+            {
+              "name": "Jinxed",
+              "baseStrength": 57,
+              "nation": "Netherlands",
+              "born": "2005-10-19",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Wesley ^-^",
+              "baseStrength": 58,
+              "nation": "Netherlands",
+              "born": "2001-01-22",
+              "age": 25
+            }
+          ]
+        },
+        {
+          "name": "Unknown Goats",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2024_Major_2_Sub-Saharan_Africa_Open_Qualifier_5)",
+          "players": [
+            {
+              "name": "Chrono",
+              "baseStrength": 57,
+              "nation": "Afghanistan",
+              "born": "2005-10-08",
+              "age": 21
+            },
+            {
+              "name": "Glfty",
+              "baseStrength": 55,
+              "nation": "England",
+              "born": "2004-04-02",
+              "age": 22
+            },
+            {
+              "name": "Lazybear",
+              "baseStrength": 56,
+              "nation": "Portugal",
+              "born": "2004-06-20",
+              "age": 22
+            }
+          ]
+        },
+        {
+          "name": "Lonewolf Esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Spring_Sub-Saharan_Africa_Cup_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Biigmac.",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2003-11-26",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "CZ4R1C",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2001-10-05",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Casesleet DS",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2003-03-26",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Exhaust Esport",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "JUNNI0Rs",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2005-05-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Unlegit Ping",
+              "baseStrength": 57,
+              "nation": "South Africa",
+              "born": "2006-12-11",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Lucifer Morningstar",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2005-10-23",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "NXT Aquavitesse",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2024_Major_1_Sub-Saharan_Africa_Open_Qualifier_3)",
+          "players": [
+            {
+              "name": "Jarno",
+              "baseStrength": 55,
+              "nation": "Netherlands",
+              "born": "2002-08-13",
+              "age": 24
+            },
+            {
+              "name": "Gyzow",
+              "baseStrength": 57,
+              "nation": "Netherlands",
+              "born": "2001-06-25",
+              "age": 25
+            },
+            {
+              "name": "lecraM!",
+              "baseStrength": 57,
+              "nation": "Netherlands",
+              "born": "2000-11-14",
+              "age": 26
+            }
+          ]
+        },
+        {
+          "name": "PWB",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2021-22_Winter_Sub-Saharan_Africa_3)",
+          "players": [
+            {
+              "name": "pnda",
+              "baseStrength": 55,
+              "nation": "Réunion",
+              "born": "2004-12-30",
+              "age": 21
+            },
+            {
+              "name": "wiiloo",
+              "baseStrength": 56,
+              "nation": "Réunion",
+              "born": "2005-08-01",
+              "age": 21
+            },
+            {
+              "name": "boy974s",
+              "baseStrength": 57,
+              "nation": "Réunion",
+              "born": "2001-11-25",
+              "age": 24
+            }
+          ]
+        },
+        {
+          "name": "TripleClutch",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Winter_Sub-Saharan_Africa_Cup_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Unclechubbs",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2004-08-21",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Fat Cavill",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2006-08-19",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mr MaRi ReCk",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2007-01-24",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TNO",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "Jude_ZA",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2006-02-13",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Shiny.",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2005-05-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Pyro_gamer31",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2003-03-20",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "toe lovers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Spring_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "zenith.",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2006-12-05",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Stellar.",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2005-11-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Otto",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2001-10-25",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "SIMBA",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2022-23_Fall_Sub-Saharan_Africa_Open_Open_Qualifier)",
+          "players": [
+            {
+              "name": "TWOVOLT",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2005-06-01",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "FURY.0-0",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2007-04-01",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Ali Mutua",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2008-11-22",
+              "age": 17,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Aureon Aces",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (cached page Rocket_League_Championship_Series_2021-22_Spring_Sub-Saharan_Africa_3)",
+          "players": [
+            {
+              "name": "Zeph",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2006-08-15",
+              "age": 20
+            },
+            {
+              "name": "Maelstrom",
+              "baseStrength": 55,
+              "nation": "South Africa",
+              "born": "2004-10-21",
+              "age": 22
+            },
+            {
+              "name": "Dcln",
+              "baseStrength": 56,
+              "nation": "South Africa",
+              "born": "2007-05-08",
+              "age": 19
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-const DEFAULT_EXE = path.join(__dirname, '..', '..', '..', 'Original Mode', 'RL Career Hub', 'RL Career Hub.exe');
+const DEFAULT_EXE = path.join(process.env.ProgramFiles || 'C:\\Program Files', 'RL Career Hub', 'RL Career Hub.exe'); // the installed game
 const exe = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : DEFAULT_EXE;
 const PORT = Number(process.env.BTIER_PORT) || 9339;
 const LOG = process.env.BTIER_LOG || path.join(process.env.TEMP || '.', 'btier-injector.log');
@@ -52,16 +52,23 @@ async function connect() {
   let id = 0;
   const pending = new Map();
   ws.onmessage = (m) => { const d = JSON.parse(m.data); if (pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } };
-  const call = (method, params) => new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
-  const evalRemote = async () => { const r = await call('Runtime.evaluate', { expression: remoteCode(), includeCommandLineAPI: true, returnByValue: true }); return r.result && r.result.result ? r.result.result.value : JSON.stringify(r); };
+  const call = (method, params) => new Promise((res) => { if (closed) { res(gone); return; } const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+  // If the game closes before the mod attached, a pending call would never answer and this launcher would stay running for good,
+  // blocking the next start ("already running"). So a closed connection answers every call with an error.
+  let closed = false;
+  const gone = { error: 'connection closed' };
+  ws.onclose = () => setTimeout(() => { closed = true; pending.forEach((done) => done(gone)); pending.clear(); }, 2000); // an answer on its way wins
+  const evalRemote =async () => { const r = await call('Runtime.evaluate', { expression: remoteCode(), includeCommandLineAPI: true, returnByValue: true }); return r.result && r.result.result ? r.result.result.value : JSON.stringify(r); };
 
   const t0 = Date.now();
-  let last = '';
+  let last = '', lost = 0;
   while (Date.now() - t0 < WAIT_MS) {
     let s;
     try { s = await evalRemote(); } catch (e) { s = 'error: ' + e.message; }
     if (s !== last) { say('status: ' + s); last = s; }
     if (PROBE || s === 'wrapped' || s === 'already' || String(s).startsWith('error') || s === 'no-require') break;
+    lost = String(s).startsWith('{') ? lost + 1 : 0; // a protocol error instead of a status: the game's script context is gone
+    if (lost >= 5) { s = last = 'the game closed before the mod attached'; say(s); break; }
     await sleep(3000);
   }
   say(last === 'wrapped' ? 'Tier B injector is active. You can start a new career.' : 'finished with status: ' + last);
