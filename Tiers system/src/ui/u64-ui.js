@@ -35,7 +35,7 @@
       h = h.replace(/(<div class="pick-club-name">[\s\S]*?)(<\/div>)/, (m, a, z) => a + '<span class="u64-tag">' + T('Top {n}', { n: c.u64Rank }) + (c.orgless ? ' · <b>' + T('Orgless') + '</b>' : '') + '</span>' + z);
       // an Orgless club has no board: say so instead of the five expectations
       if (c.orgless && preMode === 'player') h = h.replace(/(<div class="pick-mid"[^>]*>)/, (m, open) => open + '<div class="u64-card"><h4>' + T('No organisation') + '</h4><p>' + T('A small club with little money. Two Top 32 finishes in one season earn it an organisation.') + '</p></div>');
-      else if (c.orgless) h = h.replace(/(<div class="pick-mid"[^>]*>)[\s\S]*?(?=<div class="pick-right")/, (m, open) => open + '<div class="u64-card"><h4>' + T('No organisation') + '</h4><p>' + T('No board and no sacking. No staff or facilities. You sign players and pay their wages from your own money.') + '</p><p>' + T('Reach the Top 32 of an Open twice in one season and sponsors make you offers for the next season.') + '</p></div></div>');
+      else if (c.orgless) h = h.replace(/(<div class="pick-mid"[^>]*>)[\s\S]*?(?=<div class="pick-right")/, (m, open) => open + '<div class="u64-card"><h4>' + T('No organisation') + '</h4><p>' + T('No board and no sacking. No staff or facilities. You sign players and pay their wages from your own money.') + '</p><p>' + T('Reach the Top 32 of an Open twice in one season and sponsors make you offers.') + '</p></div></div>');
       return h;
     };
     document.addEventListener('click', (e) => {
@@ -159,7 +159,7 @@
       const b = board(), h = orig.apply(this, arguments);
       if (!b) return h;
       const open = h.match(/^<[^>]+>/);
-      return (open ? open[0] : '<div class="card">') + '<div class="card-h">' + T('Board') + '</div><div class="card-b u64-card">' + goalText(b) + (b.orgless ? '' : '<br><small>' + T('Pressure {p} of {max}', { p: S.board.pressure || 0, max: S.board.sackAt }) + '</small>') + '</div></div>';
+      return (open ? open[0] : '<div class="card">') + '<div class="card-h">' + T('Board') + '</div><div class="card-b u64-card">' + goalText(b) + (b.orgless ? '' : '<br><small>' + T('Pressure {p} of {max}', { p: S.board.pressure || 0, max: S.board.sackAt }) + '</small>' + (b.review ? '<br><small><b>' + T('The organisation is reviewing its commitment: finish the season in the Top 48 and out of debt.') + '</b></small>' : '')) + '</div></div>';
     };
   }
   // the game draws the Domestic Success targets itself; only what it can not know is added (Orgless clubs get their own window below)
@@ -179,7 +179,7 @@
     boardWindowHtml = function () { // eslint-disable-line no-global-assign
       if (!noBoard()) return orig.apply(this, arguments);
       return '<div class="two-blocks fac-screen board-screen"><button class="ow-close tb-close" data-action="big-close" aria-label="' + T('Close') + '">&times;</button><div class="tb-light"><div class="tb-col"><div class="tb-title">' + T('No board') + '</div><div class="fac-sub">' + T('{club} have no organisation: nobody sets objectives, and you cannot be sacked.', { club: mine().name }) + '</div></div></div>' +
-        '<div class="tb-dark"><div class="tb-scroll"><div class="u64-card">' + (offers() ? offersHtml(offers()) : '<h4>' + T('How to get an organisation') + '</h4><p>' + orglessText() + '</p><p>' + T('Reach the Top 32 of an Open twice in one season. Sponsor offers arrive at the start of the next season.') + '</p>') + '</div></div></div></div>';
+        '<div class="tb-dark"><div class="tb-scroll"><div class="u64-card">' + (offers() ? offersHtml(offers()) : '<h4>' + T('How to get an organisation') + '</h4><p>' + orglessText() + '</p><p>' + T((u() || {}).market === false ? 'Reach the Top 32 of an Open twice in one season. Sponsor offers arrive at the start of the next season.' : 'Reach the Top 32 of an Open twice in one season: sponsor offers arrive at once, and again at the start of the next season.') + '</p>') + '</div></div></div></div>';
     };
   }
 

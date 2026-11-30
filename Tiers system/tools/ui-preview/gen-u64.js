@@ -1,5 +1,5 @@
 // Snapshots of a unified 64-team career for the UI preview: node gen-u64.js -> $TEMP/h/state-u-*.json and clubs-u.json
-// serve.js: ?u=pi (Play-In), ?u=sw (Swiss), ?u=open (Open playoffs), ?u=cc (Challenger Cup), ?u=org (Orgless, first day), ?u=offers (sponsor offers), ?pre&u=1 (club select)
+// serve.js: ?u=pi (Play-In), ?u=sw (Swiss), ?u=open (Open playoffs), ?u=cc (Challenger Cup), ?u=org (Orgless, first day), ?u=offers (sponsor offers), ?u=review (organisation under review), ?pre&u=1 (club select)
 const path = require('path'), fs = require('fs');
 const R = path.resolve(__dirname, '../../..') + path.sep;
 const ev = require(R + 'app_extracted/engine/events.js');
@@ -31,3 +31,4 @@ until(st, () => st.currentDate >= sw.startDate); snap(copy(), 'sw');
 until(st, () => st.uxMajors.events.find((e) => e.id === sw.id).stage === 'done' && st.events.find((e) => e.id === open.id).stage === 'playoffs'); snap(copy(), 'open');
 until(st, () => st.currentDate > cc.startDate); snap(copy(), 'cc');
 { const org = gen(20), o1 = org.events.find((e) => e.kind === 'open'); until(org, () => o1.swOut && org.uxMajors.events.some((e) => e.kind === 'challenger' && e.openId === o1.id && e.region === 'eu' && e.stage === 'done')); snap(org, 'board'); } // an organisation after its first Open (board screen)
+{ const w = gen(20); w.u64.warned = w.season; snap(w, 'review'); } // the Organisation Market warning on the Home board tile

@@ -156,6 +156,13 @@ function loadU64(real, files = [EXTRA_FILE, DEFAULT_FILE, U64_FILE]) {
       }
     }
   }
+  // a reserve club edited in the World editor takes the place of the last unedited mod club of its region
+  reserve.forEach((t, i) => {
+    if (!t.worldEdited) return;
+    for (let j = active.length - 1; j >= 0; j--) {
+      if (active[j].homeRegion === t.homeRegion && !active[j].worldEdited) { reserve[i] = active[j]; active[j] = t; return; }
+    }
+  });
   return { active, reserve };
 }
 

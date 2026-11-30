@@ -110,7 +110,7 @@
   betsTileHtml = function () { // eslint-disable-line no-global-assign
     const html = origBets.apply(this, arguments);
     let cards = []; try { cards = betBook().cards.filter((c) => c.kind === 'match'); } catch (e) { /* none */ }
-    if (!cards.length) return putHero(html, 'bets', '<div class="ux-stage"><div class="ux-name">' + esc(tl('Nothing to bet on today.')) + '</div></div>');
+    if (!cards.length) return putHero(html, 'bets', '<div class="ux-stage"><div class="ux-name">' + esc((S.bets || {}).off ? tl('Betting is switched off.') : tl('Nothing to bet on today.')) + '</div></div>');
     hi.bets = wrap(hi.bets, cards.length);
     const c = cards[hi.bets], h = teamById(c.homeId), a = teamById(c.awayId);
     const side = (t, id) => '<div class="ux-side">' + (t ? crest(t, 'small') : '') + '<span>' + esc(t ? t.abbrev || t.name : '?') + '</span><span class="ux-odds">' + betOddsText(c.odds[id]) + '</span></div>';

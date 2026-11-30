@@ -500,6 +500,7 @@ function install(engine, ev, opts = {}) {
   const gen = engine.generateLeague;
   engine.generateLeague = function generateLeagueWithClub() { const st = gen.apply(this, arguments); safe('init', () => { club.ensure(st); club.trackChem(st); }); return st; };
   engine.uxClub = club;
+  engine.uxClubLimits = { followers: HOST_MIN_FOLLOWERS, budget: HOST_MIN_BUDGET }; // for the Modifier overview
   log('ux-club installed');
   return club;
 }

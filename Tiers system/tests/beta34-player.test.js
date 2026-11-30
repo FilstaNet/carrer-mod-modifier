@@ -24,8 +24,8 @@ const play = (E, st, rand, days) => {
   }
   return st;
 };
-// the ceremonies run in this career too (user's choice, 2026-11-29); what they keep is their own, the game's part stays untouched
-const CEREMONY = ['uxAwards', 'uxCabinet', 'uxStand', 'uxGala'];
+// the ceremonies and the Season Almanac run in this career too (user's choice, 2026-11-29 / 30); what they keep is their own, the game's part stays untouched
+const CEREMONY = ['uxAwards', 'uxCabinet', 'uxStand', 'uxGala', 'uxAlmanac'];
 const playerCfg = (E, extra) => config(E, { mode: 'player', playerName: 'Probe', playerRating: 70, ...extra });
 const saved = JSON.stringify(plain.generateLeague(playerCfg(plain), mkRand(7)));
 const run = (E) => JSON.parse(JSON.stringify(play(E, JSON.parse(saved), mkRand(9), 120), (k, v) => (['createdAt', 'savedAt', 'playerTalk', 'playerTick', 'talkPct', ...CEREMONY].includes(k) ? undefined : v)));

@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.14.0 (since v0.13.0)
+
+Requires game beta.36.
+
+- Player Career: the Agency tab is redrawn. The panels show the agents, the coaches, your contract (wage, bonuses, seasons left, standing) and the sponsor offers, and a click opens the same windows as before.
+- Music bar in the top left corner: three playlists (Rocket League, Stream safe, Focus) play the audio files you put in their folders under "RL Career Hub Modifier" in your Music folder. Play, pause, skip and volume; music keeps playing from screen to screen. The Modifier ships no music.
+- Music bar, Spotify tab: shows the song and cover of the open Spotify desktop app, with play, pause and skip, through Windows media controls (no sign-in; Spotify plays the sound itself and is not safe to stream). The Rocket League tab has a button that searches Spotify for Rocket League playlists.
+- Music bar looks: Midnight Gloss, Candy Jelly, Mono Minimal and Studio Dark, chosen in "Modifier" in the career menu (screen settings). A Spotify song's cover also shows in the closed bar. The panel shows the song with its artwork, an equalizer and the progress. The equalizer moves while music plays, even with Windows animation effects turned off (the Modifier's Animations switch still stops it).
+- Start menu: a "Modifier" tab beside "RL Career Hub", and a "Modifier Settings" button beside Setup that opens this computer's Modifier settings (Animations, Fast sim, music bar style) without a career.
+- World editor: a world can give one of its clubs the name of a Modifier club (the Modifier club is then left out), and a world from an older game version with more players than a squad holds now loads with the extra ones left out. Before, both refused the whole world and the new career started with the default clubs.
+- World editor: a Modifier club you edit (name, look or squad) that would start in the hidden reserve now plays in the 64, in place of an unedited Modifier club.
+- Organisation Market (64-club careers): at each season change organisations leave computer clubs that finished outside the Top 48 or in debt, a leaving brand can take its name and crest to another club, and outside organisations buy in. Your own organisation can leave too, but only after a board warning following split 1 and a season that still ends outside the Top 48 or in debt; you keep your name, your players and a quarter of your money.
+- Season Almanac: a button in Season history opens the history of the world, in every career type: each season's champions in every region, awards, top scorers and biggest transfers, and views per region, club and player with records. Seasons already played are filled in from the save. Names are those of the time.
+- Sponsor contracts (manager careers with an organisation): up to three proposals before the season's first Open, sign at most one from the Board card in the Office. The base is paid in three parts, bonus clauses can double it, and a failed must-keep clause or a scandal ends the deal (money paid stays).
+- Modifier overview and settings: "Modifier" in the career menu lists every Modifier system in your career, what the locked ones still need, and switches for the Organisation Market, sponsor contracts, betting, Animations and Fast sim.
+- An Orgless club now gets sponsor offers right after its second Top 32 of a season (14 days to answer).
+
 ## v0.13.0 (since v0.12.1)
 
 Requires game beta.36.
