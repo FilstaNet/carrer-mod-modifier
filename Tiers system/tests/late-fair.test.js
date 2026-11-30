@@ -32,7 +32,7 @@ const step = (st, rand) => { const r = engine.advance(st, rand, 'day'); if (r.st
 // 3) "top 22 once a split" for the worst clubs: a 2-3 exit from the Swiss (22nd) meets the target, a 0-3 exit (32nd) does not; the board shows the real place
 {
   const lowest = probe.teams.filter((q) => q.region === 'eu' && !q.nation).sort((a, b) => (a.followers || 0) - (b.followers || 0))[0].name;
-  for (const [seed, place, met] of [[4, 22, true], [2, 32, false]]) {
+  for (const [seed, place, met] of [[7, 22, true], [4, 32, false]]) {
     const { st, rand } = start(lowest, seed);
     step(st, rand); assert(st.uxManager.worst, 'the lowest club is among the worst');
     let open = null; for (let i = 0; i < 200 && !open; i++) { step(st, rand); open = st.events.find((e) => e.kind === 'open' && e.stage === 'done'); }

@@ -161,7 +161,8 @@
   xMidHtml = function () { return xView === 'uxthread' ? threadHtml() : origMid.apply(this, arguments); }; // eslint-disable-line no-global-assign
 
   // ---- motion ----
-  const calm = () => false; // always animate: this is a desktop game, and Windows 'animation effects off' (reduced motion) would otherwise hide all of it
+  // animates unless the Menu's Animations switch is off; Windows 'animation effects off' (reduced motion) is not followed, it would hide all of it
+  const calm = () => { try { return localStorage.getItem('btier-recap-still') === '1'; } catch (e) { return false; } };
   function slide(dir) { const m = document.querySelector('.xs-mid'); if (m && m.animate && !calm()) m.animate([{ opacity: 0, transform: 'translateX(' + dir * 40 + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
   function likeAnim(id, before) { // the heart pops when the like lands (the page redraws after the round trip, so wait for it)
     if (calm()) return;

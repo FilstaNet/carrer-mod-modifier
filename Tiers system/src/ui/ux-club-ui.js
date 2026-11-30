@@ -291,6 +291,7 @@
     const cls = 'ux-club-page ux-sub-' + sub + (sub === 'events' ? ' ux-ev' : '') + (fresh ? ' ux-in' : ''); fresh = false;
     return '<div class="card ux-club-card"><div class="card-h">' + esc(tl('Club')) + '</div><div class="card-b"><div class="ptabs ux-cp-tabs">' +
       tabs().map(([k, t]) => '<button type="button" class="ptab' + (sub === k ? ' active' : '') + '" data-action="ux-club-tab" data-tab="' + k + '">' + esc(tl(t)) + '</button>').join('') +
+      (window.__cabinet ? '<button type="button" class="ptab" data-cabinet="open">' + esc(tl('Trophy cabinet')) + '</button>' : '') + // opens over the page (ux-cabinet-ui.js)
       '</div>' + ddHtml('<div class="' + cls + '">' + col(L) + col(R) + '</div>') + '</div></div>';
   }
   // the hub page itself does not scroll, so the Club content is its own scroll area, sized to what is left of the window

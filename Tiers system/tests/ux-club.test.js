@@ -29,6 +29,12 @@ const fresh = (seed, name = 'Team Vitality') => { const rand = mkRand(seed); ret
   assert(club.chemOf(st, t).mod > 1.5 && club.chemOf(st, t).label !== 'adjusting', 'long-standing trio has synergy');
   const before = snap(), revert = club.applyChem(st);
   assert.notStrictEqual(snap(), before, 'modifiers applied'); revert(); assert.strictEqual(snap(), before, 'modifiers removed exactly');
+  // for one match only its two clubs are touched, by the same amounts; a national side gets every club
+  const deltas = (fx) => { const was = st.players.map((p) => p.rating), undo = club.applyChem(st, fx), d = st.players.map((p, i) => p.rating - was[i]); undo(); return d; };
+  const foe = st.teams.find((x) => x.id !== t.id && x.region === t.region && !x.nation), all = deltas(), two = deltas({ homeId: t.id, awayId: foe.id });
+  assert(two.some((d) => d !== 0) && two.every((d, i) => d === ([t.id, foe.id].includes(st.players[i].teamId) ? all[i] : 0)), 'only the two clubs, same modifiers');
+  assert.deepStrictEqual(deltas({ homeId: -999, awayId: foe.id }), all, 'a side that is not a club: every club');
+  assert.strictEqual(snap(), before, 'removed exactly');
   // a lineup change resets the clock (partly)
   const mine = t.playerIds.slice(); const swapped = st.players.find((p) => p.teamId !== t.id && p.teamId >= 0 && engine.teamById(st, p.teamId) && engine.teamById(st, p.teamId).region);
   const old = u.chem[t.id].since; const other = engine.teamById(st, swapped.teamId);

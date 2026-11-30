@@ -148,9 +148,45 @@ function trimDuels(state) {
   d.events = d.events.filter((e) => !(e.stage === 'pending' && isB(e.regionId) && !(me && e.regionId === me.region)));
 }
 
+// The game's playerById reads through ~2400 players one by one and the mod asks thousands of times a day, so each player's position is
+// remembered. Every answer is checked against the list, so a list changed in place never gives a wrong player. (Ids are unique.)
+function indexPlayers(engine) {
+  const find = engine.playerById;
+  if (typeof find !== 'function') return;
+  const known = new WeakMap(); // players array -> Map id -> position
+  engine.playerById = function playerByIdIndexed(state, id) {
+    const list = state.players;
+    let at = known.get(list);
+    const hit = at && list[at.get(id)];
+    if (hit && hit.id === id) return hit;
+    const found = find.apply(this, arguments);
+    if (found) { at = new Map(); for (let i = 0; i < list.length; i++) at.set(list[i].id, i); known.set(list, at); }
+    return found;
+  };
+}
+
+// The game reads the player list from the front for every lookup, and a long career carries over a thousand retired players among the
+// active ones. They are moved behind them, which changes no result: a game day passes over retired players anyway. The season change does
+// depend on the order, so it gets the original one (by id) back for its own run.
+function parkRetired(engine) {
+  const park = (players) => players.sort((a, b) => !!a.retired - !!b.retired || a.id - b.id);
+  const parked = new WeakSet();
+  const advance = engine.advance, next = engine.startNextSeason;
+  if (typeof advance === 'function') engine.advance = function advanceParked(state) {
+    const p = state && state.players;
+    if (p && !parked.has(p)) { park(p); parked.add(p); } // a career just loaded
+    return advance.apply(this, arguments);
+  };
+  if (typeof next === 'function') engine.startNextSeason = function startNextSeasonParked(state) {
+    if (state && state.players) state.players.sort((a, b) => a.id - b.id);
+    try { return next.apply(this, arguments); } finally { if (state && state.players) { park(state.players); parked.add(state.players); } }
+  };
+}
+
 function wrapEngine(engine, opts = {}) {
   const log = opts.log || (() => {});
   if (!engine || engine.__btier || typeof engine.generateLeague !== 'function') return engine;
+  indexPlayers(engine);
   const season = opts.events ? createSeason(engine, opts.events, { log }) : null; // needs the game's events.js
   if (!season) log('btier: events module not available, B-Tier Cups disabled');
   const promo = season ? createPromotion(engine, opts.events, season, { log }) : null;
@@ -385,11 +421,12 @@ function wrapEngine(engine, opts = {}) {
   if (opts.u64) safe('orgless + board', () => require('./u64-club').install(engine, { log })); // inside the pool's day-by-day advance
   if (opts.u64) safe('unified pool', () => require('./u64-pool').install(engine, { withExtraA, pinRatings, tierBBudget, tierBWorth, gamePreview: game.clubPreview }, { log, reserve }));
   safe('academy', () => academy.wrap(engine, log));
+  safe('retired players', () => parkRetired(engine)); // outside the wrappers above; a Normal Player Career steps past it (below)
   engine.__btier = true;
   if (opts.bets !== false) safe('betting markets', () => require('./ux-bets').wrap(engine, { log }));
   const modBook = { placeBet: engine.placeBet, betBook: engine.betBook };
   // A Normal Player Career plays the unmodified game (no tournaments of ours), a new one included: every function wrapped above
-  // steps aside, except the Y features below and the inbox's "mark only this message as read". An Extended one (64 clubs) and a
+  // steps aside, except the Y features below, the inbox's "mark only this message as read" and the ceremonies installed at the end. An Extended one (64 clubs) and a
   // save already made with Tier B or the unified pool keep the mod. The new-career list has no mode: the UI filters it.
   const plain = (a) => !!a && a.mode === 'player' && !a.tierB && !a.u64;
   for (const k of Object.keys(game)) {
@@ -409,6 +446,7 @@ function wrapEngine(engine, opts = {}) {
   });
   safe('player talks', () => require('./player-talk').install(engine)); // outside the player extras: it answers its own command
   safe('player bonds', () => require('./player-bonds').install(engine, log));
+  if (opts.events) safe('custom tournaments', () => require('./ct-engine').install(engine, opts.events, { log })); // outside the Normal-career switch: a world's tournaments run in every new career
   // Career story: the game keeps only the latest season review, so every one is kept in a player career's save
   const nextSeason = engine.startNextSeason;
   if (typeof nextSeason === 'function') engine.startNextSeason = function keepReviews(state) {
@@ -421,8 +459,12 @@ function wrapEngine(engine, opts = {}) {
     keep();
     return out;
   };
-  if (opts.social !== false) safe('social (Y feed)', () => require('./ux-social').wrap(engine, { log, brandsFile: opts.brandsFile })); // outermost advance wrapper
+  if (opts.social !== false) safe('social (Y feed)', () => require('./ux-social').wrap(engine, { log, brandsFile: opts.brandsFile })); // outermost advance wrapper but one
+  safe('compact history', () => require('./ux-compact').install(engine, { log })); // every career: old seasons lose other clubs' per-game lines
+  safe('live standings', () => require('./ux-standings').install(engine, { log }));
+  safe('trophy cabinet', () => require('./ux-trophies').install(engine, { log }));
+  safe('awards night', () => require('./ux-gala').install(engine, { log })); // outermost: it walks a long skip day by day up to its evening
   return engine;
 }
 
-module.exports = { withExtraA, spreadPotential, tierBBudget, tierBWorth, syncHomes, wrapEngine, tierBRegions, tagState, isB };
+module.exports = { withExtraA, spreadPotential, tierBBudget, tierBWorth, syncHomes, wrapEngine, indexPlayers, parkRetired, tierBRegions, tagState, isB };

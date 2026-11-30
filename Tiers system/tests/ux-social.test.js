@@ -31,7 +31,7 @@ const seen = new Set(mine.filter((p) => p.kind === 'player').map((p) => p.person
 assert(seen.size >= PERSONAS.length - 1, 'personas show up in posts: ' + [...seen]);
 for (const p of mine.filter((p) => p.kind === 'player').slice(0, 50)) assert.strictEqual(p.persona, personaOf(p.name).id);
 // posts are in the game's shape (date, ids, handle, mention targets resolve)
-for (const p of mine) { assert(p.id && p.date && p.handle && p.name && typeof p.text === 'string' && p.text.length > 0); assert(!/\[[a-z]+\]|\{|\}/.test(p.text), 'unfilled template: ' + p.text); }
+for (const p of mine) { assert(p.id && p.date && p.handle && p.name && typeof p.text === 'string' && p.text.length > 0); assert(!/\[[a-zA-Z]+\]|\{|\}/.test(p.text), 'unfilled template: ' + p.text); }
 assert(mine.some((p) => p.replyTo != null), 'rivalry replies exist');
 assert(mine.some((p) => p.targetId != null && p.tone === 'callout'), 'callouts exist');
 // voices: fans, outlets, leakers react to real news; rumours are graded and not always right

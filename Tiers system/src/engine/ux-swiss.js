@@ -76,6 +76,7 @@ function nextPairs(sw) {
 }
 function record(sw, winner, loser) {
   sw.rec[winner].w++; sw.rec[loser].l++; sw.played.push(pairKey(winner, loser));
+  (sw.log || (sw.log = [])).push([sw.round, winner, loser]); // replayed round by round by the Live standings screen
 }
 const endRound = (sw) => { sw.round++; };
 // clubs that are through; Play-In: the 2-0 clubs (high seeds) before the 2-1 clubs, each in seed order
@@ -97,7 +98,15 @@ function install(engine, opts = {}) {
   const maj = (s) => s.uxMajors || (s.uxMajors = { v: 1, events: [], planned: {}, lastRanking: null });
   const team = (s, id) => engine.teamById(s, id);
   const tierA = (s, region) => s.teams.filter((t) => t.tier !== 'B' && !t.nation && t.region === region);
-  const strength = (s, id) => { try { const t = team(s, id); return engine.teamStrength(s, engine.autoLineup(s, t)); } catch (e) { return 50; } };
+  const freshStrength = (s, id) => { try { const t = team(s, id); return engine.teamStrength(s, engine.autoLineup(s, t)); } catch (e) { return 50; } };
+  // Strength is remembered only while one tournament step runs (keepStrength): the user can change nothing in between.
+  let memo = null;
+  const keepStrength = (fn) => { const outer = memo; memo = outer || new Map(); try { return fn(); } finally { memo = outer; } };
+  const strength = (s, id) => {
+    if (!memo) return freshStrength(s, id);
+    if (!memo.has(id)) memo.set(id, freshStrength(s, id));
+    return memo.get(id);
+  };
   const regionsOf = (s) => (s.regions || []).map((r) => r.id).filter((id) => tierA(s, id).length > GROUP);
   const playInOf = (s, e) => (maj(s).events || []).find((x) => x.playin && x.openId === e.openId && x.region === e.region);
   const rawSim = engine.simulateFixture; // captured before this module wraps it
@@ -228,7 +237,7 @@ function install(engine, opts = {}) {
     if (!s.u64 || e.region !== s.userRegion || typeof rawSim !== 'function') return simulate(s, a, b, e.bestOf, rand);
     const id = createFixture(s, e, a, b, s.currentDate);
     try { rawSim.call(engine, s, engine.fixtureById(s, id), rand); return winnerOfFx(s, id) || simulate(s, a, b, e.bestOf, rand); }
-    finally { const i = s.fixtures.findIndex((f) => f.id === id); if (i >= 0) s.fixtures.splice(i, 1); }
+    finally { const i = s.fixtures.findIndex((f) => f.id === id); if (i >= 0) s.fixtures.splice(i, 1); if (memo) { memo.delete(a); memo.delete(b); } } // a played match can change a squad
   }
   function begin(s, e) {
     const before = !e.playin && playInOf(s, e);
@@ -248,6 +257,7 @@ function install(engine, opts = {}) {
       out.forEach((x) => { (byRec[x.wins + '-' + x.losses] = byRec[x.wins + '-' + x.losses] || []).push(x); });
       Object.keys(byRec).sort((a, b) => Number(b.split('-')[0]) - Number(a.split('-')[0]) || Number(a.split('-')[1]) - Number(b.split('-')[1])).forEach((k) => { pos += byRec[k].length; byRec[k].forEach((x) => { x.band = pos; }); }); }
     e.stage = 'done';
+    if (e.region !== s.userRegion) for (const x of e.sw) delete x.sw.log; // only the home region's rounds are ever shown
     for (const f of s.fixtures) if (f.xevId === e.id && f.homeId !== s.userTeamId && f.awayId !== s.userTeamId) { f.games = []; f.scorerIds = []; f.assistIds = []; f.compact = true; }
     const open = (s.events || []).find((x) => x.id === e.openId);
     if (open && (maj(s).events || []).filter((x) => x.swiss && x.openId === open.id).every((x) => x.stage === 'done')) release(s, open, false);
@@ -324,7 +334,8 @@ function install(engine, opts = {}) {
       if (s.u64) { const ids = new Set(all.map((x) => x.id)); for (const f of s.fixtures) if (ids.has(f.xevId)) { f.games = []; f.scorerIds = []; f.assistIds = []; f.compact = true; } }
     }
   }
-  function step(s, rand) {
+  const step = (s, rand) => keepStrength(() => runStep(s, rand));
+  function runStep(s, rand) {
     plan(s); pay(s); markOut(s);
     for (const e of maj(s).events) {
       if (!e.swiss || e.stage === 'done') continue;
@@ -386,7 +397,7 @@ function install(engine, opts = {}) {
     const s = gen.apply(this, arguments); safe('plan', () => { plan(s); hold(s); }); return s;
   };
 
-  const api = { exitPrize, simulate, markOut, ROUNDS, plan, step, hold, newSwiss, nextPairs, record, endRound, isDone, qualifiedOf, standingOf, drawGroups };
+  const api = { exitPrize, simulate, keepStrength, markOut, ROUNDS, plan, step, hold, newSwiss, nextPairs, record, endRound, isDone, qualifiedOf, standingOf, drawGroups };
   engine.uxSwiss = api;
   log('ux-swiss installed');
   return api;

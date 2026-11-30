@@ -47,10 +47,10 @@
     '<button type="button" class="ptab' + (div === d ? ' active' : '') + '" data-action="btier-div" data-div="' + d + '">' + (d === 'I' ? esc(tl(h.label)) : d === 'C' ? esc(circ().label) : tl('TIER ' + d)) + '</button>').join('') + '</span>'; };
 
   // Regional Tier B table for this season, same order rules as the engine (btier-season.js standings()).
-  function table(r) {
+  function table(r, history) {
     const tb = C().tierB;
     const rows = new Map(teamsOf(r).map((t) => [t.id, { t, points: 0, cups: 0, wins: 0, seconds: 0, best: 99, sum: 0, prize: 0, podiums: 0 }]));
-    for (const h of tb.history || []) {
+    for (const h of history || tb.history || []) {
       if (h.region !== r || h.season !== tb.season) continue;
       for (const x of h.standings) {
         const o = rows.get(x.teamId); if (!o) continue;
@@ -133,6 +133,9 @@
       (p.winnerId != null ? '<div class="btier-sub">' + esc(tl('Promoted via playoff') + ': ' + (p.promoted || []).slice(2).map((id) => (teamById(id) || {}).name).filter(Boolean).join(', ') + ' · ' + tl('Promotion final') + ': ' + (teamById(p.winnerId) || {}).name) + '</div>' : '') +
       (rel ? '<div class="btier-sub">' + esc(tl('Relegated from Tier A') + ': ') + rel + '</div>' : '') + '</div>';
   }
+
+  // read by the Live standings screen (ux-standings-ui.js)
+  window.__btierTables = { region, table, promo: () => promoOf(), promoTable: (p) => promoTable(p) };
 
   // Playoff bracket of a cup (single elimination, top 8, or top 16 for old 32-team cups), drawn like the game's own bracket: boxes laid out on a fixed
   // canvas with thin connector lines running behind them (same brk-board drawn / brk-links / brk-cell classes).

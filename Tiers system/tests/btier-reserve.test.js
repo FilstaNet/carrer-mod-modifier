@@ -25,7 +25,7 @@ const dupes = Object.values(R.youth).flat().filter((p) => pnames.has(p.name.toLo
 console.log('   pool players with a namesake in the game (skipped on intake):', dupes.length);
 assert.ok(!engine.clubPreview(real).some((r) => r.clubs.some((c) => reserveTeams.some((o) => o.name === c.name))), 'reserve hidden from the club list');
 
-const play = () => { for (let i = 0; i < 4000; i++) { const r = engine.advance(st, rand, 'next'); if (r.stopped === 'matchday') { const f = engine.fixtureById(st, r.fixtureId); if (f && !f.played) { engine.simulateFixture(st, f, rand); engine.nextUserSeries(st, rand, f.id); } } if (r.stopped === 'season-end') return; } throw new Error('no season end'); };
+const play = () => { for (let i = 0; i < 4000; i++) { st.sacked = false; st.boardPressure = 0; /* this test is about the pool: a sacking would end the calendar */ const r = engine.advance(st, rand, 'next'); if (r.stopped === 'matchday') { const f = engine.fixtureById(st, r.fixtureId); if (f && !f.played) { engine.simulateFixture(st, f, rand); engine.nextUserSeries(st, rand, f.id); } } if (r.stopped === 'season-end') return; } throw new Error('no season end'); };
 
 let folds = 0; let prospects = 0;
 for (let s = 1; s <= 3; s++) {
