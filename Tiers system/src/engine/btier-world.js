@@ -70,29 +70,68 @@ function toDb(regions) {
   };
 }
 
+// A mod club the world leaves alone gives way when the world gives its name to another club: `full` (withB of `data`) without it.
+function withoutClaimed(full, data, teams, rosters) {
+  const low = (s) => String(s).toLowerCase();
+  const own = new Set(data.regions.flatMap((r) => (r.teams || []).map((t) => t.name))); // the game's clubs never give way
+  const claimed = new Set(Object.entries(teams || {}).filter(([k, e]) => e && e.name && low(e.name) !== low(k)).map(([, e]) => low(e.name)));
+  const used = new Set(Object.values(rosters || {}).flat().map(String).filter((r) => r.startsWith('r:')).map((r) => r.slice(2).split('|')[0]));
+  const gone = (t) => !own.has(t.name) && claimed.has(low(t.name)) && !(teams || {})[t.name] && !(rosters || {})[t.name] && !used.has(t.name);
+  return { ...full, regions: full.regions.map((r) => ({ ...r, teams: r.teams.filter((t) => !gone(t)) })) };
+}
+
+// A world from an older game version can list more players than a club has places for now: the last ones are left out.
+// Players the game would ignore anyway are not counted, so a squad it accepts stays as it is.
+function trimSquads(rules, world, ctx) {
+  if (!world || !world.rosters || typeof rules.baseIndex !== 'function') return world;
+  const year = rules.rosterYearOf(world);
+  const idx = rules.baseIndex((ctx.bases && ctx.bases[year]) || ctx.base, ctx.market);
+  const custom = new Set((Array.isArray(world.players) ? world.players : []).map((p) => 'c:' + (p && p.id)));
+  const known = (r) => custom.has(r) || (r.startsWith('r:') && idx.players.has(r.slice(2))) || (r.startsWith('f:') && idx.freeAgents.has(r.slice(2)));
+  const rosters = Object.fromEntries(Object.entries(world.rosters).map(([club, refs]) => {
+    const team = idx.teams.get(club);
+    if (!team || !Array.isArray(refs)) return [club, refs];
+    const places = (team.src.players || []).length, ok = refs.map(String).filter(known);
+    return [club, ok.length > places ? ok.slice(0, places) : refs];
+  }));
+  return { ...world, rosters };
+}
+
 function wrapWorld(worldRules, opts = {}) {
   const log = opts.log || (() => {});
   if (!worldRules || worldRules.__btierWorld || typeof worldRules.checkWorld !== 'function' || typeof worldRules.applyWorld !== 'function') return worldRules;
   const check = worldRules.checkWorld;
   worldRules.checkWorld = function checkWorldWithTierB(world, ctx) {
-    let c = ctx;
+    // the same ctx with every roster database (base and each year's) passed through fn
+    const mapped = (x, fn) => {
+      const out = { ...x, base: fn(x.base, ctx.base) };
+      if (x.bases && typeof x.bases === 'object') out.bases = Object.fromEntries(Object.entries(x.bases).map(([y, d]) => [y, fn(d, ctx.bases[y])]));
+      return out;
+    };
+    let c = ctx, w = world;
     try {
       if (ctx && ctx.base) {
-        c = { ...ctx, base: withB(ctx.base, opts.file) };
-        if (ctx.bases && typeof ctx.bases === 'object') c.bases = Object.fromEntries(Object.entries(ctx.bases).map(([y, d]) => [y, withB(d, opts.file)]));
+        c = mapped(ctx, (d) => withB(d, opts.file));
+        w = trimSquads(worldRules, world, c);
       }
-    } catch (e) { log('btier-world: checkWorld without Tier B: ' + e.stack); c = ctx; }
-    return check.call(this, world, c);
+    } catch (e) { log('btier-world: checkWorld without Tier B: ' + e.stack); c = ctx; w = world; }
+    const out = check.call(this, w, c);
+    if (c === ctx || !out.errors.length) return out;
+    try {
+      return check.call(this, w, mapped(c, (full, data) => withoutClaimed(full, data, out.world.teams, w && w.rosters)));
+    } catch (e) { log('btier-world: mod clubs kept in the check: ' + e.stack); return out; }
   };
   const apply = worldRules.applyWorld;
   worldRules.applyWorld = function applyWorldWithTierB(real, world) {
     if (!world || !real || !Array.isArray(real.regions)) return apply.apply(this, arguments);
     let withTierB;
-    try { withTierB = withB(real, opts.file); } catch (e) { log('btier-world: applyWorld without Tier B: ' + e.stack); return apply.apply(this, arguments); }
+    try { withTierB = withoutClaimed(withB(real, opts.file), real, world.teams, world.rosters); }catch (e) { log('btier-world: applyWorld without Tier B: ' + e.stack); return apply.apply(this, arguments); }
     const out = apply.call(this, withTierB, world);
     const b = out.regions.filter((r) => isB(r.id));
     out.regions = out.regions.filter((r) => !isB(r.id));
     out.__extraA = true; // the extra Tier A clubs are already in (edited); the engine must not add the shipped ones again
+    // marked so the 64-club pool keeps them active (loadU64); a renamed club carries origName, a squad-only edit just its roster
+    for (const r of b) for (const t of r.teams || []) if (t.origName || (world.rosters || {})[t.name]) t.worldEdited = true;
     if (b.length) out.tierBWorld = toDb(b);
     return out;
   };

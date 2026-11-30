@@ -420,6 +420,7 @@ function wrapEngine(engine, opts = {}) {
   // unified 64-team pool for new careers; off until the later phases of UNIFIED64_PLAN.md exist
   if (opts.u64) safe('orgless + board', () => require('./u64-club').install(engine, { log })); // inside the pool's day-by-day advance
   if (opts.u64) safe('unified pool', () => require('./u64-pool').install(engine, { withExtraA, pinRatings, tierBBudget, tierBWorth, gamePreview: game.clubPreview }, { log, reserve }));
+  if (opts.u64) safe('organisation market', () => require('./u64-market').install(engine, { log })); // outside the pool: it moves clubs after the season change is complete
   safe('academy', () => academy.wrap(engine, log));
   safe('retired players', () => parkRetired(engine)); // outside the wrappers above; a Normal Player Career steps past it (below)
   engine.__btier = true;
@@ -460,10 +461,13 @@ function wrapEngine(engine, opts = {}) {
     return out;
   };
   if (opts.social !== false) safe('social (Y feed)', () => require('./ux-social').wrap(engine, { log, brandsFile: opts.brandsFile })); // outermost advance wrapper but one
+  safe('sponsor contracts', () => require('./ux-deals').install(engine, { log })); // manager careers: outside Y, so it sees thread replies
   safe('compact history', () => require('./ux-compact').install(engine, { log })); // every career: old seasons lose other clubs' per-game lines
+  safe('season almanac', () => require('./ux-almanac').install(engine, { log })); // every career: one small record per finished season
   safe('live standings', () => require('./ux-standings').install(engine, { log }));
   safe('trophy cabinet', () => require('./ux-trophies').install(engine, { log }));
   safe('awards night', () => require('./ux-gala').install(engine, { log })); // outermost: it walks a long skip day by day up to its evening
+  safe('overview', () => require('./ux-overview').install(engine, { log })); // status and switches; outside every bet handler
   return engine;
 }
 

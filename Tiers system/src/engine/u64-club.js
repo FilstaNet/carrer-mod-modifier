@@ -1,13 +1,16 @@
 'use strict';
 // Unified 64-team system, phase 6 (UNIFIED64_PLAN.md): Orgless clubs, the sponsor signing, and the board of a unified career.
 //   team.orgless      no organisation. team.u64Start = the budget it gets every season, team.u64Grant = what an organisation brings on signing.
-//   team.u64Top32     { season, n, best }: 2 Top 32 finishes in one season earn an organisation (nobody ever loses one). AI clubs sign at once;
-//   state.u64.offers  the user gets 1-4 sponsor offers when the new season starts, picks one or stays Orgless (until Open 1's Play-In is drawn).
+//   team.u64Top32     { season, n, best }: 2 Top 32 finishes in one season earn an organisation (u64-market.js takes them away again). AI clubs sign at once;
+//   state.u64.offers  the user gets 1-4 sponsor offers right after the second Top 32 (14 days; with the market switched off: not then) and
+//                     again when the new season starts (until Open 1's Play-In is drawn), picks one or stays Orgless.
 //   team.u64Deal      the accepted offer: its board target and split bonus, for the signing season and the next.
 //   team.signed       { season, split }: the board's targets start the split after.
 // While the user's club is Orgless: it signs, buys and sells players and pays their wages from a small wage budget; no staff, nothing else bought
 // or hosted, no job offers, no board and no sacking. The starting three renew by themselves; nobody bids for a player who is not listed for sale.
 const WARN = 4, SACK = 6; // the game's BOARD_WARN_AT / BOARD_SACK_AT
+const MID_SEASON_DAYS = 14; // to answer offers that arrive during a season
+const plusDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const WAGE_ROOM = 200; // weekly wage room an Orgless club has above its squad's bill at the start of a season (real-money scale)
 const WEEKS = 53; // wage payments in a season
 const { SEASON_WAGES } = require('./u64-pool');
@@ -125,18 +128,19 @@ function install(engine, opts = {}) {
         if (row && row.placement) c.best = Math.min(c.best || 99, row.placement);
         if (++c.n < 2) continue;
         if (id !== s.userTeamId || player(s)) sign(s, t, open.split);
+        else if (c.n === 2 && s.u64.market !== false) makeOffers(s, c, plusDays(s.currentDate, MID_SEASON_DAYS));
         else if (c.n === 2) inbox(s, 'info', 'Sponsors are watching', 'Two Top 32 finishes this season. Sponsor offers arrive when the new season starts; better results bring more and richer offers.');
       }
     }
   }
 
   // ========================= sponsor offers =========================
-  function makeOffers(s, results) {
+  function makeOffers(s, results, until) {
     const t = me(s), list = t && t.orgless ? offersFor(results, t.u64Grant || 0) : [];
     if (!list.length) return;
     const first = (s.events || []).filter((e) => e.kind === 'open').map((e) => e.startDate).sort()[0];
     // a week before Open 1: the day before its Play-In is drawn
-    const expires = new Date(Date.parse((first || s.currentDate) + 'T12:00:00Z') + (first ? -7 : 45) * 864e5).toISOString().slice(0, 10);
+    const expires = until || (first ? plusDays(first, -7) : plusDays(s.currentDate, 45));
     s.u64.offers = { season: s.season, expires, list };
     inbox(s, 'info', 'Sponsor offers for ' + t.name + ': ' + list.length, list.map((o) => o.name + ' (' + '★'.repeat(o.stars) + '): ' + money(o.grant) + ' on signing, ' + money(o.bonus) + ' for each split on target. Target: ' + o.goal + '.').join('\n') +
       '\nOpen the Board window to sign one by ' + expires + ', or stay without an organisation.');
@@ -145,7 +149,7 @@ function install(engine, opts = {}) {
     const d = s.u64.offers;
     if (!d || s.currentDate <= d.expires) return;
     s.u64.offers = null;
-    inbox(s, 'info', 'The sponsor offers have expired', 'You stay without an organisation. Two Top 32 finishes this season bring new offers next season.');
+    inbox(s, 'info', 'The sponsor offers have expired', 'You stay without an organisation. Two Top 32 finishes in one season bring offers again when the next season starts.');
   }
   function answer(s, a) {
     const d = s.u64 && s.u64.offers, t = me(s);
@@ -154,7 +158,8 @@ function install(engine, opts = {}) {
     const o = a.a === 'accept' && d.list.find((x) => x.id === a.id);
     if (!o) return { ok: false, error: 'That offer is not available.' };
     s.u64.offers = null;
-    sign(s, t, 0, o); // split 0: judged from split 1 of this season
+    // judged from the split after the last one that has started (before Open 1: from split 1)
+    sign(s, t, Math.max(0, ...(s.events || []).filter((e) => e.kind === 'open' && e.startDate <= s.currentDate).map((e) => e.split)), o);
     before(s);
     return { ok: true };
   }
@@ -231,7 +236,7 @@ function install(engine, opts = {}) {
       .flatMap((sp) => splitRows(s, sp, level(s))).map((x) => ({ name: x.name, kind: 'open', split: x.split, target: LEVELS[level(s)].open, done: x.done, placement: x.placement, met: x.met }));
     const next = events.find((e) => !e.done);
     return { eventName: next ? next.name : null, target: next ? next.target : null, mood: p >= WARN ? 'warning' : p > 0 ? 'pressure' : 'ok', pressure: p, warnAt: WARN, sackAt: SACK, bySplit: true, splitNeed: 2, events,
-      soft: !t.orgless && be.financial != null ? { financial: be.financial, brand: be.brand, youth: be.youth } : null, u64: { orgless: !!t.orgless, level: t.orgless ? null : level(s), goal: t.orgless ? null : goalText(level(s)) } };
+      soft: !t.orgless && be.financial != null ? { financial: be.financial, brand: be.brand, youth: be.youth } : null, u64: { orgless: !!t.orgless, level: t.orgless ? null : level(s), goal: t.orgless ? null : goalText(level(s)), review: !t.orgless && s.u64.warned === s.season && s.u64.market !== false } };
   }
 
   // one entry per judged split, in the shape the game's Board window draws
@@ -324,14 +329,17 @@ function install(engine, opts = {}) {
     const t = me(s);
     if (!t || player(s)) return;
     if (t.orgless) {
-      inbox(s, 'info', 'You are on your own', t.name + ' have no organisation yet: no staff or facilities, and no board. You can sign, buy and sell players; wages come out of your money every week and a new budget arrives every season. Reach the Top 32 of an Open twice in one season and sponsors will make you offers for the next season.');
+      inbox(s, 'info', 'You are on your own', t.name + ' have no organisation yet: no staff or facilities, and no board. You can sign, buy and sell players; wages come out of your money every week and a new budget arrives every season. Reach the Top 32 of an Open twice in one season and sponsors will make you offers.');
       return;
     }
     // the game's welcome mail states its own Open target
     for (const m of s.inbox) if (m.type === 'board') m.body = m.body.replace(/At the regional Opens we expect[^.]*\./, 'At the regional Opens we expect this at two of the three Opens in each split: ' + goalText(level(s)) + '.');
   }
 
-  const api = { start, enforce, ensure, judge, countTop32, sign, makeOffers, summary, level, LEVELS };
+  // a club that has just lost its organisation gets the Orgless rules and a season's wage room at once (u64-market.js)
+  const settle = (s) => { enforce(s); wageFloor(s); coverWages(s); before(s); };
+
+  const api = { settle, start, enforce, ensure, judge, countTop32, sign, makeOffers, summary, level, LEVELS };
   engine.u64Club = api;
   log('u64-club installed');
   return api;
