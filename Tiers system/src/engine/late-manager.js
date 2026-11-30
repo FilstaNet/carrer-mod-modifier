@@ -144,6 +144,7 @@ function install(engine, opts = {}) {
     for (const k of Object.keys(CLEAR)) state[k] = JSON.parse(JSON.stringify(CLEAR[k]));
     Object.assign(state, stash[nu.id] || {});
     state.userTeamId = nu.id; state.userRegion = nu.region;
+    for (const ev of state.events || []) if (ev.stage === 'done') d.seen[state.season + ':' + ev.id] = 1; // what the new club won before you arrived is not your honour
     if (!stash[nu.id]) {
       state.strikes = 0; state.boardPressure = 0; state.sacked = false; state.seasonStart = { budget: nu.budget, followers: nu.followers };
       state.boardTarget = engine.boardTargetFor(state);

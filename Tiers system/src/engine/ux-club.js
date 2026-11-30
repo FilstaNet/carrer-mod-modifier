@@ -57,10 +57,12 @@ function create(engine, ev, opts = {}) {
     for (const c of (state.uxMajors && state.uxMajors.events) || []) if (!c.skipped && c.startDate && c.endDate) iv.push([c.startDate, c.endDate, 'official']);
     const ends = (state.events || []).map((e) => e.endDate).filter(Boolean).sort();
     if (ends.length) iv.push([ends[ends.length - 1], addDays(ends[ends.length - 1], 24), 'official']); // promotion playoffs
+    for (const c of (state.customTournaments && state.customTournaments.events) || []) if (!c.skipped && c.startDate && c.endDate) iv.push([c.startDate, c.endDate, 'official']); // ct-engine.js
     const u = ensure(state);
     for (const x of u.inv) if (x.stage !== 'done' && x.stage !== 'cancelled') iv.push([x.start, addDays(x.start, x.size === 16 ? 3 : 2), 'hosted']);
     for (const x of u.shows) if (!x.done) iv.push([x.start, x.start, 'small']);
     for (const x of u.smatch || []) if (!x.done) iv.push([x.start, x.start, 'tiny']); // showmatches: only their own day is taken (the day before / after stays free)
+    for (const n of (state.uxGala && state.uxGala.nights) || []) if (n.status !== 'done') iv.push([n.date, n.date, 'tiny']); // the Awards Night (ux-gala.js)
     for (const c of (state.late && state.late.host && state.late.host.circuits) || []) for (const x of [...c.stops, c.finals]) if (x && x.status === 'planned') iv.push([x.start, addDays(x.start, 2), 'hosted']); // late-host.js circuit stops not yet created
     const mine = new Set((state.fixtures || []).filter((f) => !f.played && (f.homeId === state.userTeamId || f.awayId === state.userTeamId)).map((f) => f.date));
     return { iv, mine };
@@ -383,10 +385,15 @@ function create(engine, ev, opts = {}) {
   }
   // temporary rating deltas for one engine call; revert() removes exactly what was added
   const lateEdge = (state, base) => { try { return engine.uxLate && engine.uxLate.effects ? engine.uxLate.effects.matchEdge(state, base) : 0; } catch (e) { return 0; } };
-  function applyChem(state) {
-    const u = ensure(state), applied = [];
+  // One match only needs its own two clubs. National and 1v1 / 2v2 sides borrow players from other clubs, so then every club gets it (null).
+  const clubsOf = (state, fx) => {
+    const two = fx ? [team(state, fx.homeId), team(state, fx.awayId)] : [];
+    return two.length && two.every((t) => t && t.region && !t.nation && !t.national && !t.duelSide) ? new Set(two.map((t) => t.id)) : null;
+  };
+  function applyChem(state, fx) {
+    const u = ensure(state), applied = [], only = clubsOf(state, fx);
     for (const t of state.teams) {
-      if (t.nation || !t.region || !u.chem[t.id]) continue;
+      if (t.nation || !t.region || !u.chem[t.id] || (only && !only.has(t.id))) continue;
       const c = chemOf(state, t), r = mkRand(hash('chemn:' + t.id + ':' + state.currentDate));
       const base = c.mod + (r() * 2 - 1) * c.noise;
       const d = Math.round((base + (t.id === state.userTeamId ? lateEdge(state, base) : 0)) * 10) / 10; if (!d) continue; // late game: Analytics Lab, capped together with chemistry
@@ -457,15 +464,15 @@ function install(engine, ev, opts = {}) {
   };
   const sim = engine.simulateFixture;
   if (typeof sim === 'function') {
-    engine.simulateFixture = function simulateFixtureWithClub(state) {
-      const revert = state && state.teams ? safe('chemistry apply', () => club.applyChem(state)) : null;
+    engine.simulateFixture = function simulateFixtureWithClub(state, fx) {
+      const revert = state && state.teams ? safe('chemistry apply', () => club.applyChem(state, fx)) : null;
       try { return sim.apply(this, arguments); } finally { if (revert) safe('chemistry revert', revert); }
     };
   }
   const simNext = engine.simulateNextGame; // beta.33 game-by-game series sim: same chemistry boost as simulateFixture
   if (typeof simNext === 'function') {
-    engine.simulateNextGame = function simulateNextGameWithClub(state) {
-      const revert = state && state.teams ? safe('chemistry apply', () => club.applyChem(state)) : null;
+    engine.simulateNextGame = function simulateNextGameWithClub(state, fx) {
+      const revert = state && state.teams ? safe('chemistry apply', () => club.applyChem(state, fx)) : null;
       try { return simNext.apply(this, arguments); } finally { if (revert) safe('chemistry revert', revert); }
     };
   }

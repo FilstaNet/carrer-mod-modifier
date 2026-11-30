@@ -14,7 +14,7 @@ const money = (n) => (n >= 1e6 ? '$' + (n / 1e6).toFixed(2).replace(/\.?0+$/, ''
 
 // ---------- text: spin syntax {a|b|c}, placeholders [opp] [team] ... ----------
 function spin(r, t) { let g = 0; while (/\{[^{}]*\}/.test(t) && g++ < 8) t = t.replace(/\{([^{}]*)\}/g, (m, x) => pick(r, x.split('|'))); return t; }
-function fill(t, v) { let ok = true; const out = t.replace(/\[([a-z]+)\]/g, (m, k) => { if (v[k] == null || v[k] === '') { ok = false; return m; } return v[k]; }); return ok ? out : null; }
+function fill(t, v) { let ok = true; const out = t.replace(/\[([a-zA-Z]+)\]/g, (m, k) => { if (v[k] == null || v[k] === '') { ok = false; return m; } return v[k]; }); return ok ? out : null; }
 
 // cores per context (what happened), neutral in tone
 const CORE = {
@@ -252,13 +252,10 @@ function create(engine, opts = {}) {
     const ev = eventsOf(state, day);
     const pool = (state.players || []).filter((p) => !p.retired && p.teamId >= 0 && !p.isUser);
     if (!pool.length) return 0;
-    // posting weight: persona frequency, fame and whether their team plays around today
-    const weights = pool.map((p) => {
-      const t = engine.teamById(state, p.teamId);
-      const fx = t ? idx.get(t.id) || [] : [];
-      const busy = fx.some((f) => Math.abs(daysBetween(day, f.date)) <= 1) ? 2 : 1;
-      return personaOf(p.name).freq * busy * Math.pow(Math.max(100, p.followers || 100), 0.15);
-    });
+    // posting weight: persona frequency, fame and whether their team plays around today (asked once per club, not once per player)
+    const near = new Set([addDays(day, -1), day, addDays(day, 1)]), busyClubs = new Map();
+    const busyOf = (id) => { let b = busyClubs.get(id); if (!b) { b = (idx.get(id) || []).some((f) => near.has(f.date)) ? 2 : 1; busyClubs.set(id, b); } return b; };
+    const weights = pool.map((p) => personaOf(p.name).freq * busyOf(p.teamId) * Math.pow(Math.max(100, p.followers || 100), 0.15));
     const total = weights.reduce((a, b) => a + b, 0);
     const choose = () => { let x = rand() * total; for (let i = 0; i < pool.length; i++) { x -= weights[i]; if (x <= 0) return pool[i]; } return pool[pool.length - 1]; };
     let made = 0;
@@ -377,14 +374,25 @@ function create(engine, opts = {}) {
     const s = state.social;
     s.posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
     if (s.posts.length > 220) { if (!Array.isArray(s.archive)) s.archive = []; s.archive.unshift(...s.posts.splice(220)); }
-    if (s.archive && s.archive.length > 1500) { // keep saves small: our own old posts go first (the game's archive is untouched)
-      let drop = s.archive.length - 1500;
-      s.archive = s.archive.filter((p, i) => { if (drop > 0 && p.ux && i > 400) { drop--; return false; } return true; });
-    }
+    if (s.archive) { const liked = new Set(s.likes || []); s.archive = trimArchive(s.archive, 1500, 400, ARCHIVE_MAX, (p) => p.mine || liked.has(p.id)); }
     inbound(state, rand, to);
   }
 
   return { tick, addCollabBrands, compose, tickDay, ux, rpc: threads.rpc, PREFIX: threads.PREFIX, enrichPrompt: posting.enrich, afterPost: posting.afterPost, onOffers: yfx.onOffers };
+}
+
+// Keeps saves small: past `max` posts the mod's own go, oldest first (the list is newest first); past `hard` the game's oldest go too
+// (the game never trims its archive: about 4,400 posts a season in a 64-club career, and it reads the whole list several times a day).
+// The newest `keep` and posts for which `kept(post)` is true (your own, ones you liked) always stay.
+const ARCHIVE_MAX = 3000;
+function trimArchive(list, max, keep, hard = Infinity, kept = () => false) {
+  let drop = list.length - max;
+  if (drop <= 0) return list;
+  const gone = new Set();
+  for (let i = list.length - 1; i > keep && drop > 0; i--) if (list[i].ux && !kept(list[i])) { gone.add(i); drop--; }
+  let over = list.length - gone.size - hard;
+  for (let i = list.length - 1; i > keep && over > 0; i--) if (!gone.has(i) && !kept(list[i])) { gone.add(i); over--; }
+  return gone.size ? list.filter((p, i) => !gone.has(i)) : list;
 }
 
 function wrap(engine, opts = {}) {
@@ -436,4 +444,4 @@ function wrap(engine, opts = {}) {
   return engine;
 }
 
-module.exports = { wrap, create, spin, fill, compose, PERSONAS, personaOf };
+module.exports = { wrap, create, spin, fill, compose, trimArchive, PERSONAS, personaOf };

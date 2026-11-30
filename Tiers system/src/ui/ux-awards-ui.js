@@ -233,7 +233,7 @@
     const btn = /<div style="margin-top:14px">(<button class="btn ghost sm" data-action="player-detail"[^>]*>[^<]*<[/]button>)<[/]div>/;
     if (me && btn.test(base)) return base.replace(btn, (m, b) => awardChips(me.id) + '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' + b + '<button type="button" class="btn ghost sm" data-action="ux-awards-open">' + esc(tl('Trophy room')) + ' &rarr;</button></div>');
     return base + (me ? '<div class="stats-group">' + awardChips(me.id) +
-      '<div style="margin-top:12px"><button type="button" class="ux-tt-btn" data-action="ux-awards-open">' + esc(tl('Trophy room: all MVPs and Players of the Year')) + ' &rarr;</button></div></div>' : '');
+      '<div style="margin-top:12px"><button type="button" class="ux-tt-btn" data-action="ux-awards-open">' + esc(tl('Trophy room: cabinet, MVPs and Players of the Year')) + ' &rarr;</button></div></div>' : '');
   };
   const oModal = playerModalHtml;
   playerModalHtml = function (p) { // eslint-disable-line no-global-assign
@@ -244,30 +244,46 @@
   };
 
   // ---------- trophy room ----------
-  let awTab = 'mvp';
+  let awTab = 'cabinet';
+  const awStyle = document.createElement('style');
+  awStyle.textContent = '.history-page table.ux-aw-list{table-layout:fixed;width:100%}table.ux-aw-list th:nth-child(n){width:23%!important}table.ux-aw-list th:first-child{width:13%!important}table.ux-aw-list th:nth-child(2){width:41%!important}table.ux-aw-list td:first-child{white-space:nowrap}.history-page:has(.tc-mount) .history-header{display:none}.history-body:has(>.tc-mount){overflow:hidden!important;padding:0!important}';
+  document.head.appendChild(awStyle);
   function trophyHtml() {
-    const u = C().uxAwards || { mvp: [], poty: [] }, me = C().userTeamId;
-    const tabs = '<div class="ptabs">' + [['mvp', 'Tournament MVPs'], ['poty', 'Player of the Year']].map(([k, n]) => '<button type="button" class="ptab' + (awTab === k ? ' active' : '') + '" data-action="ux-awards-tab" data-tab="' + k + '">' + esc(tl(n)) + '</button>').join('') + '</div>';
+    const u = C().uxAwards || { mvp: [], poty: [] }, c = C();
+    // a player's rows are his own awards; a manager's are those his club of that time took
+    const mine = (x) => {
+      if (c.mode === 'player') return x.playerId === c.userPlayerId;
+      const rules = window.__cabinetRules, at = rules ? rules.clubAt(c, x.endDate || '9999', x.season) : null;
+      if (at != null) return x.teamId === at;
+      const stint = ((c.uxManager || {}).stints || []).find((s) => s.from <= x.season && x.season <= s.to);
+      return x.teamId === (stint ? stint.teamId : c.userTeamId);
+    };
+    const tabs = '<div class="ptabs">' + (window.__cabinet ? [['cabinet', 'Trophy cabinet']] : []).concat([['mvp', 'Tournament MVPs'], ['poty', 'Player of the Year']]).map(([k, n]) => '<button type="button" class="ptab' + ((awTab === 'cabinet' && !window.__cabinet ? 'mvp' : awTab) === k ? ' active' : '') + '" data-action="ux-awards-tab" data-tab="' + k + '">' + esc(tl(n)) + '</button>').join('') + '</div>';
     let body;
-    if (awTab === 'poty') {
-      const rows = (u.poty || []).slice().reverse().map((x) => '<tr' + (x.teamId === me ? ' class="me"' : '') + '><td class="l">' + esc(tl('Season {n}', { n: x.season })) + '</td><td class="l"><b>' + esc(x.name) + '</b></td><td class="l">' + esc(x.teamName) + '</td><td>' + x.score + '</td></tr>').join('');
-      body = rows ? '<table class="tbl roomy"><thead><tr><th class="l">' + esc(tl('Season')) + '</th><th class="l">' + esc(tl('Player')) + '</th><th class="l">' + esc(tl('Club')) + '</th><th>' + esc(tl('Score')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
+    const view = awTab === 'cabinet' && !window.__cabinet ? 'mvp' : awTab;
+    if (view === 'cabinet') body = '<div class="tc-mount"></div>'; // filled by ux-cabinet-ui.js
+    else if (view === 'poty') {
+      const rows = (u.poty || []).slice().reverse().map((x) => '<tr' + (mine(x) ? ' class="me"' : '') + '><td class="l">' + esc(tl('Season {n}', { n: x.season })) + '</td><td class="l"><b>' + esc(x.name) + '</b></td><td class="l">' + esc(x.teamName) + '</td><td>' + x.score + '</td></tr>').join('');
+      body = rows ? '<table class="tbl roomy ux-aw-list"><thead><tr><th class="l">' + esc(tl('Season')) + '</th><th class="l">' + esc(tl('Player')) + '</th><th class="l">' + esc(tl('Club')) + '</th><th>' + esc(tl('Score')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
         : '<p class="history-empty">' + esc(tl('Awarded when each season ends. Nobody yet.')) + '</p>';
     } else {
-      const rows = (u.mvp || []).slice().reverse().map((x) => '<tr' + (x.teamId === me ? ' class="me"' : '') + '><td class="l">' + esc(tl('Season {n}', { n: x.season })) + '</td><td class="l">' + esc(x.event) + (x.region ? ' <small style="opacity:.7">· ' + esc(x.region) + '</small>' : '') + '</td><td class="l"><b>' + esc(x.name) + '</b>' + (x.modelled ? ' <span class="ux-tag" title="' + esc(tl('Simulated event: chosen from the placings and ratings')) + '">' + esc(tl('simulated')) + '</span>' : '') + '</td><td class="l">' + esc(x.teamName) + '</td></tr>').join('');
-      body = rows ? '<table class="tbl roomy"><thead><tr><th class="l">' + esc(tl('Season')) + '</th><th class="l">' + esc(tl('Tournament')) + '</th><th class="l">' + esc(tl('MVP')) + '</th><th class="l">' + esc(tl('Club')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      const rows = (u.mvp || []).slice().reverse().map((x) => '<tr' + (mine(x) ? ' class="me"' : '') + '><td class="l">' + esc(tl('Season {n}', { n: x.season })) + '</td><td class="l">' + esc(x.event) + (x.region ? ' <small style="opacity:.7">· ' + esc(x.region) + '</small>' : '') + '</td><td class="l"><b>' + esc(x.name) + '</b>' + (x.modelled ? ' <span class="ux-tag" title="' + esc(tl('Simulated event: chosen from the placings and ratings')) + '">' + esc(tl('simulated')) + '</span>' : '') + '</td><td class="l">' + esc(x.teamName) + '</td></tr>').join('');
+      body = rows ? '<table class="tbl roomy ux-aw-list"><thead><tr><th class="l">' + esc(tl('Season')) + '</th><th class="l">' + esc(tl('Tournament')) + '</th><th class="l">' + esc(tl('MVP')) + '</th><th class="l">' + esc(tl('Club')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
         : '<p class="history-empty">' + esc(tl('A Tournament MVP is crowned when each event ends.')) + '</p>';
     }
     return '<div class="history-page"><header class="history-header"><div><p>' + esc(tl('Tournament MVPs are picked from playoff teams by match stats; Player of the Year from the whole season.')) + '</p></div></header>' + tabs + '<div class="history-body" tabindex="0">' + body + '</div></div>';
   }
   if (typeof BIG_LISTS === 'object') BIG_LISTS.uxawards = { title: typeof tm === 'function' ? tm('Trophy room') : 'Trophy room', render: trophyHtml };
 
+  const openRoom = () => { try { closeModal && closeModal(); } catch (x) { /* none */ } bigList = 'uxawards'; officeOpen = false; if (typeof standWindowOpen !== 'undefined') standWindowOpen = false; windowJustOpened = true; render(); };
+  window.__trophyRoom = () => { awTab = 'cabinet'; openRoom(); }; // the Club button and the Home card (ux-cabinet-ui.js)
+
   // ---------- clicks ----------
   document.addEventListener('click', async (e) => {
     const t = e.target && e.target.closest && e.target.closest('[data-action="ux-awards-open"],[data-action="ux-awards-tab"]'); if (!t) return;
     e.stopImmediatePropagation(); e.preventDefault();
     const act = t.dataset.action;
-    if (act === 'ux-awards-open') { try { closeModal && closeModal(); } catch (x) { /* none */ } bigList = 'uxawards'; officeOpen = false; if (typeof standWindowOpen !== 'undefined') standWindowOpen = false; windowJustOpened = true; render(); return; }
+    if (act === 'ux-awards-open') { openRoom(); return; }
     if (act === 'ux-awards-tab') { awTab = t.dataset.tab; render(); return; }
   }, true);
 

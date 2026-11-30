@@ -69,13 +69,17 @@ function install(engine, ev, opts = {}) {
     });
     return { scorers, assists, lines };
   }
+  let oneGame = false; // set while the game's "Sim game N" button asks for a single game
   function playGames(s, sc, fx, hIds, aIds) {
-    const n = SIZE[sc.fmt], r = mkRand(hash('scrim:' + sc.id + ':' + sc.date)), need = (sc.bo + 1) >> 1;
+    const single = oneGame; oneGame = false;
+    const n = SIZE[sc.fmt], need = (sc.bo + 1) >> 1;
     const hs = strength(s, hIds, n), as = strength(s, aIds, n);
     const rt = simcal.ratesFor(engine, s, hIds, aIds, n < 3 ? club.mech : null);
     fx.games = fx.games || []; fx.scorerIds = fx.scorerIds || []; fx.assistIds = fx.assistIds || [];
     fx.homeWins = fx.homeWins || 0; fx.awayWins = fx.awayWins || 0; fx.homeGoals = fx.homeGoals || 0; fx.awayGoals = fx.awayGoals || 0;
-    while (fx.homeWins < need && fx.awayWins < need && fx.games.length < 16) {
+    const stop = single ? fx.games.length + 1 : 16, over = () => fx.homeWins >= need || fx.awayWins >= need || fx.games.length >= 16;
+    while (!over() && fx.games.length < stop) {
+      const r = mkRand(hash('scrim:' + sc.id + ':' + sc.date + ':' + fx.games.length)); // per game, so game by game = whole series
       const d = hs - as + (r() + r() - r() - r()) * 5;
       // beta.33 sim model when present (goals from the bots' ratings, the format's total scaled from the 3v3 one); else the old rating-gap rule
       let gh, ga, ot = false;
@@ -90,6 +94,8 @@ function install(engine, ev, opts = {}) {
       fx.homeGoals += gh; fx.awayGoals += ga; if (ot) fx.overtime = true;
       if (gh > ga) fx.homeWins++; else fx.awayWins++;
     }
+    if (!over()) { fx.simmingGames = true; return; }
+    delete fx.simmingGames;
     const homeWon = fx.homeWins > fx.awayWins, tot = new Map();
     for (const g of fx.games) for (const l of (homeWon ? g.homeLines : g.awayLines)) tot.set(l.id, (tot.get(l.id) || 0) + l.points);
     fx.mvpId = [...tot.entries()].sort((a, b) => b[1] - a[1])[0][0];
@@ -143,7 +149,7 @@ function install(engine, ev, opts = {}) {
     const { me, opp, mine, theirs } = sides(s, sc);
     fx = fx || blank(s, sc, me, opp);
     if (!mine.length || !theirs.length) { sc.status = 'cancelled'; note(s, 'Scrim called off', 'Not enough fit players for the ' + sc.fmt + ' scrim vs ' + (opp ? opp.name : '?') + '.'); return; }
-    playGames(s, sc, fx, mine, theirs); finalize(s, sc, fx);
+    playGames(s, sc, fx, mine, theirs); if (fx.played) finalize(s, sc, fx);
   }
 
   // ---------- booking ----------
@@ -220,7 +226,7 @@ function install(engine, ev, opts = {}) {
   if (typeof sim === 'function') {
     engine.simulateFixture = function simulateFixtureWithScrims(s, fx) {
       if (fx && fx.showId != null && !fx.played && fx.sq) { // a showdown series simulated with the scrim model, then the bracket moves on
-        safe('simulate showdown', () => { playGames(s, { fmt: fx.fmt, bo: fx.bestOf, id: fx.id, date: fx.date }, fx, fx.sq.mine, fx.sq.opp); club.showDone(s, fx); });
+        safe('simulate showdown', () => { playGames(s, { fmt: fx.fmt, bo: fx.bestOf, id: fx.id, date: fx.date }, fx, fx.sq.mine, fx.sq.opp); if (fx.played) club.showDone(s, fx); });
         return;
       }
       if (!fx || fx.scrimId == null || fx.played) return sim.apply(this, arguments);
@@ -229,12 +235,13 @@ function install(engine, ev, opts = {}) {
     };
   }
   // beta.33's game-by-game sim calls the game's own lineup/sim code, which does not know our small squads or scrim model:
-  // scrims and showdowns are simulated as a whole series instead, and the last game is handed back like the game does.
+  // scrims and showdowns play one game of our own model per call instead, handed back like the game does.
   const simNext = engine.simulateNextGame;
   if (typeof simNext === 'function') {
     engine.simulateNextGame = function simulateNextGameWithScrims(s, fx) {
       if (fx && !fx.played && (fx.scrimId != null || (fx.showId != null && fx.sq))) {
-        engine.simulateFixture.apply(this, arguments);
+        oneGame = true;
+        try { engine.simulateFixture.apply(this, arguments); } finally { oneGame = false; }
         return (fx.games || [])[(fx.games || []).length - 1] || null;
       }
       return simNext.apply(this, arguments);

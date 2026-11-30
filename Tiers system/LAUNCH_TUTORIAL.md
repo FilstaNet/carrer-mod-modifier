@@ -1,6 +1,6 @@
 # How to install and start the Modifier
 
-You need the game (**RL Career Hub**) already installed. The Modifier is one small file that you put next to the game. It never changes the game itself, so you can always play the normal game too.
+You need the game (**RL Career Hub**) already installed. The Modifier is one small file that finds the game and starts it. It never changes the game itself, so you can always play the normal game too.
 
 ## 1. Download the Modifier
 1. Open the releases page: https://github.com/FilstaNet/carrer-mod-modifier/releases
@@ -9,11 +9,10 @@ You need the game (**RL Career Hub**) already installed. The Modifier is one sma
 
 You do not need a GitHub account.
 
-## 2. Put it in the game folder
-1. Find your game folder. Easiest way: right-click the game's icon on your desktop or in the Start menu, then **Open file location**. (Start menu: you may need to right-click once more on the entry that opens.)
-   Usual place: `C:\Users\<your name>\AppData\Local\Programs\RL Career Hub`
-2. In that folder you will see **RL Career Hub.exe**.
-3. Move (or copy) **RL Career Hub - Modifier.exe** from Downloads into **this same folder**, next to it.
+## 2. Keep it anywhere
+Put **RL Career Hub - Modifier.exe** where you like, for example in your Documents. It finds the installed game by itself.
+
+If it says the game was not found, move the file into the game folder, next to **RL Career Hub.exe** (right-click the game's icon, then **Open file location**).
 
 ## 3. Start the game with the Modifier
 1. Close the game if it is open.
@@ -27,15 +26,18 @@ Every time you want the Modifier features, start the game with the Modifier file
 ## Updating
 When a new version is out, a window appears in the game asking **Update now** or **Later**. Nothing is installed unless you click **Update now**.
 
-If the update fails (this can happen when the game is in `C:\Program Files`, where Windows blocks changes), download the new **.exe** from the releases page and replace the old one in the game folder.
+If the update fails (this can happen when the Modifier is in `C:\Program Files`, where Windows blocks changes), move it to a folder such as Documents, or download the new **.exe** from the releases page and replace the old one.
+
+If a window says your game version differs from the one the Modifier was made for, update whichever is older.
 
 ## If something goes wrong
 | Problem | What to do |
 |---|---|
 | Windows says "Windows protected your PC" | The file is not signed. Click **More info**, then **Run anyway**. |
-| "Put this file in the same folder as RL Career Hub.exe" | The Modifier is not in the game folder. See step 2. |
-| "The mod could not attach to the game" | Another copy of the game is open. Close every copy and try again. |
-| "The Tiers Mod launcher is already running" | Close the Modifier and the game, wait a few seconds, start again. If it still shows, restart the PC. |
+| "RL Career Hub was not found" | Move the Modifier into the game folder. See step 2. |
+| "RL Career Hub is already running" | Close the game, then start the Modifier. |
+| "The mod could not attach to the game" | Close every copy of the game and try again. |
+| "The Modifier is already starting" | Pass the game's start screen. If nothing happens, close the game, wait a few seconds and start again. |
 | No TIER A / TIER B buttons | The career is old. Start a **new** career. |
 | Something looks wrong | Close everything and start the game with the normal icon. The original game is untouched. |
 

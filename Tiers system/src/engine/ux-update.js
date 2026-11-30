@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
+const crypto = require('crypto');
 
 const REPO = 'FilstaNet/carrer-mod-modifier';
 const DIR = path.join(process.env.LOCALAPPDATA || require('os').tmpdir(), 'RLCareerHubTiersMod');
@@ -17,6 +18,19 @@ const isAuto = () => read().auto !== false;
 const current = () => { try { return require('../../version.json').version; } catch (e) { return '0.0.0'; } };
 const nums = (v) => String(v).replace(/^v/, '').split('.').map((n) => parseInt(n, 10) || 0);
 const isNewer = (a, b) => { const x = nums(a), y = nums(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+
+// A note for the player when the running game is not the one this Modifier was made for (version.json "game"); '' if it is, or unknown.
+const rank = (v) => { const [main, pre] = String(v).split('-'); return nums(main).concat(pre ? parseInt(pre.replace(/\D+/g, ''), 10) || 0 : Infinity); }; // a release is newer than its betas
+function gameNote(have, made) {
+  if (!have || !made) return '';
+  const a = rank(have), b = rank(made), i = a.findIndex((n, k) => n !== b[k]);
+  if (i < 0) return '';
+  return 'This Modifier was made for game ' + made + ', but yours is ' + have + '. ' + (a[i] > b[i]
+    ? 'Your game is newer: some things may not work until the Modifier is updated.'
+    : 'Your game is older: update the game, or some things may not work.');
+}
+const runningGame = () => { try { return require('electron').app.getVersion(); } catch (e) { return ''; } };
+const madeFor = () => { try { return require('../../version.json').game; } catch (e) { return ''; } };
 
 const get = (url, accept, hops = 0) => new Promise((resolve, reject) => {
   https.get(url, { headers: { 'User-Agent': 'tiers-mod-updater', Accept: accept }, timeout: 15000 }, (r) => {
@@ -32,7 +46,7 @@ async function check() {
   const j = JSON.parse(body);
   const a = (j.assets || []).find((x) => /\.exe$/i.test(x.name) && String(x.browser_download_url).startsWith('https://github.com/' + REPO + '/releases/download/'));
   const latest = String(j.tag_name || '').replace(/^v/, '');
-  return { current: current(), latest, newer: !!a && isNewer(latest, current()) && read().applied !== latest, url: a && a.browser_download_url, size: a && a.size };
+  return { current: current(), latest, newer: !!a && isNewer(latest, current()) && read().applied !== latest, url: a && a.browser_download_url, size: a && a.size, digest: a && a.digest };
 }
 
 // The Modifier exe to replace: the one that started us (set by the stub), else one next to the game. null = unknown.
@@ -49,6 +63,9 @@ async function apply(info, exePath) {
     await new Promise((ok, no) => { const w = fs.createWriteStream(tmp); r.pipe(w); w.on('finish', ok); w.on('error', no); r.on('error', no); });
     const head = Buffer.alloc(2), fd = fs.openSync(tmp, 'r'); fs.readSync(fd, head, 0, 2, 0); fs.closeSync(fd);
     if (fs.statSync(tmp).size !== info.size || head.toString() !== 'MZ') throw new Error('download is incomplete');
+    // GitHub lists each release file's SHA-256 ("sha256:..."); without one, size and header are all there is to check
+    const sum = /^sha256:(.+)$/i.exec(info.digest || '');
+    if (sum && crypto.createHash('sha256').update(fs.readFileSync(tmp)).digest('hex') !== sum[1].toLowerCase()) throw new Error('the download does not match the released file');
     try { fs.unlinkSync(exePath + '.old'); } catch (e) { /* still locked or absent */ }
     fs.renameSync(exePath, exePath + '.old');
     try { fs.renameSync(tmp, exePath); } catch (e) { fs.renameSync(exePath + '.old', exePath); throw e; }
@@ -57,7 +74,7 @@ async function apply(info, exePath) {
 }
 
 // ---- Setup-tab bridge (main process). The page talks to us through console messages; we answer with executeJavaScript. ----
-const S = { current: current(), auto: true, phase: 'idle', latest: '', msg: '' };
+const S = { current: current(), auto: true, phase: 'idle', latest: '', msg: '', game: '' };
 const wcs = new Set();
 let busy = false, launched = false;
 const push = () => { for (const wc of wcs) { try { if (!wc.isDestroyed()) wc.executeJavaScript('window.__btierUpd&&window.__btierUpd.set(' + JSON.stringify(S) + ')').catch(() => {}); } catch (e) { /* page gone */ } } };
@@ -93,10 +110,10 @@ function bridge(wc, log) {
     const m = typeof e.message === 'string' ? e.message : message;
     if (typeof m !== 'string' || !m.startsWith(PREFIX)) return;
     let c; try { c = JSON.parse(m.slice(PREFIX.length)); } catch (x) { return; }
-    if (c.cmd === 'hello') { S.auto = isAuto(); push(); if (!launched) { launched = true; run('launch', log); } }
+    if (c.cmd === 'hello') { S.auto = isAuto(); S.game = gameNote(runningGame(), madeFor()); push(); if (!launched) { launched = true; if (S.game) log(S.game); run('launch', log); } }
     else if (c.cmd === 'auto') { write({ auto: !!c.value }); set({ auto: !!c.value }); }
     else if (c.cmd === 'check' || c.cmd === 'apply') run(c.cmd, log);
   });
 }
 
-module.exports = { check, apply, target, isAuto, bridge, isNewer };
+module.exports = { check, apply, target, isAuto, bridge, isNewer, gameNote };

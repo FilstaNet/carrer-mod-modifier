@@ -195,6 +195,7 @@
             else if (f.invId != null) { k = 'c'; ek = 'c:' + f.invId; const iv = (u.inv || []).find((x) => x.id === f.invId); addEv(ek, { key: ek, k: 'c', season: n, name: iv ? iv.name : tl('Invitational'), comp: tl('Hosted Invitational'), start: iv && iv.start, champ: iv ? iv.championId : null, standings: (iv && iv.standings) || [], rec }); }
             else if (f.xevId != null && ((c.uxMajors || {}).events || []).some((x) => x.id === f.xevId && x.swiss && x.openId != null)) { ek = 'a:' + n + ':' + ((c.uxMajors || {}).events || []).find((x) => x.id === f.xevId).openId; if (!evs[ek]) continue; } // the Swiss stage is part of its Open
             else if (f.xevId != null) { ek = 'a:x' + f.xevId; const xe = ((c.uxMajors || {}).events || []).find((x) => x.id === f.xevId); addEv(ek, { key: ek, k: 'a', season: n, name: xe ? xe.name : tl('Tournament'), comp: '', start: xe && xe.startDate, end: xe && xe.endDate, champ: xe ? xe.championId : null, standings: [], rec }); }
+            else if (f.ctId != null) { k = 'c'; ek = 'c:ct' + f.ctId; const ce = ((c.customTournaments || {}).events || []).find((x) => x.id === f.ctId); addEv(ek, { key: ek, k: 'c', season: n, name: ce ? ce.name : tl('Tournament'), comp: tl('World tournament'), start: ce && ce.startDate, end: ce && ce.endDate, champ: ce ? ce.championId : null, standings: (ce && ce.standings) || [], rec }); }
             else if (!evs[ek]) continue;
             ms.push({ id: 'f' + f.id, season: n, date: f.date || '', k, ek, stage: f.slotId === 'sw' ? 'swiss' : f.stage, bo: f.bestOf, h: f.homeId, a: f.awayId, hw: f.homeWins, aw: f.awayWins, gm: f.games || [], hg: f.homeGoals, ag: f.awayGoals, sc: f.scorerIds || [], as: f.assistIds || [], mvp: f.mvpId, compact: !!f.compact, rec, mine: f.homeId === me || f.awayId === me });
           }
@@ -208,6 +209,11 @@
           const t = teamById(x.championId), ek = 'c:' + x.id, sn = seasonFor(x.start);
           addEv(ek, { key: ek, k: 'c', season: sn, name: x.name, comp: tl('Hosted Invitational'), start: x.start, champ: x.championId, standings: x.standings || [], rec: recs[sn - 1] });
           out.push({ k: 'c', season: sn, date: x.start, name: x.name, comp: tl('Hosted Invitational'), winner: t ? t.name : '?', id: x.championId, ek });
+        }
+        for (const x of (c.customTournaments || {}).events || []) if (x.status === 'done' && !x.skipped && x.championId != null) { // the world's own tournaments
+          const t = teamById(x.championId), ek = 'c:ct' + x.id, sn = seasonFor(x.startDate);
+          addEv(ek, { key: ek, k: 'c', season: sn, name: x.name, comp: tl('World tournament'), start: x.startDate, end: x.endDate, champ: x.championId, standings: x.standings || [], rec: recs[sn - 1] });
+          out.push({ k: 'c', season: sn, date: x.endDate, name: x.name, comp: tl('World tournament'), winner: t ? t.name : '?', id: x.championId, ek });
         }
         for (const x of u.shows || []) if (x.done && x.result) {
           const sn = seasonFor(x.start), ek = 's:' + x.id, R = x.result.rounds || [];

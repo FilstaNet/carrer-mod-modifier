@@ -195,7 +195,7 @@ function install(engine, ev, opts = {}) {
       const was = e.stage;
       if (e.kind === 'challenger' && e.region !== s.userRegion) {
         if (s.currentDate < e.endDate) continue;
-        cups.runCup(ev, e, (slot) => engine.uxSwiss.simulate(s, slot.teamA, slot.teamB, slot.bestOf, rand || Math.random));
+        engine.uxSwiss.keepStrength(() => cups.runCup(ev, e, (slot) => engine.uxSwiss.simulate(s, slot.teamA, slot.teamB, slot.bestOf, rand || Math.random)));
       } else if (e.kind === 'challenger') runChallenger(s, e, rand || Math.random);
       else for (let i = 0; i < 4 && cups.stepCup(ev, e, { create: (slot, c) => { createFixture(s, c, slot); }, result: resultOf(s) }); i++);
       if (was !== 'done' && e.stage === 'done') finish(s, e);
